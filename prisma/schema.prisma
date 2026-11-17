@@ -1,0 +1,610 @@
+// Prisma schema for Thozhil Platform
+// Datasource: PostgreSQL
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// -----------------------------------------------------------------------------
+// ENUMS
+// -----------------------------------------------------------------------------
+
+enum Role {
+  STUDENT
+  AMBASSADOR
+  MENTOR
+  COLLEGE_ADMIN
+  PROGRAM_ADMIN
+  SUPER_ADMIN
+}
+
+enum TaskStatus {
+  DRAFT
+  ACTIVE
+  ARCHIVED
+  COMPLETED
+}
+
+enum SubmissionStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  REVISION_REQUESTED
+}
+
+enum NotificationType {
+  SYSTEM
+  TASK_UPDATE
+  SUBMISSION_UPDATE
+  POINTS_AWARDED
+  BADGE_EARNED
+  EVENT_REMINDER
+  CERTIFICATE_ISSUED
+  SUPPORT_TICKET
+}
+
+enum DataRequestStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  REJECTED
+}
+
+enum DataRequestType {
+  EXPORT
+  DELETION
+  CORRECTION
+  ACCESS
+}
+
+enum ConsentType {
+  TERMS_OF_SERVICE
+  PRIVACY_POLICY
+  COOKIE_POLICY
+  MARKETING_COMMUNICATIONS
+}
+
+enum SupportTicketStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
+
+enum SupportTicketPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+enum EventType {
+  WORKSHOP
+  WEBINAR
+  HACKATHON
+  BOOTCAMP
+  MEETUP
+  OTHER
+}
+
+enum EventStatus {
+  UPCOMING
+  ONGOING
+  COMPLETED
+  CANCELLED
+}
+
+enum EvidenceType {
+  LINK
+  FILE
+  IMAGE
+  TEXT
+  GITHUB_REPO
+}
+
+enum PointsType {
+  EARNED
+  REDEEMED
+  ADJUSTED
+  PENALTY
+}
+
+enum LeaderboardTimeframe {
+  ALL_TIME
+  MONTHLY
+  WEEKLY
+  DAILY
+}
+
+// -----------------------------------------------------------------------------
+// MODELS
+// -----------------------------------------------------------------------------
+
+model User {
+  id              String         @id @default(cuid())
+  email           String?        @unique
+  phone           String?        @unique
+  name            String?
+  avatarUrl       String?
+  role            Role           @default(STUDENT)
+  collegeId       String?
+  departmentId    String?
+  college         College?       @relation(fields: [collegeId], references: [id], onDelete: SetNull)
+  department      Department?    @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+  totalPoints     Int            @default(0)
+  currentRank     Int?
+  isVerified      Boolean        @default(false)
+  isActive        Boolean        @default(true)
+  referralCode    String?        @unique
+  referredById    String?
+  referredBy      User?          @relation("UserReferrals", fields: [referredById], references: [id], onDelete: SetNull)
+  referrals       User[]         @relation("UserReferrals")
+
+  sessions            Session[]
+  otpVerifications    OtpVerification[]
+  submissions         TaskSubmission[]
+  reviewedSubmissions TaskSubmission[]     @relation("SubmissionReviewer")
+  pointsTransactions  PointsTransaction[]
+  badges              UserBadge[]
+  eventRegistrations  EventRegistration[]
+  certificates        UserCertificate[]
+  notifications       UserNotification[]
+  consents            ConsentRecord[]
+  cookiePreference    CookiePreference?
+  dataRequests        DataRequest[]
+  supportTickets      SupportTicket[]      @relation("UserTickets")
+  assignedTickets     SupportTicket[]      @relation("AssignedTickets")
+  auditLogs           AuditLog[]
+
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  @@index([email])
+  @@index([phone])
+  @@index([role])
+  @@index([collegeId])
+  @@index([totalPoints(sort: Desc)])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt    DateTime
+  userAgent    String?
+  ipAddress    String?
+
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([userId])
+  @@index([sessionToken])
+  @@index([expiresAt])
+}
+
+model OtpVerification {
+  id          String    @id @default(cuid())
+  identifier  String    // Email address or phone number
+  hashedOtp   String
+  attempts    Int       @default(0)
+  maxAttempts Int       @default(5)
+  expiresAt   DateTime
+  verifiedAt  DateTime?
+  userId      String?
+  user        User?     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt   DateTime  @default(now())
+
+  @@index([identifier])
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model College {
+  id          String       @id @default(cuid())
+  name        String       @unique
+  code        String?      @unique
+  district    String?
+  state       String?      @default("Tamil Nadu")
+  address     String?
+  website     String?
+  isActive    Boolean      @default(true)
+
+  departments Department[]
+  users       User[]
+  tasks       Task[]
+  events      Event[]
+
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@index([name])
+  @@index([code])
+  @@index([district])
+}
+
+model Department {
+  id        String   @id @default(cuid())
+  name      String
+  code      String?
+  collegeId String
+  college   College  @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+
+  users     User[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([collegeId, name])
+  @@index([collegeId])
+}
+
+model TaskCategory {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  slug        String   @unique
+  description String?
+  icon        String?
+  color       String?
+
+  tasks       Task[]
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([slug])
+}
+
+model TaskCampaign {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  description String?
+  bannerUrl   String?
+  startDate   DateTime
+  endDate     DateTime
+  isActive    Boolean  @default(true)
+
+  tasks       Task[]
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([slug])
+  @@index([isActive])
+  @@index([startDate, endDate])
+}
+
+model Task {
+  id             String          @id @default(cuid())
+  title          String
+  slug           String          @unique
+  description    String
+  instructions   String?
+  points         Int             @default(0)
+  status         TaskStatus      @default(ACTIVE)
+  deadline       DateTime?
+  maxSubmissions Int?
+
+  categoryId     String?
+  category       TaskCategory?   @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  campaignId     String?
+  campaign       TaskCampaign?   @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+  collegeId      String?
+  college        College?        @relation(fields: [collegeId], references: [id], onDelete: SetNull)
+
+  submissions    TaskSubmission[]
+
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+
+  @@index([status])
+  @@index([categoryId])
+  @@index([campaignId])
+  @@index([collegeId])
+  @@index([deadline])
+}
+
+model TaskSubmission {
+  id            String             @id @default(cuid())
+  taskId        String
+  task          Task               @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  userId        String
+  user          User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  status        SubmissionStatus   @default(PENDING)
+  notes         String?
+  feedback      String?
+  awardedPoints Int?
+  reviewedById  String?
+  reviewedBy    User?              @relation("SubmissionReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  reviewedAt    DateTime?
+
+  evidence           SubmissionEvidence[]
+  pointsTransactions PointsTransaction[]
+
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+
+  @@index([taskId])
+  @@index([userId])
+  @@index([status])
+  @@index([reviewedById])
+}
+
+model SubmissionEvidence {
+  id           String         @id @default(cuid())
+  submissionId String
+  submission   TaskSubmission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  type         EvidenceType   @default(LINK)
+  url          String
+  description  String?
+  fileKey      String?
+  fileSize     Int?
+  mimeType     String?
+
+  createdAt    DateTime       @default(now())
+
+  @@index([submissionId])
+}
+
+model PointsTransaction {
+  id           String          @id @default(cuid())
+  userId       String
+  user         User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  points       Int
+  type         PointsType      @default(EARNED)
+  reason       String
+  submissionId String?
+  submission   TaskSubmission? @relation(fields: [submissionId], references: [id], onDelete: SetNull)
+
+  createdAt    DateTime        @default(now())
+
+  @@index([userId])
+  @@index([type])
+  @@index([submissionId])
+  @@index([createdAt])
+}
+
+model Badge {
+  id                String      @id @default(cuid())
+  name              String      @unique
+  slug              String      @unique
+  description       String
+  iconUrl           String
+  pointsRequirement Int         @default(0)
+  criteria          String?
+
+  userBadges        UserBadge[]
+
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+
+  @@index([slug])
+}
+
+model UserBadge {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  badgeId   String
+  badge     Badge    @relation(fields: [badgeId], references: [id], onDelete: Cascade)
+  awardedAt DateTime @default(now())
+
+  @@unique([userId, badgeId])
+  @@index([userId])
+  @@index([badgeId])
+}
+
+model Event {
+  id          String              @id @default(cuid())
+  title       String
+  slug        String              @unique
+  description String
+  type        EventType           @default(WORKSHOP)
+  status      EventStatus         @default(UPCOMING)
+  bannerUrl   String?
+  location    String?
+  meetingLink String?
+  isVirtual   Boolean             @default(true)
+  startDate   DateTime
+  endDate     DateTime
+  maxSeats    Int?
+  collegeId   String?
+  college     College?            @relation(fields: [collegeId], references: [id], onDelete: SetNull)
+
+  registrations EventRegistration[]
+
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+
+  @@index([slug])
+  @@index([status])
+  @@index([startDate])
+  @@index([collegeId])
+}
+
+model EventRegistration {
+  id           String   @id @default(cuid())
+  eventId      String
+  event        Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  attended     Boolean  @default(false)
+  registeredAt DateTime @default(now())
+
+  @@unique([eventId, userId])
+  @@index([eventId])
+  @@index([userId])
+}
+
+model UserCertificate {
+  id               String   @id @default(cuid())
+  certificateNumber String  @unique
+  userId           String
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title            String
+  description      String?
+  pdfUrl           String?
+  verificationHash String   @unique
+  metadata         String?
+  issuedAt         DateTime @default(now())
+
+  @@index([userId])
+  @@index([certificateNumber])
+  @@index([verificationHash])
+}
+
+model UserNotification {
+  id        String           @id @default(cuid())
+  userId    String
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type      NotificationType @default(SYSTEM)
+  title     String
+  message   String
+  link      String?
+  isRead    Boolean          @default(false)
+  readAt    DateTime?
+
+  createdAt DateTime         @default(now())
+
+  @@index([userId])
+  @@index([isRead])
+  @@index([createdAt])
+}
+
+model LegalDocumentVersion {
+  id          String          @id @default(cuid())
+  title       String
+  slug        String          // e.g., "privacy-policy", "terms-of-service"
+  version     String          // e.g., "1.0.0"
+  content     String
+  effectiveAt DateTime        @default(now())
+
+  consentRecords ConsentRecord[]
+
+  createdAt   DateTime        @default(now())
+
+  @@unique([slug, version])
+  @@index([slug])
+}
+
+model ConsentRecord {
+  id          String               @id @default(cuid())
+  userId      String
+  user        User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  documentId  String
+  document    LegalDocumentVersion @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  consentType ConsentType
+  ipAddress   String?
+  userAgent   String?
+  isConsented Boolean              @default(true)
+  consentedAt DateTime             @default(now())
+
+  @@index([userId])
+  @@index([documentId])
+  @@index([consentType])
+}
+
+model CookiePreference {
+  id         String   @id @default(cuid())
+  userId     String   @unique
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  necessary  Boolean  @default(true)
+  functional Boolean  @default(false)
+  analytics  Boolean  @default(false)
+  marketing  Boolean  @default(false)
+
+  updatedAt  DateTime @updatedAt
+
+  @@index([userId])
+}
+
+model DataRequest {
+  id              String            @id @default(cuid())
+  userId          String
+  user            User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type            DataRequestType   @default(EXPORT)
+  status          DataRequestStatus @default(PENDING)
+  details         String?
+  responseFileUrl String?
+  completedAt     DateTime?
+
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+
+  @@index([userId])
+  @@index([status])
+  @@index([type])
+}
+
+model SupportTicket {
+  id           String                @id @default(cuid())
+  ticketNumber String                @unique
+  userId       String
+  user         User                  @relation("UserTickets", fields: [userId], references: [id], onDelete: Cascade)
+  subject      String
+  description  String
+  category     String?
+  status       SupportTicketStatus   @default(OPEN)
+  priority     SupportTicketPriority @default(MEDIUM)
+  assignedToId String?
+  assignedTo   User?                 @relation("AssignedTickets", fields: [assignedToId], references: [id], onDelete: SetNull)
+
+  createdAt    DateTime              @default(now())
+  updatedAt    DateTime              @updatedAt
+
+  @@index([userId])
+  @@index([ticketNumber])
+  @@index([status])
+  @@index([assignedToId])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  userId     String?
+  user       User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action     String
+  entityType String
+  entityId   String?
+  oldValues  String?  // JSON formatted representation of previous state
+  newValues  String?  // JSON formatted representation of updated state
+  ipAddress  String?
+  userAgent  String?
+
+  createdAt  DateTime @default(now())
+
+  @@index([userId])
+  @@index([action])
+  @@index([entityType, entityId])
+  @@index([createdAt])
+}
+
+model LeaderboardSnapshot {
+  id          String               @id @default(cuid())
+  timeframe   LeaderboardTimeframe @default(ALL_TIME)
+  periodKey   String               // e.g. "2026-W47", "2026-11", "all"
+  data        String               // JSON string containing rank entries
+  snapshotAt  DateTime             @default(now())
+
+  @@unique([timeframe, periodKey])
+  @@index([snapshotAt])
+}
+
+model SystemSetting {
+  id          String   @id @default(cuid())
+  key         String   @unique
+  value       String
+  description String?
+  isPublic    Boolean  @default(false)
+
+  updatedAt   DateTime @updatedAt
+
+  @@index([key])
+}

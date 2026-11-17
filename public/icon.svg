@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B3C5D"/>
+      <stop offset="100%" stop-color="#062133"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#1A9BD7"/>
+    </linearGradient>
+    <linearGradient id="sparkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCD34D"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Background with smooth rounded corners -->
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad)"/>
+  
+  <!-- Outer subtle glowing ring -->
+  <circle cx="256" cy="256" r="210" fill="none" stroke="#1A9BD7" stroke-width="4" stroke-opacity="0.3" stroke-dasharray="12 8"/>
+
+  <!-- Top Crossbar of T -->
+  <path d="M 120 160 C 120 142 134 128 152 128 L 360 128 C 378 128 392 142 392 160 C 392 178 378 192 360 192 L 152 192 C 134 192 120 178 120 160 Z" fill="url(#accentGrad)"/>
+  
+  <!-- Stem of T with dynamic upward angle -->
+  <path d="M 224 192 L 288 192 L 288 350 C 288 368 274 384 256 384 C 238 384 224 368 224 350 Z" fill="url(#accentGrad)"/>
+
+  <!-- Leadership Sparkle in Top Right -->
+  <path d="M 370 110 Q 370 140 400 140 Q 370 140 370 170 Q 370 140 340 140 Q 370 140 370 110 Z" fill="url(#sparkGrad)" filter="url(#glow)"/>
+
+  <!-- Ambassador Arc / Uplink Chevron -->
+  <path d="M 160 300 Q 256 360 352 300" fill="none" stroke="#38BDF8" stroke-width="12" stroke-linecap="round" opacity="0.6"/>
+  <path d="M 180 340 Q 256 390 332 340" fill="none" stroke="#1A9BD7" stroke-width="8" stroke-linecap="round" opacity="0.4"/>
+</svg>

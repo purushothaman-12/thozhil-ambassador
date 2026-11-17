@@ -1,0 +1,81 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { prisma } from '@/lib/prisma';
+import { getSessionUser } from '@/lib/authSession';
+import { assertPermission, Permissions, UnauthorizedError, ForbiddenError } from '@/lib/permissions';
+
+export async function GET(req: NextRequest) {
+  try {
+    const user = await getSessionUser(req);
+    if (!user) {
+      return NextResponse.json({ success: false, error: 'Authentication required' }, { status: 401 });
+    }
+
+    assertPermission(user.role, Permissions.AUDIT_LOGS_READ);
+
+    const { searchParams } = new URL(req.url);
+    const action = searchParams.get('action') || undefined;
+    const entityType = searchParams.get('entityType') || undefined;
+    const userId = searchParams.get('userId') || undefined;
+    const search = searchParams.get('search') || undefined;
+    const page = Math.max(1, parseInt(searchParams.get('page') || '1', 10));
+    const limit = Math.min(100, Math.max(1, parseInt(searchParams.get('limit') || '25', 10)));
+    const skip = (page - 1) * limit;
+
+    const where = {
+      ...(action ? { action: { contains: action, mode: 'insensitive' as const } } : {}),
+      ...(entityType ? { entityType: { contains: entityType, mode: 'insensitive' as const } } : {}),
+      ...(userId ? { userId } : {}),
+      ...(search
+        ? {
+            OR: [
+              { action: { contains: search, mode: 'insensitive' as const } },
+              { entityType: { contains: search, mode: 'insensitive' as const } },
+              { entityId: { contains: search, mode: 'insensitive' as const } },
+              { ipAddress: { contains: search, mode: 'insensitive' as const } },
+            ],
+          }
+        : {}),
+    };
+
+    const [logs, total] = await Promise.all([
+      prisma.auditLog.findMany({
+        where,
+        include: {
+          user: {
+            select: {
+              id: true,
+              name: true,
+              email: true,
+              role: true,
+            },
+          },
+        },
+        orderBy: { createdAt: 'desc' },
+        skip,
+        take: limit,
+      }),
+      prisma.auditLog.count({ where }),
+    ]);
+
+    return NextResponse.json({
+      success: true,
+      logs,
+      total,
+      page,
+      limit,
+      totalPages: Math.ceil(total / limit),
+    });
+  } catch (error: any) {
+    if (error instanceof UnauthorizedError) {
+      return NextResponse.json({ success: false, error: error.message }, { status: 401 });
+    }
+    if (error instanceof ForbiddenError) {
+      return NextResponse.json({ success: false, error: error.message }, { status: 403 });
+    }
+    console.error('[API /api/admin/audit-logs GET] Error:', error);
+    return NextResponse.json(
+      { success: false, error: error.message || 'Failed to list audit logs' },
+      { status: 500 }
+    );
+  }
+}
