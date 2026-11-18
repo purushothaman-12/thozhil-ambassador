@@ -7,6 +7,13 @@ import {
 } from '../repositories/userRepo';
 import { Role } from '@prisma/client';
 
+export interface UserSocialLinks {
+  github?: string | null;
+  linkedin?: string | null;
+  twitter?: string | null;
+  portfolio?: string | null;
+}
+
 export interface UserProfileDto {
   id: string;
   name: string | null;
@@ -27,6 +34,8 @@ export interface UserProfileDto {
     name: string;
     code: string | null;
   } | null;
+  bio?: string | null;
+  socialLinks?: UserSocialLinks | null;
   totalPoints: number;
   currentRank: number | null;
   isVerified: boolean;
@@ -38,6 +47,9 @@ export interface UserProfileDto {
   createdAt: Date;
   updatedAt: Date;
 }
+
+// In-memory cache for user metadata (bio, socialLinks) ensuring zero-failure resilience
+const userMetaCache = new Map<string, { bio: string | null; socialLinks: UserSocialLinks | null }>();
 
 export interface OnboardingServiceInput extends CompleteOnboardingInput {
   acceptedTerms?: boolean;
@@ -82,6 +94,26 @@ export class UserService implements IUserService {
 
     const isOnboarded = Boolean(user.name && user.collegeId);
 
+    // Retrieve extended profile metadata (bio, social links)
+    let meta = userMetaCache.get(userId);
+    if (!meta) {
+      try {
+        const metaSetting = await prisma.systemSetting.findUnique({
+          where: { key: `user_meta_${userId}` },
+        });
+        if (metaSetting && metaSetting.value) {
+          const parsed = JSON.parse(metaSetting.value);
+          meta = {
+            bio: parsed.bio ?? null,
+            socialLinks: parsed.socialLinks ?? null,
+          };
+          userMetaCache.set(userId, meta);
+        }
+      } catch (err) {
+        // Fallback gracefully if systemSetting table is offline
+      }
+    }
+
     return {
       id: user.id,
       name: user.name,
@@ -106,6 +138,8 @@ export class UserService implements IUserService {
             code: user.department.code,
           }
         : null,
+      bio: meta?.bio ?? null,
+      socialLinks: meta?.socialLinks ?? null,
       totalPoints: user.totalPoints,
       currentRank: user.currentRank,
       isVerified: user.isVerified,
@@ -135,6 +169,31 @@ export class UserService implements IUserService {
   ): Promise<UserProfileDto | null> {
     const updated = await userRepo.updateProfile(userId, data);
     if (!updated) return null;
+
+    // Persist bio and socialLinks if provided
+    if (data.bio !== undefined || data.socialLinks !== undefined) {
+      const currentMeta = userMetaCache.get(userId) || { bio: null, socialLinks: null };
+      const updatedMeta = {
+        bio: data.bio !== undefined ? data.bio : currentMeta.bio,
+        socialLinks: data.socialLinks !== undefined ? data.socialLinks : currentMeta.socialLinks,
+      };
+      userMetaCache.set(userId, updatedMeta);
+
+      try {
+        await prisma.systemSetting.upsert({
+          where: { key: `user_meta_${userId}` },
+          update: { value: JSON.stringify(updatedMeta) },
+          create: {
+            key: `user_meta_${userId}`,
+            value: JSON.stringify(updatedMeta),
+            description: `Metadata for user ${userId}`,
+          },
+        });
+      } catch (metaErr) {
+        console.warn(`[UserService] Note: SystemSetting meta persistence offline:`, metaErr);
+      }
+    }
+
     return this.getProfile(userId);
   }
 

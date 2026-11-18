@@ -37,7 +37,7 @@ export async function GET(request: NextRequest) {
       prisma.taskSubmission.count({ where: { userId: user.id, status: 'APPROVED' } }),
       prisma.taskSubmission.findMany({
         where: { userId: user.id },
-        take: 5,
+        take: 50,
         orderBy: { createdAt: 'desc' },
         include: {
           task: {
@@ -46,6 +46,14 @@ export async function GET(request: NextRequest) {
               title: true,
               points: true,
               deadline: true,
+            },
+          },
+          evidence: true,
+          reviewedBy: {
+            select: {
+              id: true,
+              name: true,
+              role: true,
             },
           },
         },

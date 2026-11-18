@@ -193,6 +193,13 @@ export const onboardingSchema = z.object({
   marketingConsent: z.boolean().default(false),
 });
 
+export const socialLinksSchema = z.object({
+  github: z.string().trim().url('Invalid GitHub URL').optional().or(z.literal('')).nullable(),
+  linkedin: z.string().trim().url('Invalid LinkedIn URL').optional().or(z.literal('')).nullable(),
+  twitter: z.string().trim().url('Invalid Twitter/X URL').optional().or(z.literal('')).nullable(),
+  portfolio: z.string().trim().url('Invalid Portfolio URL').optional().or(z.literal('')).nullable(),
+});
+
 export const profileUpdateSchema = z.object({
   name: z
     .string()
@@ -203,6 +210,13 @@ export const profileUpdateSchema = z.object({
   avatarUrl: z.string().trim().url('Invalid avatar URL').optional().nullable(),
   collegeId: z.string().trim().min(1).optional(),
   departmentId: z.string().trim().min(1).optional(),
+  bio: z
+    .string()
+    .trim()
+    .max(1000, 'Bio cannot exceed 1000 characters')
+    .optional()
+    .nullable(),
+  socialLinks: socialLinksSchema.optional().nullable(),
   phone: z
     .string()
     .trim()
@@ -284,7 +298,19 @@ export type TaskFilterInput = z.infer<typeof taskFilterSchema>;
 
 export const submissionEvidenceSchema = z.object({
   type: evidenceTypeEnum.default('LINK'),
-  url: z.string().trim().url('Evidence URL must be a valid URL'),
+  url: z
+    .string()
+    .trim()
+    .min(1, 'Evidence URL is required')
+    .refine((val) => {
+      if (val.startsWith('data:') || val.startsWith('blob:')) return true;
+      try {
+        const u = new URL(val);
+        return u.protocol === 'http:' || u.protocol === 'https:';
+      } catch {
+        return false;
+      }
+    }, 'Evidence URL must be a valid HTTP/HTTPS URL or data URL'),
   description: z.string().trim().max(500).optional().nullable(),
   fileKey: z.string().trim().optional().nullable(),
   fileSize: z.coerce.number().int().positive().optional().nullable(),

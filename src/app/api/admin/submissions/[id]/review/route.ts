@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { pointsService } from '@/server/services/pointsService';
 import { badgeService } from '@/server/services/badgeService';
+import { leaderboardService } from '@/server/services/leaderboardService';
 import { notificationService } from '@/server/services/notificationService';
 import { auditService } from '@/server/services/auditService';
 import { getSessionUser } from '@/lib/authSession';
@@ -68,6 +69,7 @@ export async function POST(
     });
 
     let newBadges: any[] = [];
+    let updatedRank: number | null = null;
 
     if (validated.status === 'APPROVED') {
       // 1. Award points via pointsService
@@ -83,14 +85,28 @@ export async function POST(
         console.error('[review] Failed to award points:', err);
       }
 
-      // 2. Evaluate badges via badgeService
+      // 2. Recalculate & update leaderboard rank
+      try {
+        const rankInfo = await leaderboardService.getUserRank(submission.userId);
+        if (rankInfo && rankInfo.rank) {
+          updatedRank = rankInfo.rank;
+          await prisma.user.update({
+            where: { id: submission.userId },
+            data: { currentRank: rankInfo.rank },
+          });
+        }
+      } catch (err) {
+        console.warn('[review] Failed to update user rank:', err);
+      }
+
+      // 3. Evaluate badges via badgeService
       try {
         newBadges = await badgeService.evaluateMilestones(submission.userId);
       } catch (err) {
         console.error('[review] Failed to evaluate badges:', err);
       }
 
-      // 3. Send notification to student
+      // 4. Send notification to student
       try {
         await notificationService.createNotification(
           submission.userId,
@@ -157,6 +173,7 @@ export async function POST(
       submission: updatedSubmission,
       awardedPoints: validated.status === 'APPROVED' ? pointsToAward : 0,
       newBadges,
+      currentRank: updatedRank,
     });
   } catch (error: any) {
     if (error instanceof UnauthorizedError) {

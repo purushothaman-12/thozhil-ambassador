@@ -51,6 +51,8 @@ export async function GET(req: NextRequest) {
               name: true,
               email: true,
               avatarUrl: true,
+              totalPoints: true,
+              currentRank: true,
               college: { select: { id: true, name: true, code: true } },
               department: { select: { id: true, name: true } },
             },

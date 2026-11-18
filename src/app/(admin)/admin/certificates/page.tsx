@@ -19,6 +19,9 @@ import {
   ChevronLeft,
   ChevronRight,
   ShieldCheck,
+  Zap,
+  Coins,
+  Sparkles,
 } from 'lucide-react';
 
 interface CertificateItem {
@@ -40,10 +43,36 @@ interface CertificateItem {
   };
 }
 
+interface EligibleAmbassador {
+  id: string;
+  name: string | null;
+  email: string | null;
+  avatarUrl: string | null;
+  role: string;
+  totalPoints: number;
+  currentRank: number | null;
+  college: { id: string; name: string; code: string | null } | null;
+  department: { id: string; name: string } | null;
+  approvedSubmissionsCount: number;
+  hasCertificate: boolean;
+  latestCertificate: {
+    id: string;
+    certificateNumber: string;
+    title: string;
+    issuedAt: string;
+  } | null;
+}
+
 export default function AdminCertificatesPage() {
+  const [activeTab, setActiveTab] = useState<'ELIGIBLE' | 'LEDGER'>('ELIGIBLE');
   const [certificates, setCertificates] = useState<CertificateItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  // Eligible Ambassadors State
+  const [eligibleAmbassadors, setEligibleAmbassadors] = useState<EligibleAmbassador[]>([]);
+  const [loadingEligible, setLoadingEligible] = useState(false);
+  const [issuingUserId, setIssuingUserId] = useState<string | null>(null);
 
   // Search & Pagination
   const [search, setSearch] = useState('');
@@ -97,9 +126,61 @@ export default function AdminCertificatesPage() {
     }
   }, [search, page]);
 
+  const fetchEligible = useCallback(async () => {
+    setLoadingEligible(true);
+    try {
+      const params = new URLSearchParams();
+      if (search.trim()) params.set('search', search.trim());
+      const res = await fetch(`/api/admin/certificates/eligible?${params.toString()}`);
+      const data = await res.json();
+      if (data.success) {
+        setEligibleAmbassadors(data.ambassadors || []);
+      }
+    } catch (e) {
+      console.error('Error fetching eligible ambassadors:', e);
+    } finally {
+      setLoadingEligible(false);
+    }
+  }, [search]);
+
   useEffect(() => {
     fetchCertificates();
-  }, [fetchCertificates]);
+    fetchEligible();
+  }, [fetchCertificates, fetchEligible]);
+
+  // One-click certificate issuance
+  const handleOneClickIssue = async (ambassador: EligibleAmbassador) => {
+    setIssuingUserId(ambassador.id);
+    try {
+      const res = await fetch('/api/admin/certificates/issue', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          userId: ambassador.id,
+          title: 'Official Thozhil Campus Ambassador Certificate 2026',
+          description:
+            'Awarded in recognition of outstanding initiative, leadership, and exemplary student ambassadorship in the Thozhil network.',
+        }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setToastMessage(
+          `Official Certificate ${data.certificate.certificateNumber} issued to ${
+            ambassador.name || 'Ambassador'
+          }!`
+        );
+        setTimeout(() => setToastMessage(null), 5000);
+        fetchEligible();
+        fetchCertificates();
+      } else {
+        alert(data.error || 'Failed to issue certificate');
+      }
+    } catch (err: any) {
+      alert(err.message || 'Error processing 1-click certificate issuance');
+    } finally {
+      setIssuingUserId(null);
+    }
+  };
 
   // Search users for issuance
   useEffect(() => {
@@ -237,6 +318,213 @@ export default function AdminCertificatesPage() {
           </button>
         </div>
       )}
+
+      {/* Workflow Tabs */}
+      <div className="flex items-center gap-3 border-b border-slate-200">
+        <button
+          onClick={() => setActiveTab('ELIGIBLE')}
+          className={`flex items-center gap-2 px-4 py-2.5 text-xs font-bold border-b-2 transition-all ${
+            activeTab === 'ELIGIBLE'
+              ? 'border-[#0B3C5D] text-[#0B3C5D]'
+              : 'border-transparent text-slate-500 hover:text-slate-900'
+          }`}
+        >
+          <Zap className="w-4 h-4 text-[#F5B700]" />
+          <span>Eligible Ambassadors (1-Click Issuance)</span>
+          <span className="px-2 py-0.5 rounded-full text-[11px] font-mono font-bold bg-amber-100 text-amber-900">
+            {eligibleAmbassadors.filter((a) => !a.hasCertificate).length} ready
+          </span>
+        </button>
+
+        <button
+          onClick={() => setActiveTab('LEDGER')}
+          className={`flex items-center gap-2 px-4 py-2.5 text-xs font-bold border-b-2 transition-all ${
+            activeTab === 'LEDGER'
+              ? 'border-[#0B3C5D] text-[#0B3C5D]'
+              : 'border-transparent text-slate-500 hover:text-slate-900'
+          }`}
+        >
+          <Award className="w-4 h-4 text-[#1A9BD7]" />
+          <span>Issued Certificate Ledger</span>
+          <span className="px-2 py-0.5 rounded-full text-[11px] font-mono font-bold bg-slate-100 text-slate-700">
+            {totalCount} total
+          </span>
+        </button>
+      </div>
+
+      {activeTab === 'ELIGIBLE' ? (
+        /* Eligible Ambassadors Tab */
+        <div className="space-y-4">
+          <div className="flex items-center justify-between gap-3 bg-white p-3 rounded-xl border border-slate-200 shadow-xs">
+            <div className="relative flex-1 max-w-md">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search eligible ambassadors by name or email..."
+                className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1A9BD7]"
+              />
+            </div>
+            <div className="text-xs text-slate-500 font-mono">
+              {eligibleAmbassadors.length} eligible ambassadors listed
+            </div>
+          </div>
+
+          <div className="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead className="bg-slate-50 border-b border-slate-200 font-mono uppercase text-[11px] text-slate-500 font-bold tracking-wider">
+                  <tr>
+                    <th className="py-3 px-4">Ambassador Profile</th>
+                    <th className="py-3 px-4">College & Dept</th>
+                    <th className="py-3 px-4">Points & Rank</th>
+                    <th className="py-3 px-4 text-center">Approved Proofs</th>
+                    <th className="py-3 px-4">Credential Status</th>
+                    <th className="py-3 px-4 text-right">Issuance Action</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 font-medium">
+                  {loadingEligible ? (
+                    <tr>
+                      <td colSpan={6} className="py-12 text-center text-slate-400">
+                        <div className="flex flex-col items-center justify-center gap-2">
+                          <RefreshCw className="w-6 h-6 animate-spin text-[#1A9BD7]" />
+                          <span>Scanning for eligible campus ambassadors...</span>
+                        </div>
+                      </td>
+                    </tr>
+                  ) : eligibleAmbassadors.length === 0 ? (
+                    <tr>
+                      <td colSpan={6} className="py-12 text-center text-slate-400">
+                        <div className="flex flex-col items-center justify-center gap-2">
+                          <CheckCircle className="w-8 h-8 text-slate-300" />
+                          <span className="font-semibold text-slate-700">No eligible ambassadors found</span>
+                          <span className="text-xs text-slate-500">
+                            Ambassadors with completed tasks or points will automatically appear here.
+                          </span>
+                        </div>
+                      </td>
+                    </tr>
+                  ) : (
+                    eligibleAmbassadors.map((amb) => (
+                      <tr key={amb.id} className="hover:bg-slate-50/80 transition-colors">
+                        {/* Ambassador Profile */}
+                        <td className="py-3.5 px-4">
+                          <div className="flex items-center gap-2.5">
+                            <div className="w-8 h-8 rounded-full bg-[#0B3C5D] text-white font-bold flex items-center justify-center shrink-0 overflow-hidden text-xs">
+                              {amb.avatarUrl ? (
+                                <img src={amb.avatarUrl} alt={amb.name || 'User'} className="w-full h-full object-cover" />
+                              ) : (
+                                (amb.name || 'A')[0].toUpperCase()
+                              )}
+                            </div>
+                            <div className="min-w-0">
+                              <p className="font-semibold text-slate-900 truncate">{amb.name || 'Unnamed Student'}</p>
+                              <p className="text-[11px] text-slate-500 font-mono truncate">{amb.email}</p>
+                            </div>
+                          </div>
+                        </td>
+
+                        {/* College & Department */}
+                        <td className="py-3.5 px-4 text-slate-600">
+                          <div className="truncate max-w-[190px] font-medium text-slate-800">
+                            {amb.college?.name || 'Unassigned College'}
+                          </div>
+                          {amb.department && (
+                            <div className="text-[10px] text-slate-400 truncate">{amb.department.name}</div>
+                          )}
+                        </td>
+
+                        {/* Points & Rank */}
+                        <td className="py-3.5 px-4">
+                          <div className="flex items-center gap-1 font-mono text-xs font-bold text-slate-900">
+                            <Coins className="w-3.5 h-3.5 text-[#F5B700]" />
+                            <span>{amb.totalPoints.toLocaleString()} pts</span>
+                          </div>
+                          {amb.currentRank && (
+                            <div className="text-[10px] font-mono text-[#0A5C8F]">Rank #{amb.currentRank}</div>
+                          )}
+                        </td>
+
+                        {/* Approved Deliverables */}
+                        <td className="py-3.5 px-4 text-center">
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            {amb.approvedSubmissionsCount} verified
+                          </span>
+                        </td>
+
+                        {/* Credential Status */}
+                        <td className="py-3.5 px-4">
+                          {amb.hasCertificate && amb.latestCertificate ? (
+                            <div className="space-y-0.5">
+                              <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 font-mono bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                                <ShieldCheck className="w-3 h-3 text-emerald-600" />
+                                {amb.latestCertificate.certificateNumber}
+                              </span>
+                              <div className="text-[10px] text-slate-400 font-mono">
+                                Issued: {new Date(amb.latestCertificate.issuedAt).toLocaleDateString()}
+                              </div>
+                            </div>
+                          ) : (
+                            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-700 font-mono bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
+                              <Sparkles className="w-3 h-3 text-amber-500" />
+                              Ready for Issuance
+                            </span>
+                          )}
+                        </td>
+
+                        {/* Issuance Action */}
+                        <td className="py-3.5 px-4 text-right">
+                          {amb.hasCertificate && amb.latestCertificate ? (
+                            <div className="flex items-center justify-end gap-1.5">
+                              <Link
+                                href={`/verify/certificate/${amb.latestCertificate.certificateNumber}`}
+                                target="_blank"
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-sky-50 text-[#0A5C8F] border border-slate-200 transition-colors"
+                              >
+                                <span>View Cert</span>
+                                <ExternalLink className="w-3 h-3" />
+                              </Link>
+                              <button
+                                onClick={() =>
+                                  copyToClipboard(
+                                    `https://thozil-ambassador.vercel.app/verify/certificate/${amb.latestCertificate?.certificateNumber}`
+                                  )
+                                }
+                                className="p-1.5 rounded-lg border border-slate-200 text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors"
+                                title="Copy Verification URL"
+                              >
+                                <Copy className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                          ) : (
+                            <button
+                              onClick={() => handleOneClickIssue(amb)}
+                              disabled={issuingUserId === amb.id}
+                              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#0B3C5D] text-white hover:bg-[#07263b] shadow-xs transition-all active:scale-[0.98] disabled:opacity-50"
+                              title="Generate THOZHIL-2026-XXX Official Certificate"
+                            >
+                              {issuingUserId === amb.id ? (
+                                <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                              ) : (
+                                <Zap className="w-3.5 h-3.5 text-[#F5B700]" />
+                              )}
+                              <span>1-Click Issue Certificate</span>
+                            </button>
+                          )}
+                        </td>
+                      </tr>
+                    ))
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      ) : (
+        /* Issued Ledger Tab */
+        <div className="space-y-4">
 
       {/* Search Bar */}
       <div className="flex items-center justify-between gap-3 bg-white p-3 rounded-xl border border-slate-200 shadow-xs">
@@ -407,6 +695,8 @@ export default function AdminCertificatesPage() {
           </div>
         )}
       </div>
+      </div>
+      )}
 
       {/* Manual Certificate Issuance Modal */}
       {isIssueModalOpen && (

@@ -35,6 +35,7 @@ export async function POST(req: NextRequest) {
     const certificate = await certificateService.issueCertificate({
       userId: validated.userId,
       title: validated.title,
+      certificateNumber: validated.certificateNumber,
       description: validated.description,
       metadata: validated.metadata,
       pdfUrl: validated.pdfUrl,

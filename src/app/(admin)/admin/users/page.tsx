@@ -22,6 +22,7 @@ import {
   Phone,
   Mail,
   Award,
+  GraduationCap,
 } from 'lucide-react';
 
 interface UserItem {
@@ -118,6 +119,33 @@ export default function AdminUsersPage() {
     setIsRoleModalOpen(true);
   };
 
+  const [promotingUserId, setPromotingUserId] = useState<string | null>(null);
+
+  // Quick 1-click promotion to Ambassador or Mentor
+  const handlePromoteUser = async (user: UserItem, targetRole: 'AMBASSADOR' | 'MENTOR') => {
+    setPromotingUserId(user.id);
+    try {
+      const res = await fetch(`/api/admin/users/${user.id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ role: targetRole }),
+      });
+      const json = await res.json();
+      if (json.success) {
+        const logId = json.auditLogId ? ` (AuditLog #${json.auditLogId.slice(-6)})` : '';
+        setToastMessage(`Promoted ${user.name || 'User'} to ${targetRole} cleanly!${logId}`);
+        setTimeout(() => setToastMessage(null), 5000);
+        fetchUsers();
+      } else {
+        alert(json.error || `Failed to promote user to ${targetRole}`);
+      }
+    } catch (err: any) {
+      alert(err.message || 'Network error updating user role');
+    } finally {
+      setPromotingUserId(null);
+    }
+  };
+
   // Submit Role Change PATCH /api/admin/users/[id]
   const handleSaveRole = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -135,8 +163,9 @@ export default function AdminUsersPage() {
 
       const json = await res.json();
       if (json.success) {
-        setToastMessage(`Updated ${selectedUser.name || 'User'}'s role to ${newRole}`);
-        setTimeout(() => setToastMessage(null), 4000);
+        const logId = json.auditLogId ? ` (AuditLog #${json.auditLogId.slice(-6)})` : '';
+        setToastMessage(`Updated ${selectedUser.name || 'User'}'s role to ${newRole}${logId}`);
+        setTimeout(() => setToastMessage(null), 5000);
         setIsRoleModalOpen(false);
         fetchUsers();
       } else {
@@ -454,11 +483,37 @@ export default function AdminUsersPage() {
 
                     {/* Actions */}
                     <td className="py-3.5 px-4 text-right">
-                      <div className="flex items-center justify-end gap-2">
+                      <div className="flex items-center justify-end gap-1.5">
+                        {u.role === 'STUDENT' && (
+                          <button
+                            onClick={() => handlePromoteUser(u, 'AMBASSADOR')}
+                            disabled={promotingUserId === u.id}
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 transition-colors disabled:opacity-50"
+                            title="Promote directly to Ambassador with AuditLog tracking"
+                          >
+                            {promotingUserId === u.id ? (
+                              <RefreshCw className="w-3 h-3 animate-spin" />
+                            ) : (
+                              <Sparkles className="w-3 h-3 text-blue-600" />
+                            )}
+                            <span>To Ambassador</span>
+                          </button>
+                        )}
+                        {(u.role === 'STUDENT' || u.role === 'AMBASSADOR') && (
+                          <button
+                            onClick={() => handlePromoteUser(u, 'MENTOR')}
+                            disabled={promotingUserId === u.id}
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold bg-purple-50 text-purple-700 hover:bg-purple-100 border border-purple-200 transition-colors disabled:opacity-50"
+                            title="Promote directly to Mentor with AuditLog tracking"
+                          >
+                            <GraduationCap className="w-3 h-3 text-purple-600" />
+                            <span>To Mentor</span>
+                          </button>
+                        )}
                         <button
                           onClick={() => handleOpenRoleModal(u)}
                           className="px-2 py-1 rounded-md text-xs font-semibold border border-slate-200 text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition-colors"
-                          title="Change Role"
+                          title="Manage Role & RBAC Permissions"
                         >
                           Role
                         </button>
@@ -541,9 +596,53 @@ export default function AdminUsersPage() {
                 </div>
               </div>
 
+              {/* Quick Role Presets */}
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2 font-mono">
-                  Select Target RBAC Role
+                  Quick Promotion Presets
+                </label>
+                <div className="grid grid-cols-2 gap-2 mb-3">
+                  <button
+                    type="button"
+                    onClick={() => setNewRole('AMBASSADOR')}
+                    className={`p-3 rounded-xl border text-left transition-all ${
+                      newRole === 'AMBASSADOR'
+                        ? 'border-blue-500 bg-blue-50/80 ring-1 ring-blue-500 shadow-xs'
+                        : 'border-slate-200 bg-white hover:bg-slate-50'
+                    }`}
+                  >
+                    <div className="flex items-center gap-1.5 font-bold text-xs text-blue-900">
+                      <Sparkles className="w-3.5 h-3.5 text-blue-600" />
+                      <span>Campus Ambassador</span>
+                    </div>
+                    <p className="text-[10px] text-slate-500 mt-1 leading-snug">
+                      Lead college initiatives and coordinate campus challenges.
+                    </p>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setNewRole('MENTOR')}
+                    className={`p-3 rounded-xl border text-left transition-all ${
+                      newRole === 'MENTOR'
+                        ? 'border-purple-500 bg-purple-50/80 ring-1 ring-purple-500 shadow-xs'
+                        : 'border-slate-200 bg-white hover:bg-slate-50'
+                    }`}
+                  >
+                    <div className="flex items-center gap-1.5 font-bold text-xs text-purple-900">
+                      <GraduationCap className="w-3.5 h-3.5 text-purple-600" />
+                      <span>Technical Mentor</span>
+                    </div>
+                    <p className="text-[10px] text-slate-500 mt-1 leading-snug">
+                      Evaluate student submissions and advise ambassadors.
+                    </p>
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1 font-mono">
+                  Or Select Any Platform Role
                 </label>
                 <select
                   value={newRole}
@@ -556,9 +655,15 @@ export default function AdminUsersPage() {
                     </option>
                   ))}
                 </select>
-                <p className="text-[11px] text-slate-500 mt-1.5">
-                  Notice: Hierarchical role protection prevents assigning a role equal to or higher than your current level (unless you are SUPER_ADMIN).
-                </p>
+                <div className="mt-2 p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-[11px] text-slate-600 space-y-1">
+                  <div className="flex items-center gap-1.5 font-semibold text-slate-800">
+                    <Shield className="w-3.5 h-3.5 text-[#0B3C5D]" />
+                    <span>Instant AuditLog Enforcement</span>
+                  </div>
+                  <p className="text-[10px] text-slate-500">
+                    Every role mutation is permanently tracked in the AuditLog with actor ID, timestamp, prior role, and network IP.
+                  </p>
+                </div>
               </div>
 
               <div className="pt-3 border-t border-slate-200 flex items-center justify-end gap-2.5">

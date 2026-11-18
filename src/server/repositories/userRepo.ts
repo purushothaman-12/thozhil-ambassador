@@ -29,6 +29,13 @@ export interface UpdateProfileInput {
   avatarUrl?: string | null;
   collegeId?: string | null;
   departmentId?: string | null;
+  bio?: string | null;
+  socialLinks?: {
+    github?: string | null;
+    linkedin?: string | null;
+    twitter?: string | null;
+    portfolio?: string | null;
+  } | null;
 }
 
 export interface CompleteOnboardingInput {

@@ -20,6 +20,7 @@ import {
   RefreshCw,
   X,
   Sparkles,
+  Edit,
 } from 'lucide-react';
 
 interface SubmissionEvidence {
@@ -52,6 +53,8 @@ interface SubmissionItem {
     name: string | null;
     email: string | null;
     avatarUrl: string | null;
+    totalPoints?: number;
+    currentRank?: number | null;
     college: { id: string; name: string; code: string | null } | null;
     department: { id: string; name: string } | null;
   };
@@ -118,6 +121,40 @@ export default function AdminSubmissionsPage() {
   useEffect(() => {
     fetchSubmissions();
   }, [fetchSubmissions]);
+
+  // Quick 1-click Approve handler
+  const [quickApprovingId, setQuickApprovingId] = useState<string | null>(null);
+
+  const handleQuickApprove = async (sub: SubmissionItem) => {
+    setQuickApprovingId(sub.id);
+    try {
+      const res = await fetch(`/api/admin/submissions/${sub.id}/review`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          status: 'APPROVED',
+          awardedPoints: sub.task.points,
+          feedback: 'Deliverable verified and approved.',
+        }),
+      });
+      const result = await res.json();
+      if (result.success) {
+        setSuccessToast(
+          `Approved ${sub.user.name || 'Student'}'s submission! +${sub.task.points} pts awarded${
+            result.currentRank ? ` (Rank #${result.currentRank})` : ''
+          }.`
+        );
+        setTimeout(() => setSuccessToast(null), 4000);
+        fetchSubmissions();
+      } else {
+        alert(result.error || 'Failed to approve submission');
+      }
+    } catch (err: any) {
+      alert(err.message || 'Error executing quick approval');
+    } finally {
+      setQuickApprovingId(null);
+    }
+  };
 
   // Open review modal
   const handleOpenReview = (submission: SubmissionItem, action: 'APPROVED' | 'REJECTED' = 'APPROVED') => {
@@ -416,15 +453,54 @@ export default function AdminSubmissionsPage() {
 
                     {/* Action buttons */}
                     <td className="py-3.5 px-4 text-right">
-                      <div className="flex items-center justify-end gap-1.5">
-                        <button
-                          onClick={() => handleOpenReview(sub, 'APPROVED')}
-                          className="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-[#0B3C5D] text-white hover:bg-[#07263b] transition-all shadow-xs"
-                          title="Evaluate & Score"
-                        >
-                          Review
-                        </button>
-                      </div>
+                      {sub.status === 'PENDING' ? (
+                        <div className="flex items-center justify-end gap-1.5">
+                          <button
+                            onClick={() => handleQuickApprove(sub)}
+                            disabled={quickApprovingId === sub.id}
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 transition-all shadow-xs disabled:opacity-50"
+                            title={`1-Click Approve & Award ${sub.task.points} pts`}
+                          >
+                            {quickApprovingId === sub.id ? (
+                              <RefreshCw className="w-3 h-3 animate-spin" />
+                            ) : (
+                              <CheckCircle className="w-3 h-3" />
+                            )}
+                            <span>Approve</span>
+                          </button>
+                          <button
+                            onClick={() => handleOpenReview(sub, 'REJECTED')}
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-white text-rose-700 border border-rose-200 hover:bg-rose-50 transition-all shadow-xs"
+                            title="Reject with Feedback"
+                          >
+                            <XCircle className="w-3 h-3" />
+                            <span>Reject</span>
+                          </button>
+                          <button
+                            onClick={() => handleOpenReview(sub, 'APPROVED')}
+                            className="px-2 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all"
+                            title="Custom Score & Feedback"
+                          >
+                            Review
+                          </button>
+                        </div>
+                      ) : (
+                        <div className="flex items-center justify-end gap-1.5">
+                          <button
+                            onClick={() => handleOpenEvidence(sub)}
+                            className="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all"
+                          >
+                            Details
+                          </button>
+                          <button
+                            onClick={() => handleOpenReview(sub, sub.status as any)}
+                            className="p-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-700 hover:bg-slate-100"
+                            title="Edit Review Decision"
+                          >
+                            <Edit className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      )}
                     </td>
                   </tr>
                 ))
@@ -482,20 +558,44 @@ export default function AdminSubmissionsPage() {
 
             <div className="p-6 overflow-y-auto space-y-4">
               {/* Ambassador Context */}
-              <div className="p-3.5 rounded-xl bg-sky-50/60 border border-sky-100 flex items-center justify-between text-xs">
-                <div>
-                  <span className="font-bold text-slate-800">
-                    {selectedSubmission.user.name || 'Student'}
-                  </span>
-                  <span className="text-slate-500 ml-2">({selectedSubmission.user.email})</span>
-                  <div className="text-[11px] text-slate-600 mt-0.5">
-                    {selectedSubmission.user.college?.name}
+              <div className="p-4 rounded-xl bg-sky-50/70 border border-sky-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-[#0B3C5D] text-white font-bold flex items-center justify-center shrink-0 overflow-hidden text-sm shadow-xs">
+                    {selectedSubmission.user.avatarUrl ? (
+                      <img
+                        src={selectedSubmission.user.avatarUrl}
+                        alt={selectedSubmission.user.name || 'User'}
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      (selectedSubmission.user.name || 'S')[0].toUpperCase()
+                    )}
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="font-bold text-slate-900 text-sm">
+                        {selectedSubmission.user.name || 'Student'}
+                      </span>
+                      {selectedSubmission.user.currentRank && (
+                        <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-[#0A5C8F] text-white">
+                          Rank #{selectedSubmission.user.currentRank}
+                        </span>
+                      )}
+                    </div>
+                    <span className="text-slate-500 font-mono text-[11px]">{selectedSubmission.user.email}</span>
+                    <div className="text-[11px] text-slate-600 mt-0.5">
+                      {selectedSubmission.user.college?.name || 'Unassigned College'}
+                      {selectedSubmission.user.department ? ` • ${selectedSubmission.user.department.name}` : ''}
+                    </div>
                   </div>
                 </div>
-                <div className="text-right">
-                  <span className="font-mono font-bold text-[#0A5C8F]">
-                    {selectedSubmission.task.points} Points Available
+                <div className="text-left sm:text-right pt-2 sm:pt-0 border-t sm:border-t-0 border-sky-200">
+                  <span className="font-mono font-bold text-[#0A5C8F] text-sm">
+                    {selectedSubmission.task.points} Points
                   </span>
+                  <div className="text-[11px] text-slate-500 font-mono">
+                    Lifetime: {selectedSubmission.user.totalPoints ?? 0} pts
+                  </div>
                 </div>
               </div>
 
@@ -503,9 +603,9 @@ export default function AdminSubmissionsPage() {
               {selectedSubmission.notes && (
                 <div>
                   <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5 font-mono">
-                    Student Notes / Description
+                    Student Submission Notes
                   </h4>
-                  <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-800 whitespace-pre-wrap">
+                  <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-800 whitespace-pre-wrap leading-relaxed">
                     {selectedSubmission.notes}
                   </div>
                 </div>
@@ -514,67 +614,119 @@ export default function AdminSubmissionsPage() {
               {/* Evidence items */}
               <div>
                 <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2 font-mono">
-                  Submitted Proof Files & Links ({selectedSubmission.evidence.length})
+                  Submitted Proof Files & Deliverables ({selectedSubmission.evidence.length})
                 </h4>
 
                 {selectedSubmission.evidence.length === 0 ? (
                   <p className="text-xs text-slate-400 italic">No evidence files attached.</p>
                 ) : (
-                  <div className="space-y-2.5">
-                    {selectedSubmission.evidence.map((ev, idx) => (
-                      <div
-                        key={ev.id || idx}
-                        className="p-3 rounded-lg border border-slate-200 hover:border-[#1A9BD7] bg-white transition-all flex items-center justify-between gap-3 text-xs"
-                      >
-                        <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                          <FileText className="w-4 h-4 text-[#1A9BD7] shrink-0" />
-                          <div className="min-w-0">
-                            <span className="font-mono uppercase text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 mr-2">
-                              {ev.type}
-                            </span>
-                            {ev.description && (
-                              <p className="font-medium text-slate-800 text-xs truncate">
-                                {ev.description}
-                              </p>
-                            )}
-                            <p className="text-[11px] text-slate-500 truncate font-mono">
-                              {ev.url}
-                            </p>
-                          </div>
-                        </div>
+                  <div className="space-y-3">
+                    {selectedSubmission.evidence.map((ev, idx) => {
+                      const isImage =
+                        ev.type === 'IMAGE' ||
+                        ev.mimeType?.startsWith('image/') ||
+                        ev.url.startsWith('data:image/') ||
+                        /\.(png|jpe?g|webp|gif|svg)($|\?)/i.test(ev.url);
 
-                        <a
-                          href={ev.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-sky-50 text-[#0A5C8F] hover:bg-[#1A9BD7] hover:text-white transition-all text-xs font-semibold shrink-0"
+                      return (
+                        <div
+                          key={ev.id || idx}
+                          className="p-3.5 rounded-xl border border-slate-200 hover:border-[#1A9BD7] bg-white transition-all text-xs space-y-2.5"
                         >
-                          <span>Open Proof</span>
-                          <ExternalLink className="w-3 h-3" />
-                        </a>
-                      </div>
-                    ))}
+                          <div className="flex items-center justify-between gap-3">
+                            <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                              <FileText className="w-4 h-4 text-[#1A9BD7] shrink-0" />
+                              <div className="min-w-0">
+                                <span className="font-mono uppercase text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 mr-2">
+                                  {ev.type}
+                                </span>
+                                {ev.description && (
+                                  <span className="font-semibold text-slate-800 text-xs mr-2">
+                                    {ev.description}
+                                  </span>
+                                )}
+                                <span className="text-[11px] text-slate-500 font-mono truncate inline-block max-w-[200px] sm:max-w-xs align-bottom">
+                                  {ev.url}
+                                </span>
+                              </div>
+                            </div>
+
+                            <a
+                              href={ev.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-sky-50 text-[#0A5C8F] hover:bg-[#1A9BD7] hover:text-white transition-all text-xs font-semibold shrink-0"
+                            >
+                              <span>Open External</span>
+                              <ExternalLink className="w-3 h-3" />
+                            </a>
+                          </div>
+
+                          {/* Image preview rendering */}
+                          {isImage && (
+                            <div className="mt-2 rounded-lg overflow-hidden border border-slate-200 bg-slate-950/5 p-2 flex items-center justify-center max-h-72">
+                              <img
+                                src={ev.url}
+                                alt="Proof Deliverable Preview"
+                                className="max-h-64 max-w-full object-contain rounded shadow-xs"
+                                onError={(e) => {
+                                  (e.target as HTMLElement).style.display = 'none';
+                                }}
+                              />
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
                   </div>
                 )}
               </div>
             </div>
 
-            <div className="p-4 border-t border-slate-200 bg-slate-50 flex items-center justify-end gap-2.5">
+            <div className="p-4 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2.5">
               <button
                 onClick={() => setIsEvidenceModalOpen(false)}
-                className="px-4 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-200"
+                className="px-4 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-200 transition-colors"
               >
                 Close Preview
               </button>
-              <button
-                onClick={() => {
-                  setIsEvidenceModalOpen(false);
-                  handleOpenReview(selectedSubmission, 'APPROVED');
-                }}
-                className="px-4 py-2 rounded-lg text-xs font-bold bg-[#0B3C5D] text-white hover:bg-[#07263b] shadow-xs"
-              >
-                Proceed to Review
-              </button>
+
+              <div className="flex items-center gap-2">
+                {selectedSubmission.status === 'PENDING' ? (
+                  <>
+                    <button
+                      onClick={() => {
+                        setIsEvidenceModalOpen(false);
+                        handleOpenReview(selectedSubmission, 'REJECTED');
+                      }}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold bg-white text-rose-700 border border-rose-300 hover:bg-rose-50 shadow-xs transition-colors"
+                    >
+                      <XCircle className="w-3.5 h-3.5" />
+                      <span>Reject with Feedback</span>
+                    </button>
+                    <button
+                      onClick={() => {
+                        setIsEvidenceModalOpen(false);
+                        handleQuickApprove(selectedSubmission);
+                      }}
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 shadow-xs transition-colors"
+                    >
+                      <CheckCircle className="w-3.5 h-3.5" />
+                      <span>1-Click Approve (+{selectedSubmission.task.points} pts)</span>
+                    </button>
+                  </>
+                ) : (
+                  <button
+                    onClick={() => {
+                      setIsEvidenceModalOpen(false);
+                      handleOpenReview(selectedSubmission, 'APPROVED');
+                    }}
+                    className="px-4 py-2 rounded-lg text-xs font-bold bg-[#0B3C5D] text-white hover:bg-[#07263b] shadow-xs"
+                  >
+                    Adjust Score / Feedback
+                  </button>
+                )}
+              </div>
             </div>
           </div>
         </div>

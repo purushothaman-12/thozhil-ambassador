@@ -35,6 +35,7 @@ export interface StudentUser {
   role: string;
   avatarUrl: string | null;
   totalPoints: number;
+  isOnboarded?: boolean;
   college?: {
     id: string;
     name: string;
@@ -142,6 +143,13 @@ export default function StudentPortalLayout({
     refreshUser();
     refreshNotifications();
   }, [refreshUser, refreshNotifications]);
+
+  // Ensure newly logged-in users who have not onboarded are routed to onboarding
+  React.useEffect(() => {
+    if (user && user.isOnboarded === false && pathname !== '/onboarding') {
+      router.replace('/onboarding');
+    }
+  }, [user, pathname, router]);
 
   // Close notifications popover on click outside
   React.useEffect(() => {

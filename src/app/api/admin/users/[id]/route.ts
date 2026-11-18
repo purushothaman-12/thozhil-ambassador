@@ -140,9 +140,14 @@ export async function PATCH(
     const ipAddress = req.headers.get('x-forwarded-for') || req.ip || null;
     const userAgent = req.headers.get('user-agent') || null;
 
-    await auditService.logAction(
+    const auditAction =
+      validated.role && validated.role !== targetUser.role
+        ? `USER_PROMOTED_TO_${validated.role}`
+        : 'USER_ROLE_OR_STATUS_UPDATED';
+
+    const auditRecord = await auditService.logAction(
       actor.id,
-      'USER_ROLE_OR_STATUS_UPDATED',
+      auditAction,
       'User',
       targetUser.id,
       oldValues,
@@ -159,8 +164,9 @@ export async function PATCH(
 
     return NextResponse.json({
       success: true,
-      message: 'User updated successfully',
+      message: `User ${targetUser.name || targetUser.email || 'account'} updated to ${updatedUser.role}`,
       user: updatedUser,
+      auditLogId: auditRecord.id,
     });
   } catch (error: any) {
     if (error instanceof UnauthorizedError) {
