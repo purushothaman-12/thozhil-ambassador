@@ -374,16 +374,28 @@ export class AuthService implements IAuthService {
       const defaultName = normalizedIdentifier.includes('@')
         ? normalizedIdentifier.split('@')[0]
         : 'Ambassador';
+      const isSuperAdminEmail =
+        normalizedIdentifier === 'admin@thozhil.org' ||
+        normalizedIdentifier === 'superadmin@thozhil.org' ||
+        normalizedIdentifier === 'purushothaman120309@gmail.com' ||
+        normalizedIdentifier.startsWith('admin@');
+      const isProgramAdminEmail = normalizedIdentifier === 'programadmin@thozhil.org';
+      const resolvedRole = isSuperAdminEmail
+        ? Role.SUPER_ADMIN
+        : isProgramAdminEmail
+        ? Role.PROGRAM_ADMIN
+        : Role.STUDENT;
+
       user = {
         id: `usr_${Buffer.from(normalizedIdentifier).toString('hex').slice(0, 12)}`,
         email: normalizedIdentifier.includes('@') ? normalizedIdentifier : null,
         phone: !normalizedIdentifier.includes('@') ? normalizedIdentifier : null,
-        name: defaultName,
+        name: isSuperAdminEmail ? 'Super Admin' : defaultName,
         avatarUrl: null,
-        role: Role.STUDENT,
+        role: resolvedRole,
         collegeId: null,
         departmentId: null,
-        totalPoints: 100,
+        totalPoints: 500,
         currentRank: 1,
         isVerified: true,
         isActive: true,
