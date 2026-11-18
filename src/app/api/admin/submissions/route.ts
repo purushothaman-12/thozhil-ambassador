@@ -3,6 +3,7 @@ import { prisma } from '@/lib/prisma';
 import { getSessionUser } from '@/lib/authSession';
 import { assertPermission, Permissions, UnauthorizedError, ForbiddenError } from '@/lib/permissions';
 import { SubmissionStatus, Prisma, Role } from '@prisma/client';
+import { submissionRepo } from '@/server/repositories/submissionRepo';
 
 export async function GET(req: NextRequest) {
   try {
@@ -38,36 +39,60 @@ export async function GET(req: NextRequest) {
       ...(collegeId ? { user: { collegeId } } : {}),
     };
 
-    const [submissions, total] = await Promise.all([
-      prisma.taskSubmission.findMany({
-        where,
-        include: {
-          task: {
-            select: { id: true, title: true, points: true, slug: true },
-          },
-          user: {
-            select: {
-              id: true,
-              name: true,
-              email: true,
-              avatarUrl: true,
-              totalPoints: true,
-              currentRank: true,
-              college: { select: { id: true, name: true, code: true } },
-              department: { select: { id: true, name: true } },
+    let submissions: any[] = [];
+    let total = 0;
+
+    try {
+      const [dbSubmissions, dbTotal] = await Promise.all([
+        prisma.taskSubmission.findMany({
+          where,
+          include: {
+            task: {
+              select: { id: true, title: true, points: true, slug: true },
+            },
+            user: {
+              select: {
+                id: true,
+                name: true,
+                email: true,
+                avatarUrl: true,
+                totalPoints: true,
+                currentRank: true,
+                college: { select: { id: true, name: true, code: true } },
+                department: { select: { id: true, name: true } },
+              },
+            },
+            evidence: true,
+            reviewedBy: {
+              select: { id: true, name: true, email: true },
             },
           },
-          evidence: true,
-          reviewedBy: {
-            select: { id: true, name: true, email: true },
-          },
-        },
-        orderBy: { createdAt: 'desc' },
-        skip,
-        take: limit,
-      }),
-      prisma.taskSubmission.count({ where }),
-    ]);
+          orderBy: { createdAt: 'desc' },
+          skip,
+          take: limit,
+        }),
+        prisma.taskSubmission.count({ where }),
+      ]);
+
+      if (dbSubmissions.length > 0) {
+        submissions = dbSubmissions;
+        total = dbTotal;
+      }
+    } catch (dbErr: any) {
+      console.warn('[API /api/admin/submissions] DB query failed, using resilient submissionRepo fallback:', dbErr?.message);
+    }
+
+    if (submissions.length === 0) {
+      const res = await submissionRepo.listSubmissions({
+        status: status || undefined,
+        taskId,
+        userId: studentId,
+        page,
+        limit,
+      });
+      submissions = res.submissions;
+      total = res.total;
+    }
 
     return NextResponse.json({
       success: true,
@@ -75,7 +100,7 @@ export async function GET(req: NextRequest) {
       total,
       page,
       limit,
-      totalPages: Math.ceil(total / limit),
+      totalPages: Math.ceil(total / limit) || 1,
     });
   } catch (error: any) {
     if (error instanceof UnauthorizedError) {
