@@ -182,71 +182,84 @@ export class SubmissionRepository implements ISubmissionRepository {
   }
 
   async findById(id: string): Promise<SubmissionWithDetails | null> {
-    return prisma.taskSubmission.findUnique({
-      where: { id },
-      include: {
-        evidence: true,
-        task: {
-          include: {
-            category: true,
-            campaign: true,
+    try {
+      const sub = await prisma.taskSubmission.findUnique({
+        where: { id },
+        include: {
+          evidence: true,
+          task: {
+            include: {
+              category: true,
+              campaign: true,
+            },
+          },
+          user: {
+            select: {
+              id: true,
+              name: true,
+              email: true,
+              avatarUrl: true,
+              college: true,
+              department: true,
+            },
+          },
+          reviewedBy: {
+            select: {
+              id: true,
+              name: true,
+              email: true,
+            },
           },
         },
-        user: {
-          select: {
-            id: true,
-            name: true,
-            email: true,
-            avatarUrl: true,
-            college: true,
-            department: true,
-          },
-        },
-        reviewedBy: {
-          select: {
-            id: true,
-            name: true,
-            email: true,
-          },
-        },
-      },
-    });
+      });
+      if (sub) return sub;
+    } catch (err: any) {
+      console.warn('[submissionRepo.findById] DB query failed, searching fallback list:', err?.message);
+    }
+
+    const fallback = this.getFallbackSubmissions().find((s) => s.id === id);
+    return fallback || null;
   }
 
   async findByUserAndTask(userId: string, taskId: string): Promise<SubmissionWithDetails | null> {
-    return prisma.taskSubmission.findFirst({
-      where: {
-        userId,
-        taskId,
-      },
-      orderBy: { createdAt: 'desc' },
-      include: {
-        evidence: true,
-        task: {
-          include: {
-            category: true,
-            campaign: true,
+    try {
+      return await prisma.taskSubmission.findFirst({
+        where: {
+          userId,
+          taskId,
+        },
+        orderBy: { createdAt: 'desc' },
+        include: {
+          evidence: true,
+          task: {
+            include: {
+              category: true,
+              campaign: true,
+            },
+          },
+          user: {
+            select: {
+              id: true,
+              name: true,
+              email: true,
+              avatarUrl: true,
+              college: true,
+              department: true,
+            },
+          },
+          reviewedBy: {
+            select: {
+              id: true,
+              name: true,
+              email: true,
+            },
           },
         },
-        user: {
-          select: {
-            id: true,
-            name: true,
-            email: true,
-            avatarUrl: true,
-            college: true,
-            department: true,
-          },
-        },
-        reviewedBy: {
-          select: {
-            id: true,
-            name: true,
-            email: true,
-          },
-        },
-      },
-    });
+      });
+    } catch (err: any) {
+      console.warn('[submissionRepo.findByUserAndTask] DB query failed, returning null:', err?.message);
+      return null;
+    }
   }
 
   private getFallbackSubmissions(): SubmissionWithDetails[] {
