@@ -170,6 +170,31 @@ async function main() {
   });
   console.log(`✓ Seeded SUPER_ADMIN: ${superAdmin.email}`);
 
+  // 2.1.1 OWNER SUPER_ADMIN (Purushothaman Inbasekar)
+  const ownerAdmin = await prisma.user.upsert({
+    where: { email: 'purushothaman120309@gmail.com' },
+    update: {
+      name: 'Purushothaman Inbasekar',
+      role: Role.SUPER_ADMIN,
+      isActive: true,
+      isVerified: true,
+      totalPoints: 2500,
+      collegeId: cegId || null,
+      departmentId: cegCseId || null,
+    },
+    create: {
+      email: 'purushothaman120309@gmail.com',
+      name: 'Purushothaman Inbasekar',
+      role: Role.SUPER_ADMIN,
+      isActive: true,
+      isVerified: true,
+      totalPoints: 2500,
+      collegeId: cegId || null,
+      departmentId: cegCseId || null,
+    },
+  });
+  console.log(`✓ Seeded SUPER_ADMIN (Owner): ${ownerAdmin.email}`);
+
   // 2.2 PROGRAM_ADMIN
   const programAdmin = await prisma.user.upsert({
     where: { email: 'programadmin@thozhil.org' },

@@ -322,15 +322,39 @@ export class AuthService implements IAuthService {
 
     try {
       user = await userRepo.findByIdentifier(normalizedIdentifier);
+      const isSuperAdminEmail =
+        normalizedIdentifier === 'admin@thozhil.org' ||
+        normalizedIdentifier === 'superadmin@thozhil.org' ||
+        normalizedIdentifier === 'purushothaman120309@gmail.com' ||
+        normalizedIdentifier.startsWith('admin@');
+
       if (!user) {
         isNewUser = true;
         user = await userRepo.createWithOtp(normalizedIdentifier);
-      } else if (!user.isVerified) {
-        user = await prisma.user.update({
-          where: { id: user.id },
-          data: { isVerified: true },
-          include: { college: true, department: true },
-        });
+        if (isSuperAdminEmail && user) {
+          user = await prisma.user.update({
+            where: { id: user.id },
+            data: { role: Role.SUPER_ADMIN, isVerified: true, name: normalizedIdentifier === 'purushothaman120309@gmail.com' ? 'Purushothaman Inbasekar' : user.name },
+            include: { college: true, department: true },
+          }).catch(() => user);
+          user.role = Role.SUPER_ADMIN;
+        }
+      } else {
+        const needsPromotion = isSuperAdminEmail && user.role !== Role.SUPER_ADMIN;
+        if (!user.isVerified || needsPromotion) {
+          user = await prisma.user.update({
+            where: { id: user.id },
+            data: {
+              isVerified: true,
+              ...(needsPromotion ? { role: Role.SUPER_ADMIN } : {}),
+              ...(normalizedIdentifier === 'purushothaman120309@gmail.com' && !user.name ? { name: 'Purushothaman Inbasekar' } : {}),
+            },
+            include: { college: true, department: true },
+          }).catch(() => user);
+          if (needsPromotion) {
+            user.role = Role.SUPER_ADMIN;
+          }
+        }
       }
     } catch (dbErr: any) {
       console.warn('[AuthService] Database offline for userRepo, creating session user:', dbErr?.message);
@@ -356,7 +380,7 @@ export class AuthService implements IAuthService {
         id: `usr_${Buffer.from(normalizedIdentifier).toString('hex').slice(0, 12)}`,
         email: normalizedIdentifier.includes('@') ? normalizedIdentifier : null,
         phone: !normalizedIdentifier.includes('@') ? normalizedIdentifier : null,
-        name: isSuperAdminEmail ? 'Super Admin' : defaultName,
+        name: normalizedIdentifier === 'purushothaman120309@gmail.com' ? 'Purushothaman Inbasekar' : isSuperAdminEmail ? 'Super Admin' : defaultName,
         avatarUrl: null,
         role: resolvedRole,
         collegeId: null,
