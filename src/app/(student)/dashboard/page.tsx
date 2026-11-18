@@ -793,6 +793,7 @@ export default function StudentDashboardPage() {
                 <span>Choose File to Upload</span>
                 <input
                   type="file"
+                  accept="image/*,application/pdf"
                   onChange={handleFileUpload}
                   className="hidden"
                   disabled={uploadingFile}

@@ -126,8 +126,8 @@ export function DataTable<T extends Record<string, any>>({
     <div className={cn('w-full flex flex-col space-y-4', className)}>
       {/* Search Bar */}
       {searchable && (
-        <div className="flex items-center justify-between gap-4">
-          <div className="relative flex-1 max-w-sm">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="relative flex-1 max-w-full sm:max-w-sm">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
             <input
               type="text"
@@ -144,8 +144,8 @@ export function DataTable<T extends Record<string, any>>({
       )}
 
       {/* Table Container */}
-      <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
-        <table className="w-full text-left text-sm text-slate-700">
+      <div className="w-full overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm overscroll-x-contain touch-pan-x [-webkit-overflow-scrolling:touch]">
+        <table className="w-full min-w-[600px] text-left text-sm text-slate-700">
           <thead className="bg-slate-50/80 border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500 font-semibold">
             <tr>
               {columns.map((col) => (
@@ -232,7 +232,7 @@ export function DataTable<T extends Record<string, any>>({
 
       {/* Pagination Footer */}
       {!isLoading && sortedData.length > pageSize && (
-        <div className="flex items-center justify-between px-2 pt-1 text-sm text-slate-600">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-2 pt-1 text-sm text-slate-600">
           <div>
             Page <span className="font-semibold text-slate-900">{currentPage}</span> of{' '}
             <span className="font-semibold text-slate-900">{totalPages}</span>

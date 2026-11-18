@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import { ThozhilLogo } from '@/components/ui/ThozhilLogo';
 import { AiAssistantWidget } from '@/components/ai/AiAssistantWidget';
+import { MobileBottomNav } from '@/components/layout/MobileBottomNav';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 
@@ -563,12 +564,15 @@ export default function StudentPortalLayout({
           )}
 
           {/* Main App Content Container */}
-          <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 bg-slate-50/60 focus:outline-none">
-            <div className="max-w-7xl mx-auto space-y-6">
+          <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 pb-20 md:pb-6 bg-slate-50/60 focus:outline-none">
+            <div className="max-w-7xl mx-auto space-y-6 pb-20 md:pb-6">
               {children}
             </div>
           </main>
         </div>
+
+        {/* Mobile Bottom Navigation */}
+        <MobileBottomNav mode="student" />
 
         {/* Floating AI Assistant Widget in Bottom-Right Corner */}
         <AiAssistantWidget />

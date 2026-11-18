@@ -535,6 +535,7 @@ export default function StudentSubmissionsPage() {
                 <span>Choose Evidence File</span>
                 <input
                   type="file"
+                  accept="image/*,application/pdf"
                   onChange={handleFileUpload}
                   className="hidden"
                   disabled={uploadingFile}

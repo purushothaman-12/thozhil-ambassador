@@ -62,6 +62,13 @@ export function ThozhilEmblem3D({
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.1;
 
+    // Mobile scaling (< 640px) function so emblem is framed gracefully without clipping
+    const applyResponsiveScale = (w: number) => {
+      const mobileScale = w < 640 ? Math.max(0.68, Math.min(1, (w / 500) * 0.92)) : 1;
+      centerpieceGroup.scale.set(mobileScale, mobileScale, mobileScale);
+      camera.position.set(0, 0, w < 640 ? 11.5 : 11);
+    };
+
     // Clear previous children
     while (container.firstChild) {
       container.removeChild(container.firstChild);
@@ -87,6 +94,7 @@ export function ThozhilEmblem3D({
     // Master Group for the centerpiece
     const centerpieceGroup = new THREE.Group();
     scene.add(centerpieceGroup);
+    applyResponsiveScale(width);
 
     // 1. Refractive Translucent Lens Core
     // We create a double-convex lens using a flattened sphere
@@ -367,13 +375,12 @@ export function ThozhilEmblem3D({
     const onTouchMove = (e: TouchEvent) => {
       if (!isDragging || !interactive || e.touches.length === 0) return;
       const deltaX = e.touches[0].clientX - prevMouseX;
-      const deltaY = e.touches[0].clientY - prevMouseY;
       prevMouseX = e.touches[0].clientX;
       prevMouseY = e.touches[0].clientY;
 
+      // With touch-action: 'pan-y', vertical page scrolling is never blocked when dragging,
+      // while horizontal swipe rotates the 3D sculpture smoothly.
       targetRotationY += deltaX * 0.008;
-      targetRotationX += deltaY * 0.008;
-      targetRotationX = Math.max(-Math.PI / 3, Math.min(Math.PI / 3, targetRotationX));
     };
 
     const onTouchEnd = () => {
@@ -383,6 +390,7 @@ export function ThozhilEmblem3D({
     const domEl = renderer.domElement;
     if (interactive) {
       domEl.style.cursor = 'grab';
+      domEl.style.touchAction = 'pan-y';
       domEl.addEventListener('mousedown', onMouseDown);
       window.addEventListener('mousemove', onMouseMove);
       window.addEventListener('mouseup', onMouseUp);
@@ -400,7 +408,9 @@ export function ThozhilEmblem3D({
         if (newWidth > 0 && newHeight > 0) {
           camera.aspect = newWidth / newHeight;
           camera.updateProjectionMatrix();
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
           renderer.setSize(newWidth, newHeight);
+          applyResponsiveScale(newWidth);
         }
       }
     });
@@ -513,8 +523,8 @@ export function ThozhilEmblem3D({
   return (
     <div
       ref={containerRef}
-      className={cn('relative w-full h-[400px] sm:h-[480px] lg:h-[540px] select-none', className)}
-      style={{ touchAction: 'none' }}
+      className={cn('relative w-full h-[360px] sm:h-[460px] lg:h-[540px] select-none', className)}
+      style={{ touchAction: 'pan-y' }}
       aria-label="Interactive 3D Thozhil Ambassador Emblem"
       role="figure"
     />

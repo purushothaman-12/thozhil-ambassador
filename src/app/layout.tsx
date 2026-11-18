@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     ],
     shortcut: '/icons/icon.svg',
     apple: [
-      { url: '/icons/icon-192x192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/apple-icon.png', sizes: '180x180', type: 'image/png' },
     ],
   },
   openGraph: {
@@ -64,16 +64,17 @@ export const metadata: Metadata = {
   },
   appleWebApp: {
     capable: true,
+    title: 'Thozhil Ambassador',
     statusBarStyle: 'default',
-    title: 'Thozhil',
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: '#1A9BD7',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
+  viewportFit: 'cover',
+  themeColor: '#1A9BD7',
 };
 
 export default function RootLayout({
@@ -84,7 +85,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <link rel="apple-touch-icon" href="/icons/icon-192x192.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon.png" />
       </head>
       <body className="min-h-screen bg-slate-950 text-slate-100 antialiased selection:bg-cyan-500 selection:text-white">
         <ServiceWorkerRegister />
