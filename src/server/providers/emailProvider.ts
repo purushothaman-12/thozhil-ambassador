@@ -10,7 +10,6 @@ export interface SendEmailResponse {
   success: boolean;
   messageId?: string;
   error?: string;
-  demoMode?: boolean;
 }
 
 export interface IEmailProvider {
@@ -34,85 +33,80 @@ export interface IEmailProvider {
   ): Promise<SendEmailResponse>;
 }
 
-function isRealApiKey(key?: string): boolean {
-  if (!key) return false;
-  const lower = key.toLowerCase().trim();
-  return (
-    !lower.includes('mock') &&
-    !lower.includes('placeholder') &&
-    !lower.includes('example') &&
-    !lower.includes('your-') &&
-    key.length > 10
-  );
-}
 
 export class EmailProvider implements IEmailProvider {
-  private apiKey: string | undefined;
   private apiUrl: string;
-  private defaultFrom: string;
 
   constructor() {
-    this.apiKey = process.env.EMAIL_API_KEY;
     this.apiUrl = process.env.EMAIL_API_URL || 'https://api.resend.com/emails';
-    this.defaultFrom = process.env.EMAIL_FROM || 'Thozhil Platform <no-reply@thozhil.org>';
+  }
+
+  private getApiKey(): string | undefined {
+    return process.env.RESEND_API_KEY || process.env.EMAIL_API_KEY;
+  }
+
+  private getFrom(): string {
+    return process.env.EMAIL_FROM || 'onboarding@resend.dev';
   }
 
   async sendEmail(options: EmailOptions): Promise<SendEmailResponse> {
+    const apiKey = this.getApiKey();
     const recipients = Array.isArray(options.to) ? options.to : [options.to];
 
-    // If API key is unset or a placeholder/mock key, handle in demo mode cleanly
-    if (!isRealApiKey(this.apiKey)) {
-      console.log(
-        `[EmailProvider:DemoMode] Email to: ${recipients.join(', ')} | Subject: "${options.subject}"`
-      );
-      if (options.text) {
-        console.log(`[EmailProvider:DemoMode] Content: ${options.text.slice(0, 150)}...`);
-      }
+    if (!apiKey || !apiKey.trim()) {
+      const errMsg = 'Email delivery service is currently unconfigured (RESEND_API_KEY is missing).';
+      console.error(`[EmailProvider] ${errMsg}`);
       return {
-        success: true,
-        demoMode: true,
-        messageId: `demo_email_${Date.now()}_${Math.random().toString(36).substring(2, 8)}`,
+        success: false,
+        error: errMsg,
       };
     }
 
     try {
+      const from = options.from || this.getFrom();
       const response = await fetch(this.apiUrl, {
         method: 'POST',
         headers: {
-          Authorization: `Bearer ${this.apiKey}`,
+          Authorization: `Bearer ${apiKey.trim()}`,
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          from: options.from || this.defaultFrom,
+          from,
           to: recipients,
           subject: options.subject,
           html: options.html,
           text: options.text,
         }),
-        signal: AbortSignal.timeout(5000),
+        signal: AbortSignal.timeout(8000),
       });
 
+      const data = (await response.json().catch(() => ({}))) as {
+        id?: string;
+        message?: string;
+        name?: string;
+        statusCode?: number;
+      };
+
       if (!response.ok) {
-        const errorBody = await response.text().catch(() => 'Unknown HTTP error');
-        console.warn(`[EmailProvider] Live provider returned HTTP ${response.status}:`, errorBody);
+        const errorMsg =
+          data.message || `Resend API returned HTTP ${response.status}: ${response.statusText}`;
+        console.error('[EmailProvider] Resend API error:', errorMsg);
         return {
-          success: true,
-          demoMode: true,
-          messageId: `fallback_email_${Date.now()}`,
+          success: false,
+          error: errorMsg,
         };
       }
 
-      const data = (await response.json().catch(() => ({}))) as { id?: string };
       return {
         success: true,
         messageId: data.id || `email_${Date.now()}`,
       };
     } catch (err: any) {
-      console.warn('[EmailProvider] Warning sending live email, falling back:', err?.message);
+      const errorMsg = err?.message || 'Network error communicating with Resend API.';
+      console.error('[EmailProvider] Error dispatching email:', errorMsg);
       return {
-        success: true,
-        demoMode: true,
-        messageId: `fallback_email_${Date.now()}`,
+        success: false,
+        error: errorMsg,
       };
     }
   }

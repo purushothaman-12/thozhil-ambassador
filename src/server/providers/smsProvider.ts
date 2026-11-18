@@ -1,6 +1,7 @@
 export interface SmsOptions {
   phoneNumber: string;
-  message: string;
+  message?: string;
+  otp?: string;
   templateId?: string;
 }
 
@@ -8,7 +9,6 @@ export interface SendSmsResponse {
   success: boolean;
   messageId?: string;
   error?: string;
-  demoMode?: boolean;
 }
 
 export interface ISmsProvider {
@@ -17,92 +17,101 @@ export interface ISmsProvider {
   sendOtpSms(phoneNumber: string, otp: string): Promise<SendSmsResponse>;
 }
 
-function isRealApiKey(key?: string): boolean {
-  if (!key) return false;
-  const lower = key.toLowerCase().trim();
-  return (
-    !lower.includes('mock') &&
-    !lower.includes('placeholder') &&
-    !lower.includes('example') &&
-    !lower.includes('your-') &&
-    key.length > 10
-  );
-}
-
 export class SmsProvider implements ISmsProvider {
-  private apiKey: string | undefined;
-  private apiUrl: string | undefined;
-
-  constructor() {
-    this.apiKey = process.env.SMS_API_KEY;
-    this.apiUrl = process.env.SMS_API_URL;
+  private getAuthKey(): string | undefined {
+    return process.env.MSG91_AUTH_KEY;
   }
 
-  async sendSms(options: SmsOptions): Promise<SendSmsResponse> {
-    const { phoneNumber, message } = options;
+  private getTemplateId(): string | undefined {
+    return process.env.MSG91_TEMPLATE_ID;
+  }
 
-    // Environment-aware fallback: log to console in demo mode or when API key is unset
-    if (!isRealApiKey(this.apiKey)) {
-      console.log(`[SmsProvider:DemoMode] SMS to ${phoneNumber}: "${message}"`);
+  /**
+   * Dispatch a 6-digit OTP via MSG91 API v5
+   * Endpoint: https://control.msg91.com/api/v5/otp
+   */
+  async sendOtpSms(phoneNumber: string, otp: string): Promise<SendSmsResponse> {
+    const authKey = this.getAuthKey();
+    if (!authKey || !authKey.trim()) {
       return {
-        success: true,
-        demoMode: true,
-        messageId: `demo_sms_${Date.now()}_${Math.random().toString(36).substring(2, 8)}`,
+        success: false,
+        error: 'SMS authentication is currently unavailable. Please sign in using your university or official email address.',
       };
     }
 
+    const templateId = this.getTemplateId();
+    if (!templateId || !templateId.trim()) {
+      return {
+        success: false,
+        error: 'SMS OTP template is not configured. Please sign in using your university or official email address.',
+      };
+    }
+
+    // Clean phone number: remove non-digits. Ensure international country code 91 for Indian 10-digit mobile numbers.
+    const cleaned = phoneNumber.replace(/\D/g, '');
+    const mobile = cleaned.length === 10 ? `91${cleaned}` : cleaned;
+
     try {
-      const endpoint = this.apiUrl || 'https://www.fast2sms.com/dev/bulkV2';
-      const response = await fetch(endpoint, {
+      const url = `https://control.msg91.com/api/v5/otp?template_id=${encodeURIComponent(templateId.trim())}&mobile=${encodeURIComponent(mobile)}&otp=${encodeURIComponent(otp)}&otp_expiry=5`;
+
+      const response = await fetch(url, {
         method: 'POST',
         headers: {
-          Authorization: this.apiKey!,
+          authkey: authKey.trim(),
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({
-          route: 'v3',
-          sender_id: 'THZHIL',
-          message,
-          numbers: phoneNumber.replace(/\D/g, ''),
-        }),
-        signal: AbortSignal.timeout(5000),
+        body: JSON.stringify({}),
+        signal: AbortSignal.timeout(8000),
       });
 
-      if (!response.ok) {
-        const errorText = await response.text().catch(() => 'Unknown HTTP error');
-        console.warn(`[SmsProvider] Live SMS provider error (${response.status}):`, errorText);
+      const data = (await response.json().catch(() => ({}))) as {
+        message?: string;
+        type?: string;
+        request_id?: string;
+      };
+
+      if (!response.ok || data.type === 'error') {
+        const errorMsg =
+          data.message || `MSG91 returned HTTP ${response.status}. Please sign in with Email.`;
+        console.error('[SmsProvider] MSG91 delivery error:', errorMsg);
         return {
-          success: true,
-          demoMode: true,
-          messageId: `fallback_sms_${Date.now()}`,
+          success: false,
+          error: errorMsg,
         };
       }
 
-      const data = (await response.json().catch(() => ({}))) as { request_id?: string; messageId?: string };
       return {
         success: true,
-        messageId: data.request_id || data.messageId || `sms_${Date.now()}`,
+        messageId: data.request_id || `msg91_${Date.now()}`,
       };
     } catch (err: any) {
-      console.warn('[SmsProvider] Error sending SMS, falling back to demo mode:', err?.message);
+      console.error('[SmsProvider] Network error sending MSG91 OTP:', err?.message || err);
       return {
-        success: true,
-        demoMode: true,
-        messageId: `fallback_sms_${Date.now()}`,
+        success: false,
+        error: 'Unable to deliver SMS verification code. Please sign in using your email address.',
       };
     }
-  }
-
-  async sendOtpSms(phoneNumber: string, otp: string): Promise<SendSmsResponse> {
-    const message = `Your Thozhil verification code is: ${otp}. Valid for 5 minutes. Do not share this code with anyone.`;
-    return this.sendSms({
-      phoneNumber,
-      message,
-    });
   }
 
   async sendOtp(phoneNumber: string, otp: string): Promise<SendSmsResponse> {
     return this.sendOtpSms(phoneNumber, otp);
+  }
+
+  async sendSms(options: SmsOptions): Promise<SendSmsResponse> {
+    if (options.otp) {
+      return this.sendOtpSms(options.phoneNumber, options.otp);
+    }
+    const authKey = this.getAuthKey();
+    if (!authKey || !authKey.trim()) {
+      return {
+        success: false,
+        error: 'SMS authentication is currently unavailable. Please sign in using your university or official email address.',
+      };
+    }
+    return {
+      success: false,
+      error: 'Direct SMS is not configured. Please use OTP verification or sign in with Email.',
+    };
   }
 }
 

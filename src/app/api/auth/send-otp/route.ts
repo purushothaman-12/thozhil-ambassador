@@ -47,8 +47,6 @@ export async function POST(request: NextRequest) {
       success: true,
       message: result.message,
       delivered: result.delivered ?? true,
-      demoMode: result.demoMode ?? false,
-      devOtp: result.devOtp,
       expiresInSeconds: result.expiresInSeconds ?? 300,
     });
   } catch (error: any) {

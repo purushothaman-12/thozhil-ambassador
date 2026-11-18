@@ -13,7 +13,6 @@ import {
   Lock,
   ArrowLeft,
   Loader2,
-  Sparkles,
 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent } from '@/components/ui/Card';
@@ -23,11 +22,8 @@ function VerifyOtpContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const identifier = searchParams.get('identifier') || '';
-  const devOtp = searchParams.get('devOtp') || '';
 
-  const [digits, setDigits] = React.useState<string[]>(
-    devOtp && devOtp.length === 6 ? devOtp.split('') : ['', '', '', '', '', '']
-  );
+  const [digits, setDigits] = React.useState<string[]>(['', '', '', '', '', '']);
   const [loading, setLoading] = React.useState(false);
   const [resending, setResending] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
@@ -174,15 +170,7 @@ function VerifyOtpContent() {
         setError(data.error || 'Failed to resend code.');
       } else {
         setResendCooldown(60);
-        if (data.devOtp) {
-          router.replace(
-            `/verify-otp?identifier=${encodeURIComponent(identifier)}&devOtp=${encodeURIComponent(data.devOtp)}`
-          );
-          setDigits(data.devOtp.slice(0, 6).split(''));
-          setSuccessMsg(`New demo verification code generated: ${data.devOtp}`);
-        } else {
-          setSuccessMsg('A new verification code has been dispatched.');
-        }
+        setSuccessMsg(data.message || 'A new verification code has been dispatched.');
         setTimeout(() => setSuccessMsg(null), 3500);
       }
     } catch {
@@ -228,25 +216,7 @@ function VerifyOtpContent() {
           </div>
         )}
 
-        {devOtp && (
-          <div
-            onClick={() => {
-              setDigits(devOtp.slice(0, 6).split(''));
-            }}
-            className="mb-5 p-3.5 rounded-xl bg-sky-50 border border-sky-200 cursor-pointer hover:bg-sky-100 transition-colors flex items-center justify-between text-xs text-[#0A5C8F]"
-          >
-            <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[#F5B700] shrink-0" />
-              <span>
-                <strong>Demo Mode:</strong> Verification code is{' '}
-                <span className="font-mono font-bold tracking-widest text-[#0B3C5D] text-sm bg-white px-2 py-0.5 rounded border border-sky-300">
-                  {devOtp}
-                </span>
-              </span>
-            </div>
-            <span className="text-[11px] underline font-semibold text-[#1A9BD7]">Click to fill</span>
-          </div>
-        )}
+
 
         <form onSubmit={handleVerify} className="space-y-6">
           {/* 6 Digit Inputs */}

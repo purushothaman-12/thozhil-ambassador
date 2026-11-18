@@ -20,8 +20,6 @@ export interface SendOtpResult {
   success: boolean;
   message: string;
   delivered?: boolean;
-  demoMode?: boolean;
-  devOtp?: string;
   expiresInSeconds?: number;
   error?: string;
   status?: number;
@@ -75,17 +73,6 @@ interface MemoryOtpRecord {
 }
 const fallbackOtpStore = new Map<string, MemoryOtpRecord>();
 
-function isRealApiKey(key?: string): boolean {
-  if (!key) return false;
-  const lower = key.toLowerCase().trim();
-  return (
-    !lower.includes('mock') &&
-    !lower.includes('placeholder') &&
-    !lower.includes('example') &&
-    !lower.includes('your-') &&
-    key.length > 10
-  );
-}
 
 /**
  * Increment Redis rate limit counter and ensure TTL expiration, falling back to memory.
@@ -189,55 +176,34 @@ export class AuthService implements IAuthService {
       maxAttempts: 5,
     });
 
-    // 4. Determine Demo Mode vs Live Dispatch
-    const hasLiveEmailKey = isRealApiKey(process.env.EMAIL_API_KEY);
-    const hasLiveSmsKey = isRealApiKey(process.env.SMS_API_KEY);
-    const isExplicitDemo = process.env.ENABLE_DEMO_OTP === 'true';
-    const isDemoMode =
-      isExplicitDemo ||
-      (resolvedChannel === 'EMAIL' ? !hasLiveEmailKey : !hasLiveSmsKey) ||
-      !dbSuccess;
-
-    // 5. Dispatch via email or SMS provider
-    try {
-      if (resolvedChannel === 'EMAIL') {
-        const emailOptions = {
-          to: normalizedIdentifier,
-          subject: 'Your Thozhil Verification Code',
-          text: `Your Thozhil verification code is: ${otp}. This code is valid for 5 minutes.`,
-          html: `<div style="font-family: sans-serif; padding: 20px;">
-            <h2>Thozhil Verification Code</h2>
-            <p>Your one-time passcode is:</p>
-            <h1 style="color: #1A9BD7; letter-spacing: 4px; font-size: 32px;">${otp}</h1>
-            <p>This code will expire in 5 minutes. Do not share it with anyone.</p>
-          </div>`,
+    // 4. Dispatch via Email (Resend) or SMS (MSG91) provider
+    if (resolvedChannel === 'EMAIL') {
+      const emailResult = await emailProvider.sendOtpEmail(normalizedIdentifier, otp);
+      if (!emailResult.success) {
+        return {
+          success: false,
+          error: emailResult.error || 'Failed to dispatch verification email. Please check your email or try again.',
+          status: 400,
+          message: '',
         };
-
-        if (typeof (emailProvider as any).sendOtpEmail === 'function') {
-          await (emailProvider as any).sendOtpEmail(normalizedIdentifier, otp);
-        } else {
-          await emailProvider.sendEmail(emailOptions);
-        }
-      } else {
-        const phoneNumber = identifier.trim();
-        if (typeof (smsProvider as any).sendOtpSms === 'function') {
-          await (smsProvider as any).sendOtpSms(phoneNumber, otp);
-        } else {
-          await smsProvider.sendOtp(phoneNumber, otp);
-        }
       }
-    } catch (err: any) {
-      console.warn(`[AuthService] Provider delivery failed, handled in demo mode:`, err?.message);
+    } else {
+      const phoneNumber = identifier.trim();
+      const smsResult = await smsProvider.sendOtp(phoneNumber, otp);
+      if (!smsResult.success) {
+        return {
+          success: false,
+          error: smsResult.error || 'SMS verification is unavailable. Please sign in using your university or official email address.',
+          status: 400,
+          message: '',
+        };
+      }
     }
 
     return {
       success: true,
-      message: isDemoMode
-        ? `Demo Mode: Verification code generated.`
-        : `Verification code sent via ${resolvedChannel.toLowerCase()}.`,
+      message: `A 6-digit verification code has been dispatched to ${normalizedIdentifier}.`,
       delivered: true,
-      demoMode: isDemoMode,
-      devOtp: isDemoMode ? otp : undefined,
       expiresInSeconds: OTP_EXPIRY_SECONDS,
     };
   }
