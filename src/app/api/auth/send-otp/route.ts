@@ -38,7 +38,7 @@ export async function POST(request: NextRequest) {
 
     if (!result.success) {
       return NextResponse.json(
-        { success: false, error: result.error },
+        { success: false, error: result.error || 'Failed to dispatch verification code' },
         { status: result.status || 400 }
       );
     }
@@ -46,12 +46,18 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       success: true,
       message: result.message,
-      expiresInSeconds: result.expiresInSeconds,
+      delivered: result.delivered ?? true,
+      demoMode: result.demoMode ?? false,
+      devOtp: result.devOtp,
+      expiresInSeconds: result.expiresInSeconds ?? 300,
     });
-  } catch (error) {
+  } catch (error: any) {
     console.error('Error in /api/auth/send-otp:', error);
     return NextResponse.json(
-      { success: false, error: 'An unexpected server error occurred.' },
+      {
+        success: false,
+        error: error?.message || 'An unexpected server error occurred.',
+      },
       { status: 500 }
     );
   }

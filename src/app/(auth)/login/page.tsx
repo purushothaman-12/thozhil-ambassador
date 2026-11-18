@@ -76,11 +76,20 @@ export default function LoginPage() {
         return;
       }
 
-      setSuccessMsg(data.message || 'One-time passcode dispatched successfully!');
-      // Short delay before redirect so user sees positive feedback
-      setTimeout(() => {
-        router.push(`/verify-otp?identifier=${encodeURIComponent(identifier.trim())}`);
-      }, 700);
+      if (data.devOtp) {
+        setSuccessMsg(data.message || `Demo Mode: Verification code generated: ${data.devOtp}`);
+        setTimeout(() => {
+          router.push(
+            `/verify-otp?identifier=${encodeURIComponent(identifier.trim())}&devOtp=${encodeURIComponent(data.devOtp)}`
+          );
+        }, 500);
+      } else {
+        setSuccessMsg(data.message || 'One-time passcode dispatched successfully!');
+        // Short delay before redirect so user sees positive feedback
+        setTimeout(() => {
+          router.push(`/verify-otp?identifier=${encodeURIComponent(identifier.trim())}`);
+        }, 700);
+      }
     } catch (err: any) {
       console.error('Login error:', err);
       setError('A network error occurred. Please check your connection and retry.');

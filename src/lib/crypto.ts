@@ -131,6 +131,8 @@ export function timingSafeStringEqual(a: string, b: string): boolean {
   return crypto.timingSafeEqual(hashA, hashB);
 }
 
+export const constantTimeEqual = timingSafeStringEqual;
+
 /**
  * Verifies an OTP against a stored HMAC-SHA256 hash using timing-safe equality check.
  *
