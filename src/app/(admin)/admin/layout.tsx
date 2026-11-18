@@ -24,6 +24,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { MobileBottomNav } from '@/components/layout/MobileBottomNav';
+import { AiAssistantWidget } from '@/components/ai/AiAssistantWidget';
 
 interface CurrentUser {
   id: string;
@@ -300,6 +301,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
       {/* Mobile Bottom Navigation */}
       <MobileBottomNav mode="admin" />
+
+      {/* AI Assistant Widget */}
+      <AiAssistantWidget />
     </div>
   );
 }
