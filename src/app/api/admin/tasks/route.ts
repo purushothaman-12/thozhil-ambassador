@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { auditService } from '@/server/services/auditService';
+import { taskRepo } from '@/server/repositories/taskRepo';
 import { getSessionUser } from '@/lib/authSession';
 import { assertPermission, Permissions, UnauthorizedError, ForbiddenError } from '@/lib/permissions';
 import { createTaskSchema } from '@/lib/validators';
@@ -46,21 +47,41 @@ export async function GET(req: NextRequest) {
         : {}),
     };
 
-    const [tasks, total] = await Promise.all([
-      prisma.task.findMany({
-        where,
-        include: {
-          category: { select: { id: true, name: true, slug: true, color: true } },
-          campaign: { select: { id: true, title: true, slug: true } },
-          college: { select: { id: true, name: true, code: true } },
-          _count: { select: { submissions: true } },
-        },
-        orderBy: { createdAt: 'desc' },
-        skip,
-        take: limit,
-      }),
-      prisma.task.count({ where }),
-    ]);
+    let tasks: any[] = [];
+    let total = 0;
+
+    try {
+      const [dbTasks, dbTotal] = await Promise.all([
+        prisma.task.findMany({
+          where,
+          include: {
+            category: { select: { id: true, name: true, slug: true, color: true } },
+            campaign: { select: { id: true, title: true, slug: true } },
+            college: { select: { id: true, name: true, code: true } },
+            _count: { select: { submissions: true } },
+          },
+          orderBy: { createdAt: 'desc' },
+          skip,
+          take: limit,
+        }),
+        prisma.task.count({ where }),
+      ]);
+      tasks = dbTasks;
+      total = dbTotal;
+    } catch (dbErr: any) {
+      console.warn('[API /api/admin/tasks GET] DB query failed, falling back to taskRepo:', dbErr?.message);
+      const res = await taskRepo.findMany({
+        categoryId,
+        campaignId,
+        collegeId,
+        status: status || undefined,
+        search,
+        page,
+        limit,
+      });
+      tasks = res.tasks;
+      total = res.total;
+    }
 
     return NextResponse.json({
       success: true,
@@ -68,7 +89,7 @@ export async function GET(req: NextRequest) {
       total,
       page,
       limit,
-      totalPages: Math.ceil(total / limit),
+      totalPages: Math.ceil(total / limit) || 1,
     });
   } catch (error: any) {
     if (error instanceof UnauthorizedError) {
