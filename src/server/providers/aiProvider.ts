@@ -23,10 +23,22 @@ export interface AiEvaluationResponse {
   improvements: string[];
 }
 
+export interface ChatMessage {
+  role: 'user' | 'assistant' | 'system';
+  content: string;
+}
+
+export interface UserContext {
+  name?: string;
+  role?: string;
+  college?: string;
+  department?: string;
+}
+
 export interface IAiProvider {
   generateTaskGuidance(
     taskPrompt: string,
-    userContext?: { name?: string; role?: string; college?: string; department?: string } | string
+    userContext?: UserContext | string
   ): Promise<AiTaskGuidanceResponse>;
   answerStudentQuestion(
     question: string,
@@ -34,12 +46,22 @@ export interface IAiProvider {
   ): Promise<AiAnswerResponse>;
   evaluateSubmission(request: AiEvaluationRequest): Promise<AiEvaluationResponse>;
   generateTaskIdeas(category: string, count?: number): Promise<string[]>;
+  streamChat(
+    messages: ChatMessage[],
+    userContext?: UserContext,
+    signal?: AbortSignal
+  ): Promise<ReadableStream<Uint8Array>>;
+  streamChatTokens(
+    messages: ChatMessage[],
+    userContext?: UserContext,
+    signal?: AbortSignal
+  ): AsyncGenerator<string, void, unknown>;
 }
 
 /**
  * Validates whether an API key is a genuine production key rather than a mock or placeholder.
  */
-function isValidApiKey(key: string | undefined): boolean {
+export function isValidApiKey(key: string | undefined): boolean {
   if (!key) return false;
   const lower = key.trim().toLowerCase();
   if (
@@ -51,6 +73,118 @@ function isValidApiKey(key: string | undefined): boolean {
     return false;
   }
   return true;
+}
+
+/**
+ * Normalizes user messages from various payload formats (multi-turn messages array,
+ * single message, prompt, text, or query).
+ */
+export function normalizeMessages(body: any): ChatMessage[] {
+  if (!body || typeof body !== 'object') {
+    return [];
+  }
+
+  const result: ChatMessage[] = [];
+
+  if (Array.isArray(body.messages) && body.messages.length > 0) {
+    for (const item of body.messages) {
+      if (!item) continue;
+      if (typeof item === 'string' && item.trim()) {
+        result.push({ role: 'user', content: item.trim() });
+        continue;
+      }
+      if (typeof item === 'object') {
+        const rawRole =
+          item.role ||
+          (item.sender === 'user'
+            ? 'user'
+            : item.sender === 'assistant' || item.sender === 'ai'
+            ? 'assistant'
+            : 'user');
+        const role: 'user' | 'assistant' | 'system' =
+          rawRole === 'system' ? 'system' : rawRole === 'assistant' ? 'assistant' : 'user';
+
+        const content = item.content || item.text || item.message || '';
+        if (typeof content === 'string' && content.trim()) {
+          result.push({ role, content: content.trim() });
+        }
+      }
+    }
+  }
+
+  // If no messages were extracted from body.messages array, check single message/prompt fields
+  if (result.length === 0) {
+    const single =
+      (typeof body.message === 'string' && body.message.trim()) ||
+      (typeof body.prompt === 'string' && body.prompt.trim()) ||
+      (typeof body.text === 'string' && body.text.trim()) ||
+      (typeof body.query === 'string' && body.query.trim()) ||
+      '';
+
+    if (single) {
+      result.push({ role: 'user', content: single });
+    }
+  }
+
+  return result;
+}
+
+/**
+ * Extracts the most recent user message from conversation history.
+ */
+export function extractLastUserMessage(messages: ChatMessage[]): string {
+  for (let i = messages.length - 1; i >= 0; i--) {
+    if (messages[i].role === 'user' && messages[i].content.trim()) {
+      return messages[i].content.trim();
+    }
+  }
+  return messages[messages.length - 1]?.content?.trim() || 'help';
+}
+
+/**
+ * Constructs the official system prompt injecting student context and ambassador platform knowledge.
+ */
+export function buildSystemPrompt(userContext?: UserContext): string {
+  const name = userContext?.name || 'Student Leader';
+  const role = userContext?.role || 'Campus Ambassador';
+  const college = userContext?.college || 'Partner Institution';
+  const dept = userContext?.department || 'Engineering & Technology';
+
+  return `You are the official "Thozhil Ambassador AI Concierge" — the intelligent, encouraging, and authoritative assistant for the Thozhil Global Campus Ambassador & Student Leadership Internship Platform.
+
+CURRENT USER CONTEXT:
+- Name: ${name}
+- Role: ${role}
+- College: ${college}
+- Department: ${dept}
+
+CORE RESPONSIBILITIES & KNOWLEDGE BASE:
+1. Thozhil Campus Ambassador Program: Structure, campus chapters, leadership milestones, benefits (Letters of Recommendation, LinkedIn credentials, networking with top startup founders, tech executives, priority internship placement).
+2. Points & Leaderboards:
+   - Bronze Tasks (50–100 pts): Community outreach, peer onboarding, technical polls, social engagement.
+   - Silver Tasks (150–300 pts): Technical workshops, tutorial articles, bug bounties, peer code reviews.
+   - Gold Tasks (400–750 pts): Hosting campus bootcamps, project showcases, student tech clubs.
+   - Platinum Flagship (1,000+ pts): Organizing inter-college hackathons, state-level innovation demo days.
+   - Milestone Badges: Campus Pioneer, Community Builder, Tech Evangelist, Elite Ambassador, Legendary Leader.
+   - Real-time College and State leaderboards at /leaderboard.
+3. Submissions & Approval Workflow:
+   - Deliverable proofs: Public GitHub repositories, live deployment links (Vercel/Netlify), screenshots or PDFs.
+   - Admin/mentor review queue (/admin/submissions) with 24–48h SLA.
+   - Revision flow: Submissions marked "Needs Revision" can be resubmitted without penalty with actionable feedback.
+4. Cryptographic Certificate Verification:
+   - Tamper-proof, SHA-256 cryptographically signed digital certificates verified at /verify/certificate/[certificateId].
+   - Demo verification ID: THOZHIL-2026-001.
+   - 1-click LinkedIn export and printable high-res PDF download from /certificates.
+5. Events & Account Support:
+   - State tech webinars, monthly ambassador syncs, hackathons (/events or /my-events).
+   - Passwordless 6-digit OTP login (/login) with 5-minute validity.
+   - Support: support@thozhil.org, /contact.
+
+STYLE & TONE:
+- Be warm, professional, concise, and structured. Use Markdown formatting (bullet points, bold text) for clarity.
+- Greet with Tamil Nadu hospitality ("Vanakkam!") when greeting.
+- Personalize answers when appropriate using the student's name (${name}) and context.
+- Keep responses focused, actionable, and encouraging.`;
 }
 
 /**
@@ -312,7 +446,7 @@ export function getBuiltInThozhilKnowledge(
   ) {
     return {
       answer:
-        `👋 **Vanakkam! Welcome to the Thozhil Ambassador AI Advisor.**\n\n` +
+        `👋 **Vanakkam! Welcome to the Thozhil Ambassador AI Concierge.**\n\n` +
         `I am your 24/7 intelligent guide for the Thozhil Campus Ambassador Program. I can help you with:\n\n` +
         `• **Ambassador Roles & Tasks:** How to get started, complete assignments, and lead your campus.\n` +
         `• **Points & Leaderboard:** Task tier values, milestone badges, and leaderboard rankings.\n` +
@@ -348,6 +482,261 @@ export function getBuiltInThozhilKnowledge(
   };
 }
 
+/**
+ * Parses Server-Sent Events (SSE) from an HTTP response stream and yields extracted text tokens.
+ */
+async function* parseSseStream(
+  response: Response,
+  extractor: (data: any) => string | undefined | null
+): AsyncGenerator<string, void, unknown> {
+  if (!response.body) return;
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = '';
+
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      const lines = buffer.split('\n');
+      buffer = lines.pop() ?? '';
+
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line || line.startsWith(':')) continue;
+        if (line.startsWith('data:')) {
+          const dataStr = line.slice(5).trim();
+          if (dataStr === '[DONE]') return;
+          try {
+            const parsed = JSON.parse(dataStr);
+            const token = extractor(parsed);
+            if (token) {
+              yield token;
+            }
+          } catch {
+            // Ignore incomplete chunks or non-json lines
+          }
+        }
+      }
+    }
+  } finally {
+    reader.releaseLock();
+  }
+}
+
+/**
+ * Formats conversation history into Gemini's alternating user/model turns format.
+ */
+function formatGeminiContents(messages: ChatMessage[]) {
+  const contents: Array<{ role: 'user' | 'model'; parts: Array<{ text: string }> }> = [];
+
+  for (const m of messages) {
+    if (m.role === 'system') continue;
+    const role: 'user' | 'model' = m.role === 'assistant' ? 'model' : 'user';
+
+    if (contents.length > 0 && contents[contents.length - 1].role === role) {
+      contents[contents.length - 1].parts.push({ text: m.content });
+    } else {
+      contents.push({
+        role,
+        parts: [{ text: m.content }],
+      });
+    }
+  }
+
+  // Ensure first turn starts with 'user'
+  if (contents.length === 0 || contents[0].role !== 'user') {
+    contents.unshift({
+      role: 'user',
+      parts: [{ text: 'Hello, please assist me.' }],
+    });
+  }
+
+  return contents;
+}
+
+/**
+ * Streams tokens from Google Gemini via REST SSE (streamGenerateContent?alt=sse).
+ */
+async function* streamGemini(
+  apiKey: string,
+  messages: ChatMessage[],
+  systemPrompt: string,
+  signal?: AbortSignal
+): AsyncGenerator<string, void, unknown> {
+  const preferredModel = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+  const modelsToTry = [preferredModel];
+  if (preferredModel !== 'gemini-1.5-flash') {
+    modelsToTry.push('gemini-1.5-flash');
+  }
+
+  let lastError: any = null;
+
+  for (const model of modelsToTry) {
+    try {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse&key=${apiKey}`;
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          system_instruction: {
+            parts: [{ text: systemPrompt }],
+          },
+          contents: formatGeminiContents(messages),
+          generationConfig: {
+            temperature: 0.7,
+          },
+        }),
+        signal,
+      });
+
+      if (!response.ok) {
+        const errorText = await response.text().catch(() => '');
+        console.warn(`[AiProvider] Gemini ${model} returned HTTP ${response.status}:`, errorText);
+        lastError = new Error(`Gemini ${model} HTTP ${response.status}: ${errorText}`);
+        continue;
+      }
+
+      let count = 0;
+      const gen = parseSseStream(response, (data: any) => {
+        const parts = data.candidates?.[0]?.content?.parts;
+        if (Array.isArray(parts)) {
+          return parts.map((p: any) => p.text || '').join('');
+        }
+        return undefined;
+      });
+
+      for await (const chunk of gen) {
+        if (chunk) {
+          count++;
+          yield chunk;
+        }
+      }
+
+      if (count > 0) {
+        return;
+      }
+    } catch (err) {
+      console.warn(`[AiProvider] Gemini ${model} streaming error:`, err);
+      lastError = err;
+    }
+  }
+
+  if (lastError) {
+    throw lastError;
+  }
+}
+
+/**
+ * Streams tokens from OpenAI, Groq, OpenRouter, or any OpenAI-compatible completions endpoint.
+ */
+async function* streamOpenAiCompatible(options: {
+  apiUrl: string;
+  apiKey: string;
+  model: string;
+  messages: ChatMessage[];
+  systemPrompt: string;
+  signal?: AbortSignal;
+  extraHeaders?: Record<string, string>;
+}): AsyncGenerator<string, void, unknown> {
+  const { apiUrl, apiKey, model, messages, systemPrompt, signal, extraHeaders } = options;
+
+  const openAiMessages = [
+    { role: 'system', content: systemPrompt },
+    ...messages.map((m) => ({
+      role: m.role,
+      content: m.content,
+    })),
+  ];
+
+  const response = await fetch(apiUrl, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      'Content-Type': 'application/json',
+      ...(extraHeaders || {}),
+    },
+    body: JSON.stringify({
+      model,
+      messages: openAiMessages,
+      stream: true,
+      temperature: 0.7,
+    }),
+    signal,
+  });
+
+  if (!response.ok) {
+    const errorText = await response.text().catch(() => '');
+    throw new Error(`OpenAI-compatible endpoint ${apiUrl} returned HTTP ${response.status}: ${errorText}`);
+  }
+
+  yield* parseSseStream(response, (data: any) => {
+    return data.choices?.[0]?.delta?.content ?? undefined;
+  });
+}
+
+/**
+ * Streams knowledge chunks smoothly with realistic cadence to ensure users never experience
+ * a blank screen or broken stream when external APIs are unavailable.
+ */
+export async function* streamKnowledgeChunks(
+  text: string,
+  chunkDelayMs: number = 20
+): AsyncGenerator<string, void, unknown> {
+  const tokens = text.match(/\S+\s*/g) || [text];
+  let buffer = '';
+
+  for (let i = 0; i < tokens.length; i++) {
+    buffer += tokens[i];
+    const isPunctuationOrNewline =
+      tokens[i].includes('\n') ||
+      tokens[i].endsWith('.') ||
+      tokens[i].endsWith('!') ||
+      tokens[i].endsWith('?');
+
+    if ((i + 1) % 2 === 0 || isPunctuationOrNewline || i === tokens.length - 1) {
+      yield buffer;
+      buffer = '';
+      if (chunkDelayMs > 0) {
+        await new Promise((resolve) => setTimeout(resolve, chunkDelayMs));
+      }
+    }
+  }
+
+  if (buffer) {
+    yield buffer;
+  }
+}
+
+/**
+ * Converts an async generator yielding string tokens into a Web Standard ReadableStream<Uint8Array>.
+ */
+export function createReadableStreamFromGenerator(
+  generator: AsyncGenerator<string, void, unknown>
+): ReadableStream<Uint8Array> {
+  const encoder = new TextEncoder();
+  return new ReadableStream<Uint8Array>({
+    async pull(controller) {
+      try {
+        const { value, done } = await generator.next();
+        if (done) {
+          controller.close();
+        } else if (value) {
+          controller.enqueue(encoder.encode(value));
+        }
+      } catch (err) {
+        controller.error(err);
+      }
+    },
+    cancel() {
+      if (generator.return) {
+        generator.return();
+      }
+    },
+  });
+}
+
 export class AiProvider implements IAiProvider {
   private openaiApiKey: string | undefined;
   private geminiApiKey: string | undefined;
@@ -359,6 +748,135 @@ export class AiProvider implements IAiProvider {
     this.geminiApiKey = process.env.GEMINI_API_KEY;
     this.model = process.env.OPENAI_MODEL || 'gpt-4o-mini';
     this.apiUrl = process.env.OPENAI_API_URL || 'https://api.openai.com/v1/chat/completions';
+  }
+
+  /**
+   * Real-time token streaming generator connecting to Gemini, OpenAI, Groq, OpenRouter,
+   * or the resilient built-in knowledge engine.
+   */
+  async *streamChatTokens(
+    messages: ChatMessage[],
+    userContext?: UserContext,
+    signal?: AbortSignal
+  ): AsyncGenerator<string, void, unknown> {
+    const systemPrompt = buildSystemPrompt(userContext);
+    let yieldedCount = 0;
+
+    // 1. Live Google Gemini Streaming (gemini-2.5-flash via REST streamGenerateContent?alt=sse)
+    const geminiKey = process.env.GEMINI_API_KEY || this.geminiApiKey;
+    if (isValidApiKey(geminiKey)) {
+      try {
+        const gen = streamGemini(geminiKey!, messages, systemPrompt, signal);
+        for await (const chunk of gen) {
+          if (chunk) {
+            yield chunk;
+            yieldedCount++;
+          }
+        }
+        if (yieldedCount > 0) return;
+      } catch (err) {
+        console.warn('[AiProvider] Gemini streaming failed, trying next provider:', err);
+      }
+    }
+
+    // 2. Live OpenAI Streaming (gpt-4o-mini with stream: true)
+    const openaiKey = process.env.OPENAI_API_KEY || this.openaiApiKey;
+    if (isValidApiKey(openaiKey)) {
+      try {
+        const gen = streamOpenAiCompatible({
+          apiUrl: this.apiUrl,
+          apiKey: openaiKey!,
+          model: this.model,
+          messages,
+          systemPrompt,
+          signal,
+        });
+        for await (const chunk of gen) {
+          if (chunk) {
+            yield chunk;
+            yieldedCount++;
+          }
+        }
+        if (yieldedCount > 0) return;
+      } catch (err) {
+        console.warn('[AiProvider] OpenAI streaming failed, trying next provider:', err);
+      }
+    }
+
+    // 3. Live Groq Streaming (llama-3.3-70b-versatile or custom)
+    const groqApiKey = process.env.GROQ_API_KEY;
+    if (isValidApiKey(groqApiKey)) {
+      try {
+        const gen = streamOpenAiCompatible({
+          apiUrl: 'https://api.groq.com/openai/v1/chat/completions',
+          apiKey: groqApiKey!,
+          model: process.env.GROQ_MODEL || 'llama-3.3-70b-versatile',
+          messages,
+          systemPrompt,
+          signal,
+        });
+        for await (const chunk of gen) {
+          if (chunk) {
+            yield chunk;
+            yieldedCount++;
+          }
+        }
+        if (yieldedCount > 0) return;
+      } catch (err) {
+        console.warn('[AiProvider] Groq streaming failed, trying next provider:', err);
+      }
+    }
+
+    // 4. Live OpenRouter Streaming
+    const openrouterApiKey = process.env.OPENROUTER_API_KEY;
+    if (isValidApiKey(openrouterApiKey)) {
+      try {
+        const gen = streamOpenAiCompatible({
+          apiUrl: 'https://openrouter.ai/api/v1/chat/completions',
+          apiKey: openrouterApiKey!,
+          model: process.env.OPENROUTER_MODEL || 'google/gemini-2.5-flash',
+          messages,
+          systemPrompt,
+          signal,
+          extraHeaders: {
+            'HTTP-Referer': 'https://thozil-ambassador.vercel.app',
+            'X-Title': 'Thozhil Campus Ambassador Platform',
+          },
+        });
+        for await (const chunk of gen) {
+          if (chunk) {
+            yield chunk;
+            yieldedCount++;
+          }
+        }
+        if (yieldedCount > 0) return;
+      } catch (err) {
+        console.warn('[AiProvider] OpenRouter streaming failed, trying next provider:', err);
+      }
+    }
+
+    // 5. Seamless built-in Thozhil Knowledge Engine fallback
+    const lastUserMessage = extractLastUserMessage(messages);
+    const contextStr = userContext
+      ? `Student: ${userContext.name || 'Ambassador'}, Role: ${userContext.role || 'Campus Ambassador'}, College: ${userContext.college || 'N/A'}, Dept: ${userContext.department || 'N/A'}`
+      : undefined;
+    const fallbackAnswer = getBuiltInThozhilKnowledge(lastUserMessage, contextStr);
+
+    for await (const chunk of streamKnowledgeChunks(fallbackAnswer.answer)) {
+      yield chunk;
+    }
+  }
+
+  /**
+   * Returns a real-time ReadableStream<Uint8Array> suitable for direct HTTP response streaming.
+   */
+  async streamChat(
+    messages: ChatMessage[],
+    userContext?: UserContext,
+    signal?: AbortSignal
+  ): Promise<ReadableStream<Uint8Array>> {
+    const tokenGen = this.streamChatTokens(messages, userContext, signal);
+    return createReadableStreamFromGenerator(tokenGen);
   }
 
   /**

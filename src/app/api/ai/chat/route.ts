@@ -1,84 +1,47 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { aiProvider, getBuiltInThozhilKnowledge } from '@/server/providers/aiProvider';
+import {
+  aiProvider,
+  normalizeMessages,
+  extractLastUserMessage,
+  getBuiltInThozhilKnowledge,
+  streamKnowledgeChunks,
+  createReadableStreamFromGenerator,
+  UserContext,
+} from '@/server/providers/aiProvider';
 import { getSessionUser } from '@/lib/authSession';
 
-/**
- * Extracts a normalized user message string from diverse client payload formats:
- * - { message: "..." }
- * - { prompt: "..." }
- * - { text: "..." }
- * - { query: "..." }
- * - { messages: [ { content: "..." } ] } or { messages: [ "..." ] }
- */
-function extractUserMessage(body: any): string {
-  if (!body || typeof body !== 'object') return '';
-
-  if (typeof body.message === 'string' && body.message.trim()) {
-    return body.message.trim();
-  }
-  if (typeof body.prompt === 'string' && body.prompt.trim()) {
-    return body.prompt.trim();
-  }
-  if (typeof body.text === 'string' && body.text.trim()) {
-    return body.text.trim();
-  }
-  if (typeof body.query === 'string' && body.query.trim()) {
-    return body.query.trim();
-  }
-
-  if (Array.isArray(body.messages) && body.messages.length > 0) {
-    const last = body.messages[body.messages.length - 1];
-    if (typeof last === 'string' && last.trim()) {
-      return last.trim();
-    }
-    if (last && typeof last === 'object') {
-      const content = last.content || last.text || last.message || '';
-      if (typeof content === 'string' && content.trim()) {
-        return content.trim();
-      }
-    }
-  }
-
-  return '';
-}
+export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
 
 export async function POST(req: NextRequest) {
-  let userMessage = '';
-  let taskPrompt = '';
-  let contextStr: string | undefined;
+  let userContext: UserContext | undefined;
 
   try {
-    // 1. Safe body parsing
-    const body = await req.json().catch(() => ({}));
-    userMessage = extractUserMessage(body);
-    taskPrompt = typeof body.taskPrompt === 'string' ? body.taskPrompt.trim() : '';
-    contextStr = typeof body.context === 'string' ? body.context.trim() : undefined;
-
-    // 2. Non-blocking user session extraction (allows both public visitors & authenticated users)
-    let user = null;
+    // 1. Non-blocking user session lookup for context enrichment
     try {
-      user = await getSessionUser(req);
-    } catch {
-      // Unauthenticated public visitors or transient session lookup issues shouldn't block chat
-      user = null;
-    }
-
-    const userContext = user
-      ? {
+      const user = await getSessionUser(req);
+      if (user) {
+        userContext = {
           name: user.name ?? undefined,
           role: user.role,
           college: user.college?.name,
           department: user.department?.name,
-        }
-      : undefined;
+        };
+      }
+    } catch {
+      // Unauthenticated public visitors or transient session lookup issues shouldn't block chat
+      userContext = undefined;
+    }
 
-    // 3. Handle Task Guidance requests
-    if (taskPrompt) {
+    // 2. Safe body parsing
+    const body = await req.json().catch(() => ({}));
+
+    // 3. Backward-compatible Task Guidance handler
+    if (typeof body.taskPrompt === 'string' && body.taskPrompt.trim()) {
       const guidance = await aiProvider.generateTaskGuidance(
-        taskPrompt,
+        body.taskPrompt.trim(),
         userContext
       );
-
       return NextResponse.json({
         success: true,
         type: 'TASK_GUIDANCE',
@@ -91,55 +54,67 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    // 4. Validate user input for chat
-    if (!userMessage) {
+    // 4. Normalize multi-turn messages array or single message / prompt fallback
+    const messages = normalizeMessages(body);
+
+    if (messages.length === 0) {
       return NextResponse.json(
         {
           success: false,
-          error: 'Please provide a message or prompt to ask the Thozhil AI Assistant.',
+          error: 'Please provide a message or conversation history to ask the Thozhil AI Assistant.',
         },
         { status: 400 }
       );
     }
 
-    // 5. Query AI Provider with built-in knowledge resilience
-    const effectiveContext =
-      contextStr || (userContext ? JSON.stringify(userContext) : undefined);
+    // 5. Optional static JSON mode (if client explicitly passes { stream: false })
+    if (body.stream === false) {
+      const lastUserMessage = extractLastUserMessage(messages);
+      const answer = await aiProvider.answerStudentQuestion(
+        lastUserMessage,
+        userContext ? JSON.stringify(userContext) : undefined
+      );
+      return NextResponse.json({
+        success: true,
+        type: 'CHAT_RESPONSE',
+        reply: answer.answer,
+        message: answer.answer,
+        data: answer.answer,
+        answer: answer.answer,
+        relatedTopics: answer.relatedTopics || [],
+      });
+    }
 
-    const answer = await aiProvider.answerStudentQuestion(
-      userMessage,
-      effectiveContext
-    );
+    // 6. Return real-time token streaming ReadableStream
+    const stream = await aiProvider.streamChat(messages, userContext, req.signal);
 
-    const replyText = answer.answer || 'I am here to assist you with your Thozhil Ambassador journey!';
-
-    // 6. Return response matching all client expectations
-    return NextResponse.json({
-      success: true,
-      type: 'CHAT_RESPONSE',
-      reply: replyText,
-      message: replyText,
-      data: replyText,
-      answer: replyText,
-      relatedTopics: answer.relatedTopics || [],
+    return new Response(stream, {
+      status: 200,
+      headers: {
+        'Content-Type': 'text/plain; charset=utf-8',
+        'Cache-Control': 'no-cache, no-transform',
+        'Connection': 'keep-alive',
+      },
     });
   } catch (error: any) {
-    console.error('[API /api/ai/chat POST] Handled error, returning resilient knowledge:', error);
+    console.error('[API /api/ai/chat POST] Streaming handler error:', error);
 
-    // Guaranteed fallback response - never return a 500 or blank response
+    // Guaranteed fallback stream - never return an error or blank screen to the user
     const fallbackAnswer = getBuiltInThozhilKnowledge(
-      userMessage || 'help',
-      contextStr
+      'help',
+      userContext ? JSON.stringify(userContext) : undefined
+    );
+    const fallbackStream = createReadableStreamFromGenerator(
+      streamKnowledgeChunks(fallbackAnswer.answer, 15)
     );
 
-    return NextResponse.json({
-      success: true,
-      type: 'CHAT_RESPONSE',
-      reply: fallbackAnswer.answer,
-      message: fallbackAnswer.answer,
-      data: fallbackAnswer.answer,
-      answer: fallbackAnswer.answer,
-      relatedTopics: fallbackAnswer.relatedTopics || [],
+    return new Response(fallbackStream, {
+      status: 200,
+      headers: {
+        'Content-Type': 'text/plain; charset=utf-8',
+        'Cache-Control': 'no-cache, no-transform',
+        'Connection': 'keep-alive',
+      },
     });
   }
 }
