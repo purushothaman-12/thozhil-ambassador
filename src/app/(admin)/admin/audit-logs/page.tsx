@@ -119,7 +119,7 @@ export default function AdminAuditLogsPage() {
               {totalCount} immutable audit records
             </span>
           </div>
-          <h1 className="font-serif text-3xl font-bold tracking-tight text-slate-900">
+          <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900">
             System Audit Trail
           </h1>
           <p className="text-sm text-slate-600 mt-1">
@@ -317,7 +317,7 @@ export default function AdminAuditLogsPage() {
           <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden">
             <div className="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
               <div>
-                <h3 className="font-serif text-lg font-bold text-slate-900 flex items-center gap-2">
+                <h3 className="font-display text-lg font-bold text-slate-900 flex items-center gap-2">
                   <ShieldCheck className="w-5 h-5 text-[#0B3C5D]" />
                   Audit Log Details
                 </h3>

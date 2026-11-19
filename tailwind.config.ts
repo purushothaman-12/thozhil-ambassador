@@ -24,7 +24,9 @@ const config: Config = {
         danger: '#B42318',
       },
       fontFamily: {
-        serif: ['"Times New Roman"', 'Times', '"Liberation Serif"', 'serif'],
+        sans: ['var(--font-baloo)', 'sans-serif'],
+        display: ['var(--font-baloo)', 'sans-serif'],
+        serif: ['var(--font-baloo)', 'sans-serif'],
       },
       fontSize: {
         base: ['16px', { lineHeight: '24px' }],

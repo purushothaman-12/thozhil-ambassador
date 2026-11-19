@@ -127,7 +127,7 @@ export default function LandingPage() {
                 <RevealText
                   text="Empowering Next-Gen Leaders Through Real-World Ambassadorship"
                   as="h1"
-                  className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#0B3C5D] leading-[1.15]"
+                  className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#0B3C5D] leading-[1.15]"
                 />
 
                 <motion.p
@@ -231,7 +231,7 @@ export default function LandingPage() {
                   <div className="w-12 h-12 rounded-xl bg-[#E6F4FB] text-[#0A5C8F] flex items-center justify-center mb-3">
                     <Icon className="w-6 h-6" />
                   </div>
-                  <span className="font-serif text-3xl sm:text-4xl font-bold text-[#0B3C5D]">
+                  <span className="font-display text-3xl sm:text-4xl font-bold text-[#0B3C5D]">
                     {metric.value}
                   </span>
                   <span className="text-sm font-semibold text-slate-900 mt-1">{metric.label}</span>
@@ -248,7 +248,7 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
             <Badge variant="primary" size="md">Core Value Pillars</Badge>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#0B3C5D]">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#0B3C5D]">
               Everything You Need to Propel Your Career
             </h2>
             <p className="text-base sm:text-lg text-slate-600">
@@ -279,7 +279,7 @@ export default function LandingPage() {
                       <span className="inline-block text-[11px] font-bold tracking-wider text-slate-500 uppercase mb-1">
                         {pillar.tag}
                       </span>
-                      <h3 className="font-serif text-xl font-bold text-[#0B3C5D] mb-3">
+                      <h3 className="font-display text-xl font-bold text-[#0B3C5D] mb-3">
                         {pillar.title}
                       </h3>
                       <p className="text-sm text-slate-600 leading-relaxed">
@@ -303,7 +303,7 @@ export default function LandingPage() {
                 <Trophy className="w-4 h-4 text-[#F5B700]" />
                 Live Standings
               </div>
-              <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#0B3C5D]">
+              <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#0B3C5D]">
                 Campus Champions Leaderboard
               </h2>
               <p className="text-base text-slate-600 max-w-xl">
@@ -401,7 +401,7 @@ export default function LandingPage() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-6">
           <Badge variant="accent" size="md">Join The 2026 Ambassador Network</Badge>
 
-          <h2 className="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight">
+          <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight">
             Ready to Lead Your Campus and Launch Your Career?
           </h2>
 

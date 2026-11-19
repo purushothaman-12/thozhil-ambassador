@@ -98,7 +98,7 @@ export default function LoginPage() {
           <Badge variant="primary" size="sm" className="mb-1">
             Passwordless Authentication
           </Badge>
-          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#0B3C5D]">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#0B3C5D]">
             Sign In or Register
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 max-w-sm mx-auto leading-relaxed">

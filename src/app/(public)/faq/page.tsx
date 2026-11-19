@@ -168,7 +168,7 @@ export default function FaqPage() {
           <RevealText
             text="Frequently Asked Questions"
             as="h1"
-            className="font-serif text-4xl sm:text-5xl font-bold text-[#0B3C5D] max-w-3xl mx-auto tracking-tight leading-tight"
+            className="font-display text-4xl sm:text-5xl font-bold text-[#0B3C5D] max-w-3xl mx-auto tracking-tight leading-tight"
           />
           <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
             Everything you need to know about joining the ambassador cohort, completing verified missions,
@@ -216,7 +216,7 @@ export default function FaqPage() {
           {filtered.length === 0 ? (
             <div className="text-center py-16 px-4 bg-slate-50 rounded-2xl border border-slate-200">
               <HelpCircle className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-              <h3 className="font-serif text-lg font-bold text-slate-800">No Matching Questions</h3>
+              <h3 className="font-display text-lg font-bold text-slate-800">No Matching Questions</h3>
               <p className="text-xs text-slate-500 mt-1 mb-4">
                 We couldn&apos;t find any answer matching &quot;{search}&quot;. Try different keywords or contact our team directly.
               </p>
@@ -245,7 +245,7 @@ export default function FaqPage() {
                       onClick={() => toggleItem(item.id)}
                       className="w-full text-left p-5 sm:p-6 flex items-center justify-between gap-4 focus:outline-none"
                     >
-                      <span className="font-serif text-base sm:text-lg font-bold text-[#0B3C5D]">
+                      <span className="font-display text-base sm:text-lg font-bold text-[#0B3C5D]">
                         {item.question}
                       </span>
                       <ChevronDown
@@ -283,7 +283,7 @@ export default function FaqPage() {
           <div className="w-12 h-12 rounded-xl bg-[#E6F4FB] text-[#0A5C8F] flex items-center justify-center mx-auto">
             <Mail className="w-6 h-6" />
           </div>
-          <h2 className="font-serif text-2xl font-bold text-[#0B3C5D]">Still Have Questions?</h2>
+          <h2 className="font-display text-2xl font-bold text-[#0B3C5D]">Still Have Questions?</h2>
           <p className="text-sm text-slate-600 max-w-lg mx-auto">
             Our campus coordination team is always available to answer queries regarding institutional MoUs,
             chapter onboarding, or task evaluation guidelines.

@@ -217,7 +217,7 @@ export default function AdminCampaignsPage() {
               {campaigns.length} total initiatives
             </span>
           </div>
-          <h1 className="font-serif text-3xl font-bold tracking-tight text-slate-900">
+          <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900">
             Ambassador Campaigns
           </h1>
           <p className="text-sm text-slate-600 mt-1">
@@ -307,7 +307,7 @@ export default function AdminCampaignsPage() {
       ) : campaigns.length === 0 ? (
         <div className="p-12 text-center bg-white rounded-xl border border-slate-200 shadow-xs flex flex-col items-center justify-center gap-3">
           <Flag className="w-10 h-10 text-slate-300" />
-          <h3 className="font-serif text-base font-bold text-slate-800">
+          <h3 className="font-display text-base font-bold text-slate-800">
             No Campaigns Found
           </h3>
           <p className="text-xs text-slate-500 max-w-sm">
@@ -333,7 +333,7 @@ export default function AdminCampaignsPage() {
               <div className="p-5 flex-1 flex flex-col">
                 <div className="flex items-start justify-between gap-3 mb-2">
                   <div className="min-w-0">
-                    <h2 className="font-serif text-lg font-bold text-slate-900 group-hover:text-[#0B3C5D] transition-colors truncate">
+                    <h2 className="font-display text-lg font-bold text-slate-900 group-hover:text-[#0B3C5D] transition-colors truncate">
                       {camp.title}
                     </h2>
                     <span className="text-[10px] font-mono text-slate-400 block mt-0.5">
@@ -410,7 +410,7 @@ export default function AdminCampaignsPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs animate-in fade-in">
           <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden">
             <div className="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
-              <h3 className="font-serif text-lg font-bold text-slate-900">
+              <h3 className="font-display text-lg font-bold text-slate-900">
                 {editingCampaign ? 'Edit Campaign Drive' : 'Launch New Campaign Drive'}
               </h3>
               <button
@@ -553,7 +553,7 @@ export default function AdminCampaignsPage() {
               <Trash2 className="w-6 h-6" />
             </div>
             <div className="text-center">
-              <h3 className="font-serif text-lg font-bold text-slate-900">
+              <h3 className="font-display text-lg font-bold text-slate-900">
                 Delete Campaign?
               </h3>
               <p className="text-xs text-slate-600 mt-1">

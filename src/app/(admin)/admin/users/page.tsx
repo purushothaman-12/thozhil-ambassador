@@ -265,7 +265,7 @@ export default function AdminUsersPage() {
               {totalUsers} registered accounts
             </span>
           </div>
-          <h1 className="font-serif text-3xl font-bold tracking-tight text-slate-900">
+          <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900">
             User & Ambassador Directory
           </h1>
           <p className="text-sm text-slate-600 mt-1">
@@ -568,7 +568,7 @@ export default function AdminUsersPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs animate-in fade-in">
           <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-md w-full overflow-hidden">
             <div className="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
-              <h3 className="font-serif text-lg font-bold text-slate-900">
+              <h3 className="font-display text-lg font-bold text-slate-900">
                 Modify Platform Role
               </h3>
               <button

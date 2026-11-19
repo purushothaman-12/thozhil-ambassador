@@ -504,7 +504,7 @@ export function AiAssistantWidget() {
                 </div>
                 <div>
                   <div className="flex items-center gap-1.5">
-                    <h3 className="font-serif font-bold text-sm tracking-wide">
+                    <h3 className="font-display font-bold text-sm tracking-wide">
                       Thozhil AI Advisor
                     </h3>
                     <span className="h-2 w-2 rounded-full bg-emerald-400" />

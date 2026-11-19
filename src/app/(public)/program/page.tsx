@@ -169,7 +169,7 @@ export default function ProgramPage() {
           <RevealText
             text="The Thozhil Ambassador Framework"
             as="h1"
-            className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-[#0B3C5D] max-w-4xl mx-auto tracking-tight leading-tight"
+            className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-[#0B3C5D] max-w-4xl mx-auto tracking-tight leading-tight"
           />
           <p className="mt-6 text-lg sm:text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
             Gain executive mentorship, lead campus tech culture, accumulate verified proof-of-work points,
@@ -190,7 +190,7 @@ export default function ProgramPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
             <Badge variant="secondary" size="md">Progression Hierarchy</Badge>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#0B3C5D]">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#0B3C5D]">
               Three Tiers of Ambassadorship
             </h2>
             <p className="text-slate-600 text-base sm:text-lg">
@@ -236,7 +236,7 @@ export default function ProgramPage() {
                         </Badge>
                       </div>
 
-                      <h3 className="font-serif text-2xl font-bold text-[#0B3C5D] mb-1">
+                      <h3 className="font-display text-2xl font-bold text-[#0B3C5D] mb-1">
                         {tier.name}
                       </h3>
                       <div className="text-sm font-semibold text-slate-500 mb-4 font-mono">
@@ -297,7 +297,7 @@ export default function ProgramPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
             <Badge variant="primary" size="md">Tangible Dividends</Badge>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#0B3C5D]">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#0B3C5D]">
               Rewards Earned Along Your Journey
             </h2>
             <p className="text-slate-600 text-base sm:text-lg">
@@ -313,7 +313,7 @@ export default function ProgramPage() {
                   <div className="w-12 h-12 rounded-xl bg-white border border-slate-200 text-[#0A5C8F] flex items-center justify-center mb-4 shadow-sm">
                     <Icon className="w-6 h-6 text-[#1A9BD7]" />
                   </div>
-                  <h3 className="font-serif text-xl font-bold text-[#0B3C5D] mb-2">{reward.title}</h3>
+                  <h3 className="font-display text-xl font-bold text-[#0B3C5D] mb-2">{reward.title}</h3>
                   <p className="text-sm text-slate-600 leading-relaxed">{reward.desc}</p>
                 </Card>
               );
@@ -327,7 +327,7 @@ export default function ProgramPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
             <Badge variant="secondary" size="md">The Journey</Badge>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#0B3C5D]">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#0B3C5D]">
               5 Steps to Ambassador Excellence
             </h2>
             <p className="text-slate-600 text-base sm:text-lg">
@@ -339,7 +339,7 @@ export default function ProgramPage() {
             {roadmapSteps.map((step, idx) => (
               <div key={idx} className="relative flex flex-col p-6 rounded-xl bg-white border border-slate-200 shadow-sm">
                 <div className="font-mono text-3xl font-extrabold text-[#1A9BD7]/40 mb-3">{step.step}</div>
-                <h3 className="font-serif text-lg font-bold text-[#0B3C5D] mb-2">{step.title}</h3>
+                <h3 className="font-display text-lg font-bold text-[#0B3C5D] mb-2">{step.title}</h3>
                 <p className="text-xs text-slate-600 leading-relaxed">{step.desc}</p>
               </div>
             ))}
@@ -350,7 +350,7 @@ export default function ProgramPage() {
       {/* 5. CTA */}
       <section className="py-16 bg-[#0B3C5D] text-white text-center">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold">
+          <h2 className="font-display text-3xl sm:text-4xl font-bold">
             Take Your First Step into Campus Leadership
           </h2>
           <p className="text-base text-sky-100 max-w-2xl mx-auto leading-relaxed">

@@ -145,7 +145,7 @@ export default function ResourcesPage() {
           <RevealText
             text="Ambassador Resources & Media Kit"
             as="h1"
-            className="font-serif text-4xl sm:text-5xl font-bold text-[#0B3C5D] max-w-3xl mx-auto tracking-tight leading-tight"
+            className="font-display text-4xl sm:text-5xl font-bold text-[#0B3C5D] max-w-3xl mx-auto tracking-tight leading-tight"
           />
           <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
             Download official Thozhil vector logos, social media promotion kits, campus outreach playbooks,
@@ -173,7 +173,7 @@ export default function ResourcesPage() {
               <Palette className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#0B3C5D]">
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0B3C5D]">
                 Official Brand & Visual Assets
               </h2>
               <p className="text-xs sm:text-sm text-slate-500">
@@ -190,7 +190,7 @@ export default function ResourcesPage() {
                     <span className="font-bold text-[#1A9BD7]">{asset.format}</span>
                     <span>{asset.size}</span>
                   </div>
-                  <h3 className="font-serif text-lg font-bold text-[#0B3C5D] mb-2">{asset.title}</h3>
+                  <h3 className="font-display text-lg font-bold text-[#0B3C5D] mb-2">{asset.title}</h3>
                   <p className="text-xs text-slate-600 leading-relaxed mb-6">{asset.description}</p>
                 </div>
                 <Button
@@ -216,7 +216,7 @@ export default function ResourcesPage() {
               <Share2 className="w-5 h-5 text-[#F5B700]" />
             </div>
             <div>
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#0B3C5D]">
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0B3C5D]">
                 Social & Campus Outreach Templates
               </h2>
               <p className="text-xs sm:text-sm text-slate-500">
@@ -233,7 +233,7 @@ export default function ResourcesPage() {
                     <span className="font-bold text-[#F5B700]">{template.format}</span>
                     <span>{template.size}</span>
                   </div>
-                  <h3 className="font-serif text-lg font-bold text-[#0B3C5D] mb-2">{template.title}</h3>
+                  <h3 className="font-display text-lg font-bold text-[#0B3C5D] mb-2">{template.title}</h3>
                   <p className="text-xs text-slate-600 leading-relaxed mb-6">{template.description}</p>
                 </div>
                 <Button
@@ -259,7 +259,7 @@ export default function ResourcesPage() {
               <BookOpen className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#0B3C5D]">
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0B3C5D]">
                 Ambassador Playbooks & Guides
               </h2>
               <p className="text-xs sm:text-sm text-slate-500">
@@ -276,7 +276,7 @@ export default function ResourcesPage() {
                     <Badge variant="primary" size="sm">{book.badge}</Badge>
                     <span className="text-xs font-mono text-slate-400">{book.format}</span>
                   </div>
-                  <h3 className="font-serif text-lg font-bold text-[#0B3C5D] mb-2">{book.title}</h3>
+                  <h3 className="font-display text-lg font-bold text-[#0B3C5D] mb-2">{book.title}</h3>
                   <p className="text-xs text-slate-600 leading-relaxed mb-6">{book.description}</p>
                 </div>
                 <Button
@@ -296,7 +296,7 @@ export default function ResourcesPage() {
       {/* 5. BRAND INTEGRITY POLICY */}
       <section className="py-12 bg-slate-50 border-t border-slate-200 text-center">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
-          <h3 className="font-serif text-xl font-bold text-[#0B3C5D]">Brand Usage Guidelines</h3>
+          <h3 className="font-display text-xl font-bold text-[#0B3C5D]">Brand Usage Guidelines</h3>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
             All Thozhil visual marks, logos, and collateral remain the exclusive trademark of Thozhil. Active ambassadors are granted a non-exclusive license to utilize these marks solely in connection with authorized university club activities, orientation drives, and technical workshops.
           </p>

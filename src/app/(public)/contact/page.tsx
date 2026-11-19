@@ -63,7 +63,7 @@ export default function ContactPage() {
           <RevealText
             text="Campus Coordination & Support Desk"
             as="h1"
-            className="font-serif text-4xl sm:text-5xl font-bold text-[#0B3C5D] max-w-3xl mx-auto tracking-tight leading-tight"
+            className="font-display text-4xl sm:text-5xl font-bold text-[#0B3C5D] max-w-3xl mx-auto tracking-tight leading-tight"
           />
           <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
             Have questions about institutional MoUs, bringing Thozhil to your college, task evaluations,
@@ -80,7 +80,7 @@ export default function ContactPage() {
             <div className="lg:col-span-5 space-y-8">
               <div className="space-y-3">
                 <Badge variant="secondary" size="sm">Reach Us Directly</Badge>
-                <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#0B3C5D]">
+                <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0B3C5D]">
                   Campus Support Channels
                 </h2>
                 <p className="text-sm text-slate-600 leading-relaxed">
@@ -139,7 +139,7 @@ export default function ContactPage() {
                   <MessageSquare className="w-4 h-4" />
                   <span>Real-Time Ambassador Community</span>
                 </div>
-                <h4 className="font-serif text-lg font-bold">Join the Official Discord / Telegram</h4>
+                <h4 className="font-display text-lg font-bold">Join the Official Discord / Telegram</h4>
                 <p className="text-xs text-sky-100 mt-1 mb-4 leading-relaxed">
                   Connect with over 4,000 collegiate ambassadors, share event ideas, and get instant peer support.
                 </p>
@@ -155,7 +155,7 @@ export default function ContactPage() {
             <div className="lg:col-span-7">
               <Card className="p-8 border-slate-200 shadow-sm bg-white">
                 <div className="mb-6">
-                  <h3 className="font-serif text-2xl font-bold text-[#0B3C5D]">
+                  <h3 className="font-display text-2xl font-bold text-[#0B3C5D]">
                     Send a Message to the Campus Desk
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-500 mt-1">
@@ -172,7 +172,7 @@ export default function ContactPage() {
                     <div className="w-12 h-12 rounded-full bg-[#1B7F4B] text-white flex items-center justify-center mx-auto">
                       <CheckCircle2 className="w-6 h-6" />
                     </div>
-                    <h4 className="font-serif text-xl font-bold text-slate-800">
+                    <h4 className="font-display text-xl font-bold text-slate-800">
                       Message Dispatched Successfully
                     </h4>
                     <p className="text-sm text-slate-600 max-w-md mx-auto">

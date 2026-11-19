@@ -93,7 +93,7 @@ export function Modal({
               <div className="flex items-start justify-between border-b border-slate-100 p-6 pb-4">
                 <div>
                   {title && (
-                    <h2 className="font-serif text-xl font-bold text-[#0B3C5D]">
+                    <h2 className="font-display text-xl font-bold text-[#0B3C5D]">
                       {title}
                     </h2>
                   )}

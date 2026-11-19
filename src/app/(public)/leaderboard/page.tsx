@@ -85,7 +85,7 @@ export default function LeaderboardPage() {
           <RevealText
             text="Ambassador Leadership Leaderboard"
             as="h1"
-            className="font-serif text-4xl sm:text-5xl font-bold text-[#0B3C5D] max-w-3xl mx-auto tracking-tight leading-tight"
+            className="font-display text-4xl sm:text-5xl font-bold text-[#0B3C5D] max-w-3xl mx-auto tracking-tight leading-tight"
           />
           <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
             Real-time merit rankings tracking points earned through verified campus workshops, developer quests,
@@ -131,7 +131,7 @@ export default function LeaderboardPage() {
                   <div className="w-12 h-12 rounded-full bg-slate-200 text-slate-700 font-bold flex items-center justify-center text-lg mx-auto mb-3 shadow-inner">
                     🥈 2
                   </div>
-                  <h3 className="font-serif text-lg font-bold text-[#0B3C5D]">{top3[1]?.name || 'Leader'}</h3>
+                  <h3 className="font-display text-lg font-bold text-[#0B3C5D]">{top3[1]?.name || 'Leader'}</h3>
                   <div className="text-xs text-slate-500 truncate mb-3">{top3[1]?.collegeName || 'University'}</div>
                   <div className="font-mono text-xl font-bold text-[#0A5C8F]">
                     {top3[1]?.totalPoints.toLocaleString()} <span className="text-xs text-slate-400">pts</span>
@@ -148,7 +148,7 @@ export default function LeaderboardPage() {
                   <div className="w-16 h-16 rounded-full bg-[#F5B700] text-slate-950 font-bold flex items-center justify-center text-2xl mx-auto mb-3 shadow-md">
                     👑
                   </div>
-                  <h3 className="font-serif text-xl font-bold text-[#0B3C5D]">{top3[0]?.name || 'Champion'}</h3>
+                  <h3 className="font-display text-xl font-bold text-[#0B3C5D]">{top3[0]?.name || 'Champion'}</h3>
                   <div className="text-xs text-slate-500 truncate mb-4">{top3[0]?.collegeName || 'University'}</div>
                   <div className="font-mono text-2xl font-bold text-[#0B3C5D]">
                     {top3[0]?.totalPoints.toLocaleString()} <span className="text-xs text-slate-400">pts</span>
@@ -162,7 +162,7 @@ export default function LeaderboardPage() {
                   <div className="w-12 h-12 rounded-full bg-amber-100 text-amber-800 font-bold flex items-center justify-center text-lg mx-auto mb-3 shadow-inner">
                     🥉 3
                   </div>
-                  <h3 className="font-serif text-lg font-bold text-[#0B3C5D]">{top3[2]?.name || 'Leader'}</h3>
+                  <h3 className="font-display text-lg font-bold text-[#0B3C5D]">{top3[2]?.name || 'Leader'}</h3>
                   <div className="text-xs text-slate-500 truncate mb-3">{top3[2]?.collegeName || 'University'}</div>
                   <div className="font-mono text-xl font-bold text-[#0A5C8F]">
                     {top3[2]?.totalPoints.toLocaleString()} <span className="text-xs text-slate-400">pts</span>
@@ -204,7 +204,7 @@ export default function LeaderboardPage() {
             ) : filtered.length === 0 ? (
               <div className="p-16 text-center text-slate-500">
                 <Trophy className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-                <h3 className="font-serif text-lg font-bold text-slate-700">No Ambassadors Found</h3>
+                <h3 className="font-display text-lg font-bold text-slate-700">No Ambassadors Found</h3>
                 <p className="text-xs text-slate-500 mt-1">Try adjusting your search query or switch leaderboard scope.</p>
               </div>
             ) : (
@@ -282,7 +282,7 @@ export default function LeaderboardPage() {
       <section className="py-14 bg-slate-50 border-t border-slate-200 text-center">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
           <Badge variant="primary" size="md">Climb the Ladder</Badge>
-          <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#0B3C5D]">
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0B3C5D]">
             Want to See Your Name on the Podium?
           </h2>
           <p className="text-sm sm:text-base text-slate-600 max-w-lg mx-auto">

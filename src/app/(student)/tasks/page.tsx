@@ -333,7 +333,7 @@ export default function StudentTasksPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-5">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#0B3C5D]">
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#0B3C5D]">
               Ambassador Tasks & Challenges
             </h1>
             <Badge variant="primary" size="sm">
@@ -425,7 +425,7 @@ export default function StudentTasksPage() {
       ) : filteredTasks.length === 0 ? (
         <Card className="p-12 text-center bg-white border border-slate-200">
           <CheckSquare className="h-12 w-12 text-slate-300 mx-auto mb-3" />
-          <h3 className="font-serif text-lg font-bold text-slate-800">
+          <h3 className="font-display text-lg font-bold text-slate-800">
             No matching tasks found
           </h3>
           <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
@@ -471,7 +471,7 @@ export default function StudentTasksPage() {
                   </div>
 
                   <div>
-                    <h3 className="font-serif text-base font-bold text-[#0B3C5D] leading-snug line-clamp-2">
+                    <h3 className="font-display text-base font-bold text-[#0B3C5D] leading-snug line-clamp-2">
                       {task.title}
                     </h3>
                     <p className="text-xs text-slate-600 mt-1.5 line-clamp-3 leading-relaxed">
@@ -632,7 +632,7 @@ export default function StudentTasksPage() {
                 <span className="text-xs font-semibold text-[#0B3C5D]">
                   Merit Points Upon Mentor Approval:
                 </span>
-                <span className="font-serif font-bold text-sm text-[#B26A00]">
+                <span className="font-display font-bold text-sm text-[#B26A00]">
                   +{activeTask.points} PTS
                 </span>
               </div>
@@ -867,7 +867,7 @@ export default function StudentTasksPage() {
                   <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
                     Verified Reward
                   </span>
-                  <p className="font-serif font-bold text-base text-[#B26A00]">
+                  <p className="font-display font-bold text-base text-[#B26A00]">
                     +{activeTask.points} PTS
                   </p>
                 </div>

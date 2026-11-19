@@ -259,7 +259,7 @@ export default function StudentDashboardPage() {
     return (
       <div className="p-8 bg-red-50/50 rounded-2xl border border-red-200 text-center max-w-xl mx-auto my-12">
         <AlertCircle className="h-10 w-10 text-[#B42318] mx-auto mb-3" />
-        <h2 className="font-serif text-lg font-bold text-slate-900 mb-2">
+        <h2 className="font-display text-lg font-bold text-slate-900 mb-2">
           Unable to Load Dashboard
         </h2>
         <p className="text-sm text-slate-600 mb-6">{error}</p>
@@ -295,7 +295,7 @@ export default function StudentDashboardPage() {
                 })}
               </span>
             </div>
-            <h1 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white">
+            <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white">
               Welcome back, {user?.name || 'Ambassador'}!
             </h1>
             <p className="text-sm text-white/90 max-w-2xl leading-relaxed">
@@ -347,7 +347,7 @@ export default function StudentDashboardPage() {
           </CardHeader>
           <CardContent className="pt-0 space-y-1">
             <div className="flex items-baseline gap-1.5">
-              <span className="font-serif text-3xl font-extrabold text-[#0B3C5D]">
+              <span className="font-display text-3xl font-extrabold text-[#0B3C5D]">
                 {points.toLocaleString()}
               </span>
               <span className="text-xs font-bold text-[#B26A00]">PTS</span>
@@ -372,7 +372,7 @@ export default function StudentDashboardPage() {
           </CardHeader>
           <CardContent className="pt-0 space-y-1">
             <div className="flex items-baseline gap-2">
-              <span className="font-serif text-3xl font-extrabold text-[#0B3C5D]">
+              <span className="font-display text-3xl font-extrabold text-[#0B3C5D]">
                 {globalRank ? `#${globalRank}` : 'Unranked'}
               </span>
               {collegeRank && (
@@ -401,7 +401,7 @@ export default function StudentDashboardPage() {
           </CardHeader>
           <CardContent className="pt-0 space-y-1">
             <div className="flex items-baseline gap-2">
-              <span className="font-serif text-3xl font-extrabold text-[#0B3C5D]">
+              <span className="font-display text-3xl font-extrabold text-[#0B3C5D]">
                 {metrics?.submissions.approved ?? 0}
               </span>
               <span className="text-xs text-emerald-700 font-semibold">
@@ -433,7 +433,7 @@ export default function StudentDashboardPage() {
           </CardHeader>
           <CardContent className="pt-0 space-y-1">
             <div className="flex items-baseline gap-1.5">
-              <span className="font-serif text-3xl font-extrabold text-[#0B3C5D]">
+              <span className="font-display text-3xl font-extrabold text-[#0B3C5D]">
                 {metrics?.badges.total ?? 0}
               </span>
               <span className="text-xs text-slate-500">Badges</span>
@@ -453,7 +453,7 @@ export default function StudentDashboardPage() {
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="font-serif text-xl font-bold text-[#0B3C5D]">
+                <h2 className="font-display text-xl font-bold text-[#0B3C5D]">
                   Active Pending Tasks
                 </h2>
                 <p className="text-xs text-slate-500">
@@ -472,7 +472,7 @@ export default function StudentDashboardPage() {
             {(!metrics?.tasks.recent || metrics.tasks.recent.length === 0) ? (
               <Card className="p-8 text-center bg-white">
                 <CheckCircle2 className="h-10 w-10 text-emerald-500 mx-auto mb-2 opacity-80" />
-                <h3 className="font-serif text-base font-bold text-slate-800">
+                <h3 className="font-display text-base font-bold text-slate-800">
                   All caught up!
                 </h3>
                 <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
@@ -508,7 +508,7 @@ export default function StudentDashboardPage() {
                           </span>
                         )}
                       </div>
-                      <h3 className="font-serif text-base font-bold text-[#0B3C5D] truncate">
+                      <h3 className="font-display text-base font-bold text-[#0B3C5D] truncate">
                         {task.title}
                       </h3>
                       <p className="text-xs text-slate-600 line-clamp-1 leading-relaxed">
@@ -541,7 +541,7 @@ export default function StudentDashboardPage() {
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="font-serif text-xl font-bold text-[#0B3C5D]">
+                <h2 className="font-display text-xl font-bold text-[#0B3C5D]">
                   Earned Milestone Badges
                 </h2>
                 <p className="text-xs text-slate-500">
@@ -560,7 +560,7 @@ export default function StudentDashboardPage() {
             {(!metrics?.badges.recent || metrics.badges.recent.length === 0) ? (
               <Card className="p-8 text-center bg-white border-dashed">
                 <Award className="h-10 w-10 text-amber-400 mx-auto mb-2 opacity-80" />
-                <h3 className="font-serif text-base font-bold text-slate-800">
+                <h3 className="font-display text-base font-bold text-slate-800">
                   No badges earned yet
                 </h3>
                 <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
@@ -594,7 +594,7 @@ export default function StudentDashboardPage() {
                         <Award className="w-8 h-8 text-[#B26A00]" />
                       )}
                     </div>
-                    <h4 className="font-serif text-xs font-bold text-[#0B3C5D] line-clamp-1">
+                    <h4 className="font-display text-xs font-bold text-[#0B3C5D] line-clamp-1">
                       {userBadge.badge.name}
                     </h4>
                     <p className="text-[10px] text-slate-500 mt-0.5 line-clamp-2">
@@ -616,7 +616,7 @@ export default function StudentDashboardPage() {
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="font-serif text-lg font-bold text-[#0B3C5D]">
+                <h2 className="font-display text-lg font-bold text-[#0B3C5D]">
                   Recent Submissions
                 </h2>
                 <p className="text-xs text-slate-500">Status of your proof evidence</p>
@@ -644,7 +644,7 @@ export default function StudentDashboardPage() {
                     <div key={sub.id} className="p-4 hover:bg-slate-50/60 transition-colors">
                       <div className="flex items-start justify-between gap-2">
                         <div className="space-y-1 min-w-0">
-                          <p className="font-serif text-xs font-bold text-[#0B3C5D] truncate">
+                          <p className="font-display text-xs font-bold text-[#0B3C5D] truncate">
                             {sub.task?.title || 'Task Submission'}
                           </p>
                           <span className="text-[10px] text-slate-400 block">
@@ -691,7 +691,7 @@ export default function StudentDashboardPage() {
                 <Award className="h-5 w-5" />
               </div>
               <div className="space-y-1">
-                <h3 className="font-serif text-sm font-bold text-[#0B3C5D]">
+                <h3 className="font-display text-sm font-bold text-[#0B3C5D]">
                   Official Certificates
                 </h3>
                 <p className="text-xs text-slate-600 leading-relaxed">

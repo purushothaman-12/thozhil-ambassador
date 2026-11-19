@@ -89,7 +89,7 @@ export default function AdminOverviewPage() {
             </span>
             <span className="text-xs text-slate-500 font-medium">Real-time sync</span>
           </div>
-          <h1 className="font-serif text-3xl font-bold tracking-tight text-slate-900">
+          <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900">
             Executive Overview
           </h1>
           <p className="text-sm text-slate-600 mt-1">
@@ -141,7 +141,7 @@ export default function AdminOverviewPage() {
               <Clock className="w-5 h-5 text-amber-700" />
             </div>
             <div>
-              <h2 className="text-sm font-bold text-amber-900 font-serif">
+              <h2 className="text-sm font-bold text-amber-900 font-display">
                 Action Required: {data.submissions.pending} Pending Submissions in Queue
               </h2>
               <p className="text-xs text-amber-800/90 mt-0.5">
@@ -173,7 +173,7 @@ export default function AdminOverviewPage() {
             </div>
           </div>
           <div className="mt-3">
-            <div className="text-3xl font-serif font-black tracking-tight text-slate-900">
+            <div className="text-3xl font-display font-black tracking-tight text-slate-900">
               {loading ? '—' : data?.kpis.totalAmbassadors.toLocaleString() || 0}
             </div>
             <div className="flex items-center gap-1.5 mt-2 text-xs text-slate-500">
@@ -197,7 +197,7 @@ export default function AdminOverviewPage() {
             </div>
           </div>
           <div className="mt-3">
-            <div className="text-3xl font-serif font-black tracking-tight text-slate-900">
+            <div className="text-3xl font-display font-black tracking-tight text-slate-900">
               {loading ? '—' : data?.submissions.pending.toLocaleString() || 0}
             </div>
             <div className="flex items-center gap-1.5 mt-2 text-xs text-slate-500">
@@ -218,7 +218,7 @@ export default function AdminOverviewPage() {
             </div>
           </div>
           <div className="mt-3">
-            <div className="text-3xl font-serif font-black tracking-tight text-slate-900">
+            <div className="text-3xl font-display font-black tracking-tight text-slate-900">
               {loading ? '—' : data?.kpis.totalPointsDistributed.toLocaleString() || 0}
             </div>
             <div className="flex items-center gap-1.5 mt-2 text-xs text-slate-500">
@@ -239,7 +239,7 @@ export default function AdminOverviewPage() {
             </div>
           </div>
           <div className="mt-3">
-            <div className="text-3xl font-serif font-black tracking-tight text-slate-900">
+            <div className="text-3xl font-display font-black tracking-tight text-slate-900">
               {loading ? '—' : data?.kpis.totalCertificatesIssued.toLocaleString() || 0}
             </div>
             <div className="flex items-center gap-1.5 mt-2 text-xs text-slate-500">
@@ -255,7 +255,7 @@ export default function AdminOverviewPage() {
         <div className="lg:col-span-2 bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
           <div className="p-5 border-b border-slate-200 flex items-center justify-between">
             <div>
-              <h2 className="font-serif text-lg font-bold text-slate-900 flex items-center gap-2">
+              <h2 className="font-display text-lg font-bold text-slate-900 flex items-center gap-2">
                 <Building2 className="w-5 h-5 text-[#0B3C5D]" />
                 Institutional Leaderboard
               </h2>
@@ -343,7 +343,7 @@ export default function AdminOverviewPage() {
         {/* Right Column (1 col): Quick Administrative Launchpads */}
         <div className="space-y-6">
           <div className="bg-white rounded-xl border border-slate-200 shadow-xs p-5">
-            <h2 className="font-serif text-lg font-bold text-slate-900 mb-1">
+            <h2 className="font-display text-lg font-bold text-slate-900 mb-1">
               Quick Admin Actions
             </h2>
             <p className="text-xs text-slate-500 mb-4">
@@ -427,7 +427,7 @@ export default function AdminOverviewPage() {
 
           {/* Submission Status Summary Card */}
           <div className="bg-white rounded-xl border border-slate-200 shadow-xs p-5">
-            <h3 className="font-serif text-sm font-bold text-slate-900 mb-3 flex items-center justify-between">
+            <h3 className="font-display text-sm font-bold text-slate-900 mb-3 flex items-center justify-between">
               <span>Submission Velocity</span>
               <span className="text-xs font-mono text-[#0B3C5D] font-bold">
                 {data?.submissions.total || 0} total

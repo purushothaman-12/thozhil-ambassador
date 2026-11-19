@@ -195,7 +195,7 @@ export function DataTable<T extends Record<string, any>>({
                     <div className="h-10 w-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-400">
                       <Inbox className="h-5 w-5" />
                     </div>
-                    <p className="font-serif font-semibold text-slate-800 text-base">
+                    <p className="font-display font-semibold text-slate-800 text-base">
                       {emptyMessage}
                     </p>
                     <p className="text-xs text-slate-500 max-w-sm">

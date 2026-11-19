@@ -136,7 +136,7 @@ export default function AdminAnalyticsPage() {
               Scope: {data?.scope || 'GLOBAL'}
             </span>
           </div>
-          <h1 className="font-serif text-3xl font-bold tracking-tight text-slate-900">
+          <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900">
             Platform Analytics & KPI Dashboard
           </h1>
           <p className="text-sm text-slate-600 mt-1">
@@ -187,7 +187,7 @@ export default function AdminAnalyticsPage() {
             </div>
           </div>
           <div className="mt-3">
-            <div className="text-3xl font-serif font-black text-slate-900">
+            <div className="text-3xl font-display font-black text-slate-900">
               {loading ? '—' : data?.kpis.totalAmbassadors.toLocaleString() || 0}
             </div>
             <p className="text-xs text-slate-500 mt-1">
@@ -206,7 +206,7 @@ export default function AdminAnalyticsPage() {
             </div>
           </div>
           <div className="mt-3">
-            <div className="text-3xl font-serif font-black text-slate-900 font-mono">
+            <div className="text-3xl font-display font-black text-slate-900 font-mono">
               {loading ? '—' : data?.kpis.totalPointsDistributed.toLocaleString() || 0}
             </div>
             <p className="text-xs text-slate-500 mt-1">
@@ -225,7 +225,7 @@ export default function AdminAnalyticsPage() {
             </div>
           </div>
           <div className="mt-3">
-            <div className="text-3xl font-serif font-black text-slate-900">
+            <div className="text-3xl font-display font-black text-slate-900">
               {loading ? '—' : data?.kpis.totalCertificatesIssued.toLocaleString() || 0}
             </div>
             <p className="text-xs text-slate-500 mt-1">
@@ -242,7 +242,7 @@ export default function AdminAnalyticsPage() {
           <div>
             <div className="flex items-center justify-between mb-4">
               <div>
-                <h3 className="font-serif text-lg font-bold text-slate-900 flex items-center gap-2">
+                <h3 className="font-display text-lg font-bold text-slate-900 flex items-center gap-2">
                   <BarChart3 className="w-5 h-5 text-[#0B3C5D]" />
                   Submission Evaluation Breakdown
                 </h3>
@@ -251,7 +251,7 @@ export default function AdminAnalyticsPage() {
                 </p>
               </div>
               <div className="text-right">
-                <span className="text-2xl font-serif font-black text-slate-900 font-mono">
+                <span className="text-2xl font-display font-black text-slate-900 font-mono">
                   {data?.submissions.total || 0}
                 </span>
                 <span className="block text-[10px] text-slate-400 font-mono uppercase">
@@ -334,7 +334,7 @@ export default function AdminAnalyticsPage() {
         {/* Platform Engagement Metrics */}
         <div className="bg-white rounded-xl border border-slate-200 shadow-xs p-6 flex flex-col justify-between">
           <div>
-            <h3 className="font-serif text-lg font-bold text-slate-900 flex items-center gap-2 mb-1">
+            <h3 className="font-display text-lg font-bold text-slate-900 flex items-center gap-2 mb-1">
               <TrendingUp className="w-5 h-5 text-[#0B3C5D]" />
               Platform Penetration & Reach
             </h3>
@@ -396,7 +396,7 @@ export default function AdminAnalyticsPage() {
       <div className="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
         <div className="p-5 border-b border-slate-200 flex items-center justify-between">
           <div>
-            <h2 className="font-serif text-lg font-bold text-slate-900 flex items-center gap-2">
+            <h2 className="font-display text-lg font-bold text-slate-900 flex items-center gap-2">
               <Building2 className="w-5 h-5 text-[#0B3C5D]" />
               Institutional Ranking & Engagement Table
             </h2>

@@ -102,7 +102,7 @@ export default function EventsPage() {
           <RevealText
             text="Upcoming Ambassador Events & Workshops"
             as="h1"
-            className="font-serif text-4xl sm:text-5xl font-bold text-[#0B3C5D] max-w-3xl mx-auto tracking-tight leading-tight"
+            className="font-display text-4xl sm:text-5xl font-bold text-[#0B3C5D] max-w-3xl mx-auto tracking-tight leading-tight"
           />
           <p className="mt-5 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
             Participate in high-impact masterclasses led by technology leaders, orientation sessions,
@@ -158,7 +158,7 @@ export default function EventsPage() {
           ) : events.length === 0 ? (
             <div className="text-center py-16 px-4 bg-slate-50 rounded-2xl border border-slate-200 max-w-xl mx-auto">
               <Calendar className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-              <h3 className="font-serif text-xl font-bold text-slate-800">No Events Found</h3>
+              <h3 className="font-display text-xl font-bold text-slate-800">No Events Found</h3>
               <p className="text-sm text-slate-500 mt-1 mb-6">
                 No scheduled sessions currently match your filter criteria. Check back soon or view all event categories.
               </p>
@@ -214,7 +214,7 @@ export default function EventsPage() {
                           </span>
                         </div>
 
-                        <h3 className="font-serif text-xl font-bold text-[#0B3C5D] mb-2 line-clamp-2">
+                        <h3 className="font-display text-xl font-bold text-[#0B3C5D] mb-2 line-clamp-2">
                           {evt.title}
                         </h3>
 
@@ -271,7 +271,7 @@ export default function EventsPage() {
       <section className="py-14 bg-slate-50 border-t border-slate-200">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
           <Badge variant="secondary" size="md">Host on Your Campus</Badge>
-          <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#0B3C5D]">
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0B3C5D]">
             Want to Host a Thozhil Masterclass at Your College?
           </h2>
           <p className="text-sm sm:text-base text-slate-600 max-w-xl mx-auto">

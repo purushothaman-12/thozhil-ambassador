@@ -241,7 +241,7 @@ export default function StudentPortalLayout({
               </button>
 
               <div className="flex items-center gap-2">
-                <span className="hidden sm:inline-block font-serif text-lg font-bold text-[#0B3C5D] tracking-tight">
+                <span className="hidden sm:inline-block font-display text-lg font-bold text-[#0B3C5D] tracking-tight">
                   Ambassador Portal
                 </span>
                 {user?.college?.name && (
@@ -294,7 +294,7 @@ export default function StudentPortalLayout({
                   <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-white shadow-xl border border-slate-200/90 py-3 z-50 animate-in fade-in-50 slide-in-from-top-2 duration-150">
                     <div className="px-4 pb-2 border-b border-slate-100 flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <span className="font-serif font-bold text-sm text-[#0B3C5D]">
+                        <span className="font-display font-bold text-sm text-[#0B3C5D]">
                           Notifications
                         </span>
                         {unreadCount > 0 && (

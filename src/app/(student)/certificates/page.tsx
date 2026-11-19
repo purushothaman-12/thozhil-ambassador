@@ -127,7 +127,7 @@ export default function StudentCertificatesPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-5 print:hidden">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#0B3C5D]">
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#0B3C5D]">
               Verified Credentials & Certificates
             </h1>
             <Badge variant="accent" size="sm">
@@ -174,7 +174,7 @@ export default function StudentCertificatesPage() {
             <div className="w-16 h-16 rounded-2xl bg-amber-50 text-[#F5B700] border border-amber-200 flex items-center justify-center mx-auto mb-4 shadow-sm">
               <Award className="h-8 w-8" />
             </div>
-            <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#0B3C5D]">
+            <h2 className="font-display text-xl sm:text-2xl font-bold text-[#0B3C5D]">
               No Issued Certificates Yet
             </h2>
             <p className="text-sm text-slate-600 mt-2 max-w-lg mx-auto leading-relaxed">
@@ -238,7 +238,7 @@ export default function StudentCertificatesPage() {
 
                     {/* Certificate Title */}
                     <div className="space-y-1.5 pt-1">
-                      <h2 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-extrabold text-[#0B3C5D] tracking-tight uppercase">
+                      <h2 className="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold text-[#0B3C5D] tracking-tight uppercase">
                         Certificate of Excellence
                       </h2>
                       <p className="text-xs uppercase tracking-[0.2em] text-[#B26A00] font-bold">
@@ -253,7 +253,7 @@ export default function StudentCertificatesPage() {
                       </p>
 
                       <div className="inline-block border-b-2 border-[#0B3C5D] pb-1.5 px-8">
-                        <span className="font-serif text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[#0B3C5D] tracking-tight">
+                        <span className="font-display text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[#0B3C5D] tracking-tight">
                           {recipient}
                         </span>
                       </div>
@@ -320,7 +320,7 @@ export default function StudentCertificatesPage() {
 
                       {/* Center-Right: Official Signature */}
                       <div className="text-center sm:text-left text-xs space-y-1">
-                        <div className="font-serif italic text-base font-bold text-[#0B3C5D]">
+                        <div className="font-display italic text-base font-bold text-[#0B3C5D]">
                           Dr. R. Sundararajan
                         </div>
                         <div className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">

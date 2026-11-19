@@ -256,7 +256,7 @@ export default function AdminSubmissionsPage() {
               Total {totalCount} submissions
             </span>
           </div>
-          <h1 className="font-serif text-3xl font-bold tracking-tight text-slate-900">
+          <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900">
             Submissions Review Queue
           </h1>
           <p className="text-sm text-slate-600 mt-1">
@@ -541,7 +541,7 @@ export default function AdminSubmissionsPage() {
           <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden">
             <div className="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
               <div>
-                <h3 className="font-serif text-lg font-bold text-slate-900">
+                <h3 className="font-display text-lg font-bold text-slate-900">
                   Submission Proof & Evidence
                 </h3>
                 <p className="text-xs text-slate-500 mt-0.5">
@@ -738,7 +738,7 @@ export default function AdminSubmissionsPage() {
           <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-lg w-full overflow-hidden">
             <div className="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
               <div>
-                <h3 className="font-serif text-lg font-bold text-slate-900">
+                <h3 className="font-display text-lg font-bold text-slate-900">
                   Evaluate & Review Submission
                 </h3>
                 <p className="text-xs text-slate-500 mt-0.5">

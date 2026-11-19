@@ -156,7 +156,7 @@ export default function CertificateVerificationPage() {
           {loading && (
             <div className="p-16 text-center text-slate-500 flex flex-col items-center justify-center">
               <div className="w-10 h-10 border-4 border-[#1A9BD7] border-t-transparent rounded-full animate-spin mb-4" />
-              <h3 className="font-serif text-xl font-bold text-slate-800">
+              <h3 className="font-display text-xl font-bold text-slate-800">
                 Querying Cryptographic Verification Ledger...
               </h3>
               <p className="text-xs text-slate-400 mt-1">
@@ -179,7 +179,7 @@ export default function CertificateVerificationPage() {
                 <Badge variant="danger" size="md" className="mb-2">
                   Verification Failed
                 </Badge>
-                <h2 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mb-2">
+                <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 mb-2">
                   Certificate Not Found or Invalid
                 </h2>
                 <p className="text-sm text-slate-600 max-w-lg mx-auto leading-relaxed mb-6">
@@ -304,7 +304,7 @@ export default function CertificateVerificationPage() {
 
                   {/* Certificate Title */}
                   <div className="space-y-1.5 pt-1">
-                    <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-extrabold text-[#0B3C5D] tracking-tight uppercase">
+                    <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold text-[#0B3C5D] tracking-tight uppercase">
                       Certificate of Excellence
                     </h1>
                     <p className="text-xs uppercase tracking-[0.2em] text-[#B26A00] font-bold">
@@ -319,7 +319,7 @@ export default function CertificateVerificationPage() {
                     </p>
 
                     <div className="inline-block border-b-2 border-[#0B3C5D] pb-1.5 px-8">
-                      <span className="font-serif text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[#0B3C5D] tracking-tight">
+                      <span className="font-display text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[#0B3C5D] tracking-tight">
                         {data.recipient.name || 'Verified Ambassador'}
                       </span>
                     </div>
@@ -410,7 +410,7 @@ export default function CertificateVerificationPage() {
                   {/* Bottom Grid: Signatures, Gold Medallion & QR Code */}
                   <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-6 max-w-2xl mx-auto border-t border-slate-200/80">
                     <div className="text-center sm:text-left text-xs space-y-1">
-                      <div className="font-serif italic text-base font-bold text-[#0B3C5D]">
+                      <div className="font-display italic text-base font-bold text-[#0B3C5D]">
                         Dr. R. Sundararajan
                       </div>
                       <div className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">

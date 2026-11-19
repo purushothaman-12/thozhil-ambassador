@@ -115,12 +115,12 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         {/* Brand & Platform Header */}
         <div className="p-6 border-b border-white/10 flex items-center justify-between">
           <Link href="/admin" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#1A9BD7] to-[#0A5C8F] p-0.5 shadow-md flex items-center justify-center text-white font-serif font-black text-xl tracking-wider">
+            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#1A9BD7] to-[#0A5C8F] p-0.5 shadow-md flex items-center justify-center text-white font-display font-black text-xl tracking-wider">
               TZ
             </div>
             <div>
               <div className="flex items-center gap-1.5">
-                <span className="font-serif text-xl font-bold tracking-tight text-white group-hover:text-amber-300 transition-colors">
+                <span className="font-display text-xl font-bold tracking-tight text-white group-hover:text-amber-300 transition-colors">
                   THOZHIL
                 </span>
                 <span className="text-[10px] uppercase font-bold tracking-widest bg-amber-400/25 text-amber-300 px-1.5 py-0.5 rounded border border-amber-400/30">

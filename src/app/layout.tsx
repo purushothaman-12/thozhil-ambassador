@@ -1,6 +1,14 @@
 import type { Metadata, Viewport } from 'next';
+import { Baloo_2 } from 'next/font/google';
 import './globals.css';
 import ServiceWorkerRegister from '@/components/pwa/ServiceWorkerRegister';
+
+const baloo = Baloo_2({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-baloo',
+  display: 'swap',
+});
 
 const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://thozhil.org';
 
@@ -83,11 +91,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${baloo.variable} ${baloo.className}`}>
       <head>
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon.png" />
       </head>
-      <body className="min-h-screen bg-slate-950 text-slate-100 antialiased selection:bg-cyan-500 selection:text-white">
+      <body className={`${baloo.variable} ${baloo.className} min-h-screen bg-slate-950 text-slate-100 antialiased selection:bg-cyan-500 selection:text-white`}>
         <ServiceWorkerRegister />
         {children}
       </body>

@@ -154,7 +154,7 @@ export default function StudentBadgesPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-5">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#0B3C5D]">
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#0B3C5D]">
               Milestone Badges & Honors
             </h1>
             <Badge variant="accent" size="sm">
@@ -170,7 +170,7 @@ export default function StudentBadgesPage() {
         <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200 shadow-xs self-start sm:self-auto">
           <Sparkles className="h-4 w-4 text-[#F5B700] fill-current" />
           <span className="text-xs text-slate-500 font-medium">Your Balance:</span>
-          <span className="font-serif font-extrabold text-sm text-[#0B3C5D]">
+          <span className="font-display font-extrabold text-sm text-[#0B3C5D]">
             {effectivePoints.toLocaleString()} PTS
           </span>
         </div>
@@ -234,7 +234,7 @@ export default function StudentBadgesPage() {
                 {/* Badge Title & Tier */}
                 <div>
                   <div className="flex items-center gap-2">
-                    <h3 className="font-serif text-lg font-bold text-[#0B3C5D]">
+                    <h3 className="font-display text-lg font-bold text-[#0B3C5D]">
                       {badge.name}
                     </h3>
                     <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-slate-100 text-slate-600">
@@ -281,7 +281,7 @@ export default function StudentBadgesPage() {
       {/* Motivational Callout */}
       <Card className="p-6 bg-gradient-to-r from-[#0B3C5D] to-[#0A5C8F] text-white flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="space-y-1 text-center sm:text-left">
-          <h3 className="font-serif text-lg font-bold">
+          <h3 className="font-display text-lg font-bold">
             Ready to unlock your next milestone?
           </h3>
           <p className="text-xs text-white/80 max-w-xl">

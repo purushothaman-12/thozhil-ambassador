@@ -206,7 +206,7 @@ export default function AdminLegalPage() {
             </span>
             <span className="text-xs text-slate-500 font-mono">GDPR & DPDP Act Compliance</span>
           </div>
-          <h1 className="font-serif text-3xl font-bold tracking-tight text-slate-900">
+          <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900">
             Legal & Data Privacy Console
           </h1>
           <p className="text-sm text-slate-600 mt-1">
@@ -261,7 +261,7 @@ export default function AdminLegalPage() {
       <div className="bg-white rounded-xl border border-slate-200 shadow-xs p-6">
         <div className="flex items-center justify-between mb-4">
           <div>
-            <h3 className="font-serif text-lg font-bold text-slate-900 flex items-center gap-2">
+            <h3 className="font-display text-lg font-bold text-slate-900 flex items-center gap-2">
               <FileText className="w-5 h-5 text-[#0B3C5D]" />
               Active Legal Documents & Consent Versions
             </h3>
@@ -295,7 +295,7 @@ export default function AdminLegalPage() {
                       {new Date(doc.effectiveAt).toLocaleDateString()}
                     </span>
                   </div>
-                  <h4 className="font-serif font-bold text-slate-900 text-base">{doc.title}</h4>
+                  <h4 className="font-display font-bold text-slate-900 text-base">{doc.title}</h4>
                   <span className="text-[10px] font-mono text-slate-500 block mb-2">
                     slug: {doc.slug}
                   </span>
@@ -321,7 +321,7 @@ export default function AdminLegalPage() {
       <div className="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
         <div className="p-5 border-b border-slate-200 flex items-center justify-between">
           <div>
-            <h3 className="font-serif text-lg font-bold text-slate-900 flex items-center gap-2">
+            <h3 className="font-display text-lg font-bold text-slate-900 flex items-center gap-2">
               <Database className="w-5 h-5 text-[#0B3C5D]" />
               GDPR Data Subject Access & Erasure Queue
             </h3>
@@ -418,7 +418,7 @@ export default function AdminLegalPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs animate-in fade-in">
           <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden">
             <div className="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
-              <h3 className="font-serif text-lg font-bold text-slate-900">
+              <h3 className="font-display text-lg font-bold text-slate-900">
                 Publish New Legal Policy Version
               </h3>
               <button
@@ -524,7 +524,7 @@ export default function AdminLegalPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs animate-in fade-in">
           <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-md w-full overflow-hidden">
             <div className="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
-              <h3 className="font-serif text-lg font-bold text-slate-900">
+              <h3 className="font-display text-lg font-bold text-slate-900">
                 Process {selectedRequest.type} Request
               </h3>
               <button

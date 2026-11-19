@@ -287,7 +287,7 @@ export default function StudentSubmissionsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-5">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#0B3C5D]">
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#0B3C5D]">
               Task Submissions History
             </h1>
             <Badge variant="primary" size="sm">
@@ -320,7 +320,7 @@ export default function StudentSubmissionsPage() {
             <FileText className="h-4 w-4 text-slate-400" />
           </div>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className="font-serif text-3xl font-bold text-[#0B3C5D]">
+            <span className="font-display text-3xl font-bold text-[#0B3C5D]">
               {counts.total}
             </span>
             <span className="text-xs text-slate-400">proof records</span>
@@ -335,7 +335,7 @@ export default function StudentSubmissionsPage() {
             <Clock className="h-4 w-4 text-[#B26A00]" />
           </div>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className="font-serif text-3xl font-bold text-[#B26A00]">
+            <span className="font-display text-3xl font-bold text-[#B26A00]">
               {counts.pending}
             </span>
             <span className="text-xs text-amber-700/80">in evaluation</span>
@@ -350,7 +350,7 @@ export default function StudentSubmissionsPage() {
             <CheckCircle2 className="h-4 w-4 text-emerald-600" />
           </div>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className="font-serif text-3xl font-bold text-emerald-800">
+            <span className="font-display text-3xl font-bold text-emerald-800">
               {counts.approved}
             </span>
             <span className="text-xs text-emerald-700/80">verified completed</span>
@@ -393,7 +393,7 @@ export default function StudentSubmissionsPage() {
       ) : filteredSubmissions.length === 0 ? (
         <Card className="p-12 text-center bg-white border border-slate-200">
           <FileCheck className="h-12 w-12 text-slate-300 mx-auto mb-3" />
-          <h3 className="font-serif text-lg font-bold text-slate-800">
+          <h3 className="font-display text-lg font-bold text-slate-800">
             No submissions found
           </h3>
           <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
@@ -465,7 +465,7 @@ export default function StudentSubmissionsPage() {
                       </span>
                     </div>
 
-                    <h3 className="font-serif text-base sm:text-lg font-bold text-[#0B3C5D]">
+                    <h3 className="font-display text-base sm:text-lg font-bold text-[#0B3C5D]">
                       {sub.task?.title || 'Ambassador Challenge'}
                     </h3>
 
@@ -532,7 +532,7 @@ export default function StudentSubmissionsPage() {
                       <span className="text-[10px] text-slate-400 uppercase font-bold block">
                         Reward Value
                       </span>
-                      <span className="font-serif font-bold text-sm sm:text-base text-[#0B3C5D]">
+                      <span className="font-display font-bold text-sm sm:text-base text-[#0B3C5D]">
                         +{sub.task?.points ?? 0} PTS
                       </span>
                     </div>
@@ -608,7 +608,7 @@ export default function StudentSubmissionsPage() {
               <span className="text-xs font-semibold text-[#0B3C5D]">
                 Reward for {selectedTaskObj.title}:
               </span>
-              <span className="font-serif font-bold text-sm text-[#B26A00]">
+              <span className="font-display font-bold text-sm text-[#B26A00]">
                 +{selectedTaskObj.points} PTS
               </span>
             </div>

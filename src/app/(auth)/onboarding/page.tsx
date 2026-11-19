@@ -171,7 +171,7 @@ export default function OnboardingPage() {
           <Badge variant="primary" size="sm" className="mb-1">
             Student Ambassador Onboarding
           </Badge>
-          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#0B3C5D]">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#0B3C5D]">
             Complete Your Ambassadorship Profile
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 max-w-md mx-auto leading-relaxed">

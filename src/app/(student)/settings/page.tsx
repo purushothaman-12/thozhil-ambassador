@@ -175,7 +175,7 @@ export default function StudentSettingsPage() {
       {/* Page Header */}
       <div className="border-b border-slate-200 pb-5">
         <div className="flex items-center gap-2">
-          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#0B3C5D]">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#0B3C5D]">
             Privacy & Governance Settings
           </h1>
           <Badge variant="secondary" size="sm">
@@ -425,7 +425,7 @@ export default function StudentSettingsPage() {
         {/* Previous Requests Table */}
         {dataRequests.length > 0 && (
           <div className="mt-6 pt-6 border-t border-slate-100 space-y-3">
-            <h4 className="font-serif text-sm font-bold text-[#0B3C5D]">
+            <h4 className="font-display text-sm font-bold text-[#0B3C5D]">
               Previous Data Requests
             </h4>
             <div className="divide-y divide-slate-100 rounded-xl border border-slate-200 overflow-hidden">
@@ -476,7 +476,7 @@ export default function StudentSettingsPage() {
             legalDocs.map((doc) => (
               <div key={doc.id} className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
                 <div>
-                  <h4 className="font-serif text-xs font-bold text-[#0B3C5D]">
+                  <h4 className="font-display text-xs font-bold text-[#0B3C5D]">
                     {doc.title}
                   </h4>
                   <span className="text-[10px] text-slate-400 mt-0.5 block">
@@ -494,7 +494,7 @@ export default function StudentSettingsPage() {
           ) : (
             <>
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                <h4 className="font-serif text-xs font-bold text-[#0B3C5D]">
+                <h4 className="font-display text-xs font-bold text-[#0B3C5D]">
                   Terms of Service (v1.0)
                 </h4>
                 <p className="text-[11px] text-slate-500 mt-1">
@@ -506,7 +506,7 @@ export default function StudentSettingsPage() {
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                <h4 className="font-serif text-xs font-bold text-[#0B3C5D]">
+                <h4 className="font-display text-xs font-bold text-[#0B3C5D]">
                   Privacy Policy (v1.0)
                 </h4>
                 <p className="text-[11px] text-slate-500 mt-1">
@@ -518,7 +518,7 @@ export default function StudentSettingsPage() {
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                <h4 className="font-serif text-xs font-bold text-[#0B3C5D]">
+                <h4 className="font-display text-xs font-bold text-[#0B3C5D]">
                   Cookie Policy (v1.0)
                 </h4>
                 <p className="text-[11px] text-slate-500 mt-1">

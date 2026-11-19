@@ -73,7 +73,7 @@ export default function LegalPage() {
           <RevealText
             text="Legal Agreements & Standards"
             as="h1"
-            className="font-serif text-4xl sm:text-5xl font-bold text-[#0B3C5D] max-w-3xl mx-auto tracking-tight leading-tight"
+            className="font-display text-4xl sm:text-5xl font-bold text-[#0B3C5D] max-w-3xl mx-auto tracking-tight leading-tight"
           />
           <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
             Review the official Terms of Service, Privacy Policy, Ambassador Ethical Guidelines,
@@ -137,29 +137,29 @@ export default function LegalPage() {
                   <div className="space-y-6">
                     <div className="border-b border-slate-100 pb-4">
                       <Badge variant="primary" size="sm" className="mb-2">Document #THZ-LEG-01</Badge>
-                      <h2 className="font-serif text-3xl font-bold text-[#0B3C5D]">
+                      <h2 className="font-display text-3xl font-bold text-[#0B3C5D]">
                         Terms of Service
                       </h2>
                       <p className="text-xs text-slate-400 mt-1">Last revised: January 15, 2026</p>
                     </div>
 
                     <div className="space-y-4 text-sm sm:text-base">
-                      <h3 className="font-serif text-lg font-bold text-slate-900">1. Acceptance of Terms</h3>
+                      <h3 className="font-display text-lg font-bold text-slate-900">1. Acceptance of Terms</h3>
                       <p>
                         By creating an account, authenticating via one-time passcode (OTP), or participating in the Thozhil Ambassador initiative, you confirm that you are at least 18 years of age (or have verified parental/guardian permission) and agree to be legally bound by these Terms of Service.
                       </p>
 
-                      <h3 className="font-serif text-lg font-bold text-slate-900">2. Ambassador Role & Independence</h3>
+                      <h3 className="font-display text-lg font-bold text-slate-900">2. Ambassador Role & Independence</h3>
                       <p>
                         Ambassadors participate on a voluntary, project-based educational basis. Participation does not create an employer-employee relationship, agency, or partnership between the student and Thozhil Foundation. All stipends and rewards are merit-based discretionary awards tied directly to verified task completions.
                       </p>
 
-                      <h3 className="font-serif text-lg font-bold text-slate-900">3. Task Submission Integrity</h3>
+                      <h3 className="font-display text-lg font-bold text-slate-900">3. Task Submission Integrity</h3>
                       <p>
                         All evidence submitted for quest evaluation—including photos, attendance registers, social media posts, and repositories—must represent genuine, original student work. Fabricating evidence or misrepresenting attendance will lead to immediate account suspension and revocation of all awarded points and credentials.
                       </p>
 
-                      <h3 className="font-serif text-lg font-bold text-slate-900">4. Intellectual Property & Brand Marks</h3>
+                      <h3 className="font-display text-lg font-bold text-slate-900">4. Intellectual Property & Brand Marks</h3>
                       <p>
                         Thozhil grants ambassadors a non-transferable, revocable license to utilize official promotional collateral solely for promoting authorized university workshops and recruitment drives. No ambassador may alter brand logos or enter into contractual obligations on behalf of Thozhil.
                       </p>
@@ -172,29 +172,29 @@ export default function LegalPage() {
                   <div className="space-y-6">
                     <div className="border-b border-slate-100 pb-4">
                       <Badge variant="primary" size="sm" className="mb-2">Document #THZ-LEG-02</Badge>
-                      <h2 className="font-serif text-3xl font-bold text-[#0B3C5D]">
+                      <h2 className="font-display text-3xl font-bold text-[#0B3C5D]">
                         Privacy Policy & Data Rights
                       </h2>
                       <p className="text-xs text-slate-400 mt-1">GDPR & DPDP Act 2023 Compliant</p>
                     </div>
 
                     <div className="space-y-4 text-sm sm:text-base">
-                      <h3 className="font-serif text-lg font-bold text-slate-900">1. Information We Collect</h3>
+                      <h3 className="font-display text-lg font-bold text-slate-900">1. Information We Collect</h3>
                       <p>
                         We collect only the information necessary to facilitate your ambassadorship: email address, mobile phone number, academic institution, department, year of study, submitted project evidence, and verified points ledger.
                       </p>
 
-                      <h3 className="font-serif text-lg font-bold text-slate-900">2. Public vs. Private Data</h3>
+                      <h3 className="font-display text-lg font-bold text-slate-900">2. Public vs. Private Data</h3>
                       <p>
                         Your public leaderboard profile displays your name, affiliated college, total earned points, and earned milestone badges. Your phone number, email address, and IP address remain strictly confidential and will never be sold or rented to third-party advertisers.
                       </p>
 
-                      <h3 className="font-serif text-lg font-bold text-slate-900">3. GDPR & Data Subject Rights</h3>
+                      <h3 className="font-display text-lg font-bold text-slate-900">3. GDPR & Data Subject Rights</h3>
                       <p>
                         You retain full control over your personal data. Registered students can request a machine-readable export of their profile and points history or trigger complete account deletion via our consent management endpoint (`POST /api/consent`) or the settings tab.
                       </p>
 
-                      <h3 className="font-serif text-lg font-bold text-slate-900">4. Cryptographic Proof Records</h3>
+                      <h3 className="font-display text-lg font-bold text-slate-900">4. Cryptographic Proof Records</h3>
                       <p>
                         Issued digital credentials contain cryptographic SHA-256 digests published to our verification registry to allow employers to validate certificate authenticity without revealing private student contact information.
                       </p>
@@ -207,24 +207,24 @@ export default function LegalPage() {
                   <div className="space-y-6">
                     <div className="border-b border-slate-100 pb-4">
                       <Badge variant="accent" size="sm" className="mb-2">Document #THZ-LEG-03</Badge>
-                      <h2 className="font-serif text-3xl font-bold text-[#0B3C5D]">
+                      <h2 className="font-display text-3xl font-bold text-[#0B3C5D]">
                         Ambassador Code of Conduct
                       </h2>
                       <p className="text-xs text-slate-400 mt-1">Ethical Leadership Standards</p>
                     </div>
 
                     <div className="space-y-4 text-sm sm:text-base">
-                      <h3 className="font-serif text-lg font-bold text-slate-900">1. Fostering Inclusive Campus Communities</h3>
+                      <h3 className="font-display text-lg font-bold text-slate-900">1. Fostering Inclusive Campus Communities</h3>
                       <p>
                         Ambassadors must maintain an welcoming, discrimination-free environment during all workshops, meetups, and online forums regardless of gender, sexual orientation, disability, physical appearance, race, or religion.
                       </p>
 
-                      <h3 className="font-serif text-lg font-bold text-slate-900">2. Professional Representation</h3>
+                      <h3 className="font-display text-lg font-bold text-slate-900">2. Professional Representation</h3>
                       <p>
                         When speaking with college faculty, department heads, or corporate guest mentors, ambassadors must communicate respectfully and uphold the academic reputation of their university and Thozhil.
                       </p>
 
-                      <h3 className="font-serif text-lg font-bold text-slate-900">3. Zero-Tolerance for Fraud</h3>
+                      <h3 className="font-display text-lg font-bold text-slate-900">3. Zero-Tolerance for Fraud</h3>
                       <p>
                         Any attempt to manipulate points through automated bot scripts, fake event registrations, or stolen credentials results in permanent banishment from all Thozhil partner programs and forfeiture of letters of recommendation.
                       </p>
@@ -237,24 +237,24 @@ export default function LegalPage() {
                   <div className="space-y-6">
                     <div className="border-b border-slate-100 pb-4">
                       <Badge variant="primary" size="sm" className="mb-2">Document #THZ-LEG-04</Badge>
-                      <h2 className="font-serif text-3xl font-bold text-[#0B3C5D]">
+                      <h2 className="font-display text-3xl font-bold text-[#0B3C5D]">
                         Cookie & Tracking Policy
                       </h2>
                       <p className="text-xs text-slate-400 mt-1">Transparent Browser Storage</p>
                     </div>
 
                     <div className="space-y-4 text-sm sm:text-base">
-                      <h3 className="font-serif text-lg font-bold text-slate-900">1. Essential Authentication Cookies</h3>
+                      <h3 className="font-display text-lg font-bold text-slate-900">1. Essential Authentication Cookies</h3>
                       <p>
                         We use a single strictly necessary session cookie (`thozhil_session`) configured with `HttpOnly; Secure; SameSite=Strict` flags. This cookie preserves your login state across requests for up to 7 days and cannot be accessed by client-side JavaScript.
                       </p>
 
-                      <h3 className="font-serif text-lg font-bold text-slate-900">2. Consent Preference Storage</h3>
+                      <h3 className="font-display text-lg font-bold text-slate-900">2. Consent Preference Storage</h3>
                       <p>
                         We record your cookie preferences (`thozhil_cookie_consent`) locally in browser localStorage to remember your choice regarding analytical telemetry.
                       </p>
 
-                      <h3 className="font-serif text-lg font-bold text-slate-900">3. Managing Preferences</h3>
+                      <h3 className="font-display text-lg font-bold text-slate-900">3. Managing Preferences</h3>
                       <p>
                         You can adjust your cookie settings at any time using the Cookie Preferences button in our footer or by clearing your browser cache.
                       </p>

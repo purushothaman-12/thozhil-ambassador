@@ -159,7 +159,7 @@ export default function StudentEventsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-5">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#0B3C5D]">
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#0B3C5D]">
               Ambassador Masterclasses & Events
             </h1>
             <Badge variant="accent" size="sm">
@@ -225,7 +225,7 @@ export default function StudentEventsPage() {
       ) : filteredEvents.length === 0 ? (
         <Card className="p-12 text-center bg-white">
           <Calendar className="h-12 w-12 text-slate-300 mx-auto mb-3" />
-          <h3 className="font-serif text-lg font-bold text-slate-800">
+          <h3 className="font-display text-lg font-bold text-slate-800">
             No events scheduled
           </h3>
           <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
@@ -289,7 +289,7 @@ export default function StudentEventsPage() {
 
                   {/* Title & Description */}
                   <div>
-                    <h3 className="font-serif text-lg font-bold text-[#0B3C5D] leading-snug line-clamp-2">
+                    <h3 className="font-display text-lg font-bold text-[#0B3C5D] leading-snug line-clamp-2">
                       {event.title}
                     </h3>
                     <p className="text-xs text-slate-600 mt-2 line-clamp-3 leading-relaxed">

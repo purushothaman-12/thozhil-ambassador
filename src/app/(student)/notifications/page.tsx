@@ -141,7 +141,7 @@ export default function StudentNotificationsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-5">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#0B3C5D]">
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#0B3C5D]">
               Notifications Inbox
             </h1>
             {unreadCount > 0 && (
@@ -213,7 +213,7 @@ export default function StudentNotificationsPage() {
       ) : notifications.length === 0 ? (
         <Card className="p-12 text-center bg-white">
           <CheckCircle2 className="h-12 w-12 text-slate-300 mx-auto mb-3" />
-          <h3 className="font-serif text-lg font-bold text-slate-800">
+          <h3 className="font-display text-lg font-bold text-slate-800">
             {filterUnreadOnly ? 'No unread notifications' : 'Inbox is empty'}
           </h3>
           <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">

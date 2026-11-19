@@ -279,7 +279,7 @@ export default function AdminCertificatesPage() {
               Total {totalCount} credentials issued
             </span>
           </div>
-          <h1 className="font-serif text-3xl font-bold tracking-tight text-slate-900">
+          <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900">
             Certificate Governance & Issuance
           </h1>
           <p className="text-sm text-slate-600 mt-1">
@@ -703,7 +703,7 @@ export default function AdminCertificatesPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs animate-in fade-in">
           <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden">
             <div className="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
-              <h3 className="font-serif text-lg font-bold text-slate-900">
+              <h3 className="font-display text-lg font-bold text-slate-900">
                 Issue Official Certificate
               </h3>
               <button

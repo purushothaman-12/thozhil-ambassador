@@ -78,7 +78,7 @@ export function Footer() {
               <ShieldCheck className="h-6 w-6" />
             </div>
             <div>
-              <h4 className="font-serif text-white font-semibold text-base">
+              <h4 className="font-display text-white font-semibold text-base">
                 Verifiable Cryptographic Micro-Credentials
               </h4>
               <p className="text-xs text-slate-300">
@@ -119,7 +119,7 @@ export function Footer() {
           {/* Navigation Columns */}
           {FOOTER_COLUMNS.map((col) => (
             <div key={col.title} className="space-y-3">
-              <h4 className="font-serif text-sm font-bold uppercase tracking-wider text-white">
+              <h4 className="font-display text-sm font-bold uppercase tracking-wider text-white">
                 {col.title}
               </h4>
               <ul className="space-y-2">

@@ -214,7 +214,7 @@ export default function StudentProfilePage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-5">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#0B3C5D]">
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#0B3C5D]">
               Ambassador Profile & Ledger
             </h1>
             <Badge variant="primary" size="sm">
@@ -262,7 +262,7 @@ export default function StudentProfilePage() {
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-6 border-b border-slate-100">
           <div className="flex items-center gap-5">
             {/* Avatar */}
-            <div className="w-20 h-20 rounded-2xl bg-[#0B3C5D] text-white flex items-center justify-center font-serif text-2xl font-bold ring-4 ring-[#1A9BD7]/20 shadow-md overflow-hidden shrink-0">
+            <div className="w-20 h-20 rounded-2xl bg-[#0B3C5D] text-white flex items-center justify-center font-display text-2xl font-bold ring-4 ring-[#1A9BD7]/20 shadow-md overflow-hidden shrink-0">
               {profile?.avatarUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -278,7 +278,7 @@ export default function StudentProfilePage() {
             {/* Name, Role & Email */}
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#0B3C5D]">
+                <h2 className="font-display text-xl sm:text-2xl font-bold text-[#0B3C5D]">
                   {profile?.name || 'Ambassador'}
                 </h2>
                 <Badge variant="secondary" size="sm">
@@ -480,7 +480,7 @@ export default function StudentProfilePage() {
             <span className="text-[10px] font-bold uppercase tracking-wider text-[#B26A00]">
               Total Points
             </span>
-            <div className="mt-1 flex items-baseline gap-1 font-serif text-2xl font-bold text-[#0B3C5D]">
+            <div className="mt-1 flex items-baseline gap-1 font-display text-2xl font-bold text-[#0B3C5D]">
               {(profile?.totalPoints ?? 0).toLocaleString()}
               <span className="text-xs font-bold text-[#B26A00]">PTS</span>
             </div>
@@ -490,7 +490,7 @@ export default function StudentProfilePage() {
             <span className="text-[10px] font-bold uppercase tracking-wider text-[#0A5C8F]">
               Leaderboard Rank
             </span>
-            <div className="mt-1 font-serif text-2xl font-bold text-[#0B3C5D]">
+            <div className="mt-1 font-display text-2xl font-bold text-[#0B3C5D]">
               {profile?.currentRank ? `#${profile.currentRank}` : 'Top 100'}
             </div>
           </div>
@@ -499,7 +499,7 @@ export default function StudentProfilePage() {
             <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700">
               Completed Tasks
             </span>
-            <div className="mt-1 font-serif text-2xl font-bold text-emerald-800">
+            <div className="mt-1 font-display text-2xl font-bold text-emerald-800">
               {profile?.completedTasksCount ?? 0}
             </div>
           </div>
@@ -508,7 +508,7 @@ export default function StudentProfilePage() {
             <span className="text-[10px] font-bold uppercase tracking-wider text-purple-700">
               Milestone Badges
             </span>
-            <div className="mt-1 font-serif text-2xl font-bold text-purple-800">
+            <div className="mt-1 font-display text-2xl font-bold text-purple-800">
               {profile?.badgesCount ?? 0}
             </div>
           </div>
@@ -679,7 +679,7 @@ export default function StudentProfilePage() {
       {/* Points Ledger History Card */}
       <div className="space-y-4">
         <div>
-          <h3 className="font-serif text-xl font-bold text-[#0B3C5D]">
+          <h3 className="font-display text-xl font-bold text-[#0B3C5D]">
             Points Ledger & Credit History
           </h3>
           <p className="text-xs text-slate-500">
@@ -729,7 +729,7 @@ export default function StudentProfilePage() {
             <span className="font-semibold text-[#0B3C5D]">
               Net Total Verified Balance
             </span>
-            <span className="font-serif font-extrabold text-sm text-[#0B3C5D]">
+            <span className="font-display font-extrabold text-sm text-[#0B3C5D]">
               {(profile?.totalPoints ?? 0).toLocaleString()} PTS
             </span>
           </div>

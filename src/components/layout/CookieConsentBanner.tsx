@@ -125,7 +125,7 @@ export function CookieConsentBanner() {
                   <Cookie className="h-5 w-5" />
                 </div>
                 <div className="space-y-1">
-                  <h4 className="font-serif font-bold text-sm text-white">
+                  <h4 className="font-display font-bold text-sm text-white">
                     We Value Your Privacy &amp; Data Integrity
                   </h4>
                   <p className="text-xs text-slate-300 leading-relaxed">
@@ -195,7 +195,7 @@ export function CookieConsentBanner() {
               <div className="flex items-center justify-between p-5 border-b border-slate-100 bg-slate-50/60">
                 <div className="flex items-center gap-2.5">
                   <ShieldCheck className="h-5 w-5 text-[#1A9BD7]" />
-                  <h3 className="font-serif font-bold text-base text-[#0B3C5D]">
+                  <h3 className="font-display font-bold text-base text-[#0B3C5D]">
                     Cookie Preferences
                   </h3>
                 </div>

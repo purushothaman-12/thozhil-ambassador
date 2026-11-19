@@ -141,7 +141,7 @@ export const ThozhilLogo = React.forwardRef<HTMLDivElement, ThozhilLogoProps>(
       <div className="flex flex-col select-none leading-none">
         <span
           className={cn(
-            'font-serif font-bold tracking-tight',
+            'font-display font-bold tracking-tight',
             cfg.textClass,
             isWhite ? 'text-white' : 'text-[#0B3C5D]'
           )}

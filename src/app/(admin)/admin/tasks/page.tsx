@@ -303,7 +303,7 @@ export default function AdminTasksPage() {
               Total {totalTasks} tasks configured
             </span>
           </div>
-          <h1 className="font-serif text-3xl font-bold tracking-tight text-slate-900">
+          <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900">
             Ambassador Task Manager
           </h1>
           <p className="text-sm text-slate-600 mt-1">
@@ -533,7 +533,7 @@ export default function AdminTasksPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs animate-in fade-in">
           <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-xl w-full max-h-[90vh] flex flex-col overflow-hidden">
             <div className="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
-              <h3 className="font-serif text-lg font-bold text-slate-900">
+              <h3 className="font-display text-lg font-bold text-slate-900">
                 {isCreateModalOpen ? 'Create New Ambassador Task' : 'Edit Ambassador Task'}
               </h3>
               <button
@@ -708,7 +708,7 @@ export default function AdminTasksPage() {
               <Trash2 className="w-6 h-6" />
             </div>
             <div className="text-center">
-              <h3 className="font-serif text-lg font-bold text-slate-900">
+              <h3 className="font-display text-lg font-bold text-slate-900">
                 Delete Task?
               </h3>
               <p className="text-xs text-slate-600 mt-1">
