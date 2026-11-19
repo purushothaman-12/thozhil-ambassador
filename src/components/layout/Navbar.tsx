@@ -63,23 +63,23 @@ export function Navbar() {
           : 'bg-white/90 backdrop-blur-sm border-slate-200/60'
       )}
     >
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
-        <div className="flex items-center justify-between h-20 lg:h-22">
+      <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-16">
+        <div className="flex items-center justify-between h-22 lg:h-24">
           {/* Brand Logo */}
           <div className="flex items-center">
             <ThozhilLogo href="/" size="md" />
           </div>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-1.5 xl:gap-2.5">
+          <nav className="hidden lg:flex items-center gap-2 xl:gap-3 2xl:gap-4">
             {/* Dedicated Home Button */}
             <Link
               href="/"
               className={cn(
-                'rounded-xl px-3.5 py-1.5 text-sm font-semibold inline-flex items-center gap-2 transition-all border',
+                'rounded-xl px-4 py-2 text-sm font-semibold inline-flex items-center gap-2 transition-all border shadow-xs',
                 pathname === '/'
                   ? 'bg-[#1A9BD7] text-white border-[#1A9BD7] shadow-sm hover:bg-[#0A5C8F]'
-                  : 'border-slate-200 bg-slate-50 text-[#0B3C5D] hover:bg-[#E6F4FB] hover:text-[#0A5C8F] hover:border-[#1A9BD7]/40 shadow-xs'
+                  : 'border-slate-200 bg-slate-50 text-[#0B3C5D] hover:bg-[#E6F4FB] hover:text-[#0A5C8F] hover:border-[#1A9BD7]/40'
               )}
             >
               <Home className={cn('h-4 w-4', pathname === '/' ? 'text-white' : 'text-[#1A9BD7]')} />
@@ -93,7 +93,7 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    'relative px-2.5 xl:px-3 py-1.5 text-sm font-medium rounded-lg transition-colors duration-150',
+                    'relative px-3 xl:px-3.5 2xl:px-4 py-2 text-sm xl:text-[15px] font-medium rounded-xl transition-colors duration-150',
                     isActive
                       ? 'text-[#0B3C5D] font-semibold bg-[#E6F4FB]'
                       : 'text-slate-600 hover:text-[#0B3C5D] hover:bg-slate-100/70'
@@ -103,7 +103,7 @@ export function Navbar() {
                   {isActive && (
                     <motion.div
                       layoutId="navbar-indicator"
-                      className="absolute bottom-0 left-2.5 right-2.5 xl:left-3 xl:right-3 h-0.5 bg-[#1A9BD7] rounded-full"
+                      className="absolute bottom-0 left-3 right-3 xl:left-3.5 xl:right-3.5 2xl:left-4 2xl:right-4 h-0.5 bg-[#1A9BD7] rounded-full"
                       transition={{ type: 'spring', stiffness: 350, damping: 30 }}
                     />
                   )}
@@ -113,12 +113,12 @@ export function Navbar() {
           </nav>
 
           {/* Right Action CTAs */}
-          <div className="hidden sm:flex items-center space-x-3.5">
+          <div className="hidden sm:flex items-center gap-3 xl:gap-4">
             <Link href="/verify/certificate/sample" className="hidden xl:inline-flex">
               <Button
                 variant="ghost"
                 size="sm"
-                className="text-xs text-slate-600 hover:text-[#0B3C5D]"
+                className="text-xs xl:text-sm text-slate-600 hover:text-[#0B3C5D] px-3 py-2"
                 leftIcon={<ShieldCheck className="h-4 w-4 text-[#1A9BD7]" />}
               >
                 Verify Certificate
@@ -126,7 +126,7 @@ export function Navbar() {
             </Link>
 
             <Link href="/login">
-              <Button variant="outline" size="sm">
+              <Button variant="outline" size="sm" className="px-4 py-2 text-sm font-medium">
                 Login
               </Button>
             </Link>
@@ -135,6 +135,7 @@ export function Navbar() {
               <Button
                 variant="primary"
                 size="sm"
+                className="px-4.5 py-2 text-sm font-semibold shadow-xs"
                 rightIcon={<ArrowRight className="h-4 w-4" />}
               >
                 Apply as Ambassador
