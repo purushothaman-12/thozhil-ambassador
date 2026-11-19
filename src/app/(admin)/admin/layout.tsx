@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
   LayoutDashboard,
+  Home,
   CheckSquare,
   ListTodo,
   Flag,
@@ -216,6 +217,17 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
         {/* Console Foot Actions */}
         <div className="p-4 border-t border-white/10 space-y-2 bg-black/10">
+          <Link
+            href="/"
+            className="w-full flex items-center justify-between px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 border border-transparent transition-all group"
+          >
+            <span className="flex items-center gap-2">
+              <Home className="w-3.5 h-3.5 text-sky-400" />
+              Visit Public Home
+            </span>
+            <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:translate-x-0.5 transition-transform" />
+          </Link>
+
           <Link
             href="/dashboard"
             className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-xs font-semibold bg-white/10 text-sky-100 hover:bg-white/15 hover:text-white border border-white/15 transition-all shadow-sm group"

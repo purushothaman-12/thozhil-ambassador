@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
+  Home,
   Menu,
   X,
   Sparkles,
@@ -22,6 +23,7 @@ import { Button } from '@/components/ui/Button';
 import { cn } from '@/lib/utils';
 
 const NAV_LINKS = [
+  { label: 'Home', href: '/', icon: Home },
   { label: 'About', href: '/about', icon: Compass },
   { label: 'Program', href: '/program', icon: Sparkles },
   { label: 'Events', href: '/events', icon: Calendar },
@@ -67,7 +69,7 @@ export function Navbar() {
           </div>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center space-x-1 xl:space-x-2">
+          <nav className="hidden lg:flex items-center space-x-0.5 xl:space-x-1.5">
             {NAV_LINKS.map((item) => {
               const isActive = pathname === item.href;
               return (
@@ -75,7 +77,7 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    'relative px-3 py-1.5 text-sm font-medium rounded-lg transition-colors duration-150',
+                    'relative px-2.5 xl:px-3 py-1.5 text-sm font-medium rounded-lg transition-colors duration-150',
                     isActive
                       ? 'text-[#0B3C5D] font-semibold bg-[#E6F4FB]'
                       : 'text-slate-600 hover:text-[#0B3C5D] hover:bg-slate-100/70'
@@ -85,7 +87,7 @@ export function Navbar() {
                   {isActive && (
                     <motion.div
                       layoutId="navbar-indicator"
-                      className="absolute bottom-0 left-3 right-3 h-0.5 bg-[#1A9BD7] rounded-full"
+                      className="absolute bottom-0 left-2.5 right-2.5 xl:left-3 xl:right-3 h-0.5 bg-[#1A9BD7] rounded-full"
                       transition={{ type: 'spring', stiffness: 350, damping: 30 }}
                     />
                   )}
