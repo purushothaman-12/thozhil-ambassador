@@ -200,8 +200,14 @@ export default function LeaderboardPage() {
             ) : filtered.length === 0 ? (
               <div className="p-16 text-center text-slate-500">
                 <Trophy className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-                <h3 className="font-display text-lg font-bold text-slate-700">No Ambassadors Found</h3>
-                <p className="text-xs text-slate-500 mt-1">Try adjusting your search query or switch leaderboard scope.</p>
+                <h3 className="font-display text-lg font-bold text-slate-700">
+                  {search ? 'No Ambassadors Found' : 'The Season Leaderboard is Initializing'}
+                </h3>
+                <p className="text-xs text-slate-500 mt-1">
+                  {search
+                    ? 'Try adjusting your search query or switch leaderboard scope.'
+                    : 'Verified ambassador rankings will appear here as campus missions and quests are completed.'}
+                </p>
               </div>
             ) : (
               <div className="overflow-x-auto">

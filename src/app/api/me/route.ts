@@ -47,47 +47,34 @@ export async function GET(request: NextRequest) {
     }
 
     if (!profile) {
-      const isSuperAdmin = (auth as any).user?.role === 'SUPER_ADMIN' || auth.userId.includes('admin');
-      const isProgramAdmin = (auth as any).user?.role === 'PROGRAM_ADMIN';
-      const role = isSuperAdmin ? 'SUPER_ADMIN' : isProgramAdmin ? 'PROGRAM_ADMIN' : 'STUDENT';
+      const sessionUser = (auth as any).user;
+      const isSuperAdmin = sessionUser?.role === 'SUPER_ADMIN' || auth.userId.includes('admin');
+      const isProgramAdmin = sessionUser?.role === 'PROGRAM_ADMIN';
+      const role = sessionUser?.role || (isSuperAdmin ? 'SUPER_ADMIN' : isProgramAdmin ? 'PROGRAM_ADMIN' : 'STUDENT');
 
       profile = {
         id: auth.userId,
-        name: isSuperAdmin ? 'Super Admin' : 'Kavitha Ramanathan',
-        phone: null,
-        email: isSuperAdmin ? 'admin@thozhil.org' : 'kavitha.r@annauniv.edu',
+        name: sessionUser?.name || (isSuperAdmin ? 'Platform Administrator' : 'Ambassador User'),
+        phone: sessionUser?.phone || null,
+        email: sessionUser?.email || (auth as any).email || null,
         role: role as any,
         avatarUrl: null,
-        collegeId: 'col_1',
-        college: {
-          id: 'col_1',
-          name: 'College of Engineering, Guindy (CEG)',
-          code: 'CEG',
-          district: 'Chennai',
-        },
-        departmentId: 'dept_1',
-        department: {
-          id: 'dept_1',
-          name: 'Computer Science and Engineering',
-          code: 'CSE',
-        },
+        collegeId: sessionUser?.collegeId || null,
+        college: sessionUser?.college || null,
+        departmentId: sessionUser?.departmentId || null,
+        department: sessionUser?.department || null,
         bio: 'Campus Ambassador Fellow at Thozhil',
-        socialLinks: {
-          github: 'https://github.com',
-          linkedin: 'https://linkedin.com',
-          twitter: null,
-          portfolio: null,
-        },
-        totalPoints: 350,
-        currentRank: 1,
-        isVerified: true,
-        isActive: true,
-        isOnboarded: true,
-        referralCode: `THZ-${auth.userId.slice(4, 10).toUpperCase()}`,
-        badgesCount: 2,
-        completedTasksCount: 3,
-        createdAt: new Date(),
-        updatedAt: new Date(),
+        socialLinks: sessionUser?.socialLinks || {},
+        totalPoints: sessionUser?.totalPoints || 0,
+        currentRank: sessionUser?.currentRank || null,
+        isVerified: sessionUser?.isVerified ?? true,
+        isActive: sessionUser?.isActive ?? true,
+        isOnboarded: sessionUser?.isOnboarded ?? true,
+        referralCode: sessionUser?.referralCode || `THZ-${auth.userId.slice(4, 10).toUpperCase()}`,
+        badgesCount: sessionUser?.badgesCount || 0,
+        completedTasksCount: sessionUser?.completedTasksCount || 0,
+        createdAt: sessionUser?.createdAt || new Date(),
+        updatedAt: sessionUser?.updatedAt || new Date(),
       };
     }
 

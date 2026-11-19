@@ -30,13 +30,7 @@ export async function POST(req: NextRequest) {
     }
 
     if (!student) {
-      student = {
-        id: validated.userId,
-        name: 'Kavitha Ramanathan',
-        email: 'kavitha.r@annauniv.edu',
-        collegeId: 'col_1',
-        college: { id: 'col_1', name: 'College of Engineering, Guindy (CEG)' },
-      };
+      return NextResponse.json({ success: false, error: 'Student not found' }, { status: 404 });
     }
 
     if (actor.role === Role.COLLEGE_ADMIN && student.collegeId !== actor.collegeId) {

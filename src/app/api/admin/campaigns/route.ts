@@ -49,36 +49,8 @@ export async function GET(req: NextRequest) {
         orderBy: { startDate: 'desc' },
       });
     } catch (dbErr: any) {
-      console.warn('[API /api/admin/campaigns GET] DB query failed, returning fallback campaigns:', dbErr?.message);
-      campaigns = [
-        {
-          id: 'camp_1',
-          title: 'Tamil Nadu Collegiate Onboarding & Induction 2026',
-          slug: 'tn-collegiate-induction-2026',
-          description: 'Statewide onboarding and campus cohort mobilization across collegiate engineering institutions.',
-          isActive: true,
-          startDate: '2026-01-01T00:00:00.000Z',
-          endDate: '2026-06-30T00:00:00.000Z',
-          tasks: [
-            { id: 'task_demo_1', title: 'Launch Campus Ambassador WhatsApp Community', points: 100, status: 'PUBLISHED', _count: { submissions: 42 } },
-            { id: 'task_demo_2', title: 'Host a 15-Minute Peer Upskilling Sync', points: 150, status: 'PUBLISHED', _count: { submissions: 28 } },
-          ],
-          _count: { tasks: 2 },
-        },
-        {
-          id: 'camp_2',
-          title: 'Industry Placement Readiness Hackathon Series',
-          slug: 'placement-readiness-hackathons',
-          description: 'Intensive peer coding challenges, open-source portfolio builds, and recruiter showcase preparation.',
-          isActive: true,
-          startDate: '2026-02-01T00:00:00.000Z',
-          endDate: '2026-08-31T00:00:00.000Z',
-          tasks: [
-            { id: 'task_demo_3', title: 'Publish LinkedIn Milestone Post & Tag @Thozhil', points: 50, status: 'PUBLISHED', _count: { submissions: 65 } },
-          ],
-          _count: { tasks: 1 },
-        },
-      ];
+      console.warn('[API /api/admin/campaigns GET] DB query failed:', dbErr?.message);
+      campaigns = [];
     }
 
     return NextResponse.json({

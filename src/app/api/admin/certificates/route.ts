@@ -67,30 +67,7 @@ export async function GET(req: NextRequest) {
         total = dbTotal;
       }
     } catch (dbErr: any) {
-      console.warn('[API /api/admin/certificates GET] DB query failed, using seeded certificate fallback:', dbErr?.message);
-    }
-
-    if (certificates.length === 0) {
-      certificates = [
-        {
-          id: 'cert_seeded_1',
-          certificateNumber: 'THOZHIL-2026-001',
-          title: 'Official Campus Ambassador Fellowship Certificate',
-          description: 'Awarded for extraordinary dedication to student tech enablement.',
-          pdfUrl: 'https://thozil-ambassador.vercel.app/verify/certificate/THOZHIL-2026-001',
-          verificationHash: '8f7a29e4b6c3109d7e5f12a8bc94d0e6f3a71b5c829e04df719ac354b281f6e0',
-          issuedAt: new Date('2026-01-15'),
-          user: {
-            id: 'usr_demo_1',
-            name: 'Arun Kumar',
-            email: 'arun.k@annauniv.edu',
-            avatarUrl: null,
-            college: { id: 'col_1', name: 'College of Engineering, Guindy (CEG)', code: 'CEG' },
-            department: { id: 'dept_1', name: 'Computer Science and Engineering' },
-          },
-        },
-      ];
-      total = 1;
+      console.warn('[API /api/admin/certificates GET] DB query failed:', dbErr?.message);
     }
 
     return NextResponse.json({

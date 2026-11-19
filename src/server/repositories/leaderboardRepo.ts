@@ -74,59 +74,8 @@ export class LeaderboardRepository implements ILeaderboardRepository {
         },
       });
     } catch (err: any) {
-      console.warn('[LeaderboardRepo] DB offline, serving demo seed leaderboard:', err?.message);
-      return [
-        {
-          rank: 1,
-          userId: 'usr_demo_1',
-          userName: 'Kavitha Ramanathan',
-          avatarUrl: null,
-          collegeId: 'col_1',
-          collegeName: 'College of Engineering, Guindy (Anna University)',
-          totalPoints: 1850,
-          completedTasks: 14,
-        },
-        {
-          rank: 2,
-          userId: 'usr_demo_2',
-          userName: 'Dinesh Karthik',
-          avatarUrl: null,
-          collegeId: 'col_2',
-          collegeName: 'PSG College of Technology, Coimbatore',
-          totalPoints: 1620,
-          completedTasks: 12,
-        },
-        {
-          rank: 3,
-          userId: 'usr_demo_3',
-          userName: 'Sneha Venkatesh',
-          avatarUrl: null,
-          collegeId: 'col_3',
-          collegeName: 'Government College of Technology, Coimbatore',
-          totalPoints: 1490,
-          completedTasks: 11,
-        },
-        {
-          rank: 4,
-          userId: 'usr_demo_4',
-          userName: 'Aravind Swaminathan',
-          avatarUrl: null,
-          collegeId: 'col_4',
-          collegeName: 'Thiagarajar College of Engineering, Madurai',
-          totalPoints: 1340,
-          completedTasks: 9,
-        },
-        {
-          rank: 5,
-          userId: 'usr_demo_5',
-          userName: 'Pooja Sundaram',
-          avatarUrl: null,
-          collegeId: 'col_5',
-          collegeName: 'Madras Institute of Technology (MIT), Chromepet',
-          totalPoints: 1210,
-          completedTasks: 8,
-        },
-      ].slice(0, Math.min(100, Math.max(1, limit)));
+      console.warn('[LeaderboardRepo] DB offline or query error:', err?.message);
+      return [];
     }
 
     return users.map((user, index) => ({

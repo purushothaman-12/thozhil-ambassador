@@ -56,18 +56,10 @@ export async function GET(req: NextRequest) {
       dataRequests = requests;
       consentStats = stats;
     } catch (dbErr: any) {
-      console.warn('[API /api/admin/legal GET] DB query failed, returning fallback legal records:', dbErr?.message);
-      legalDocuments = [
-        { id: 'doc_1', type: 'TERMS_OF_SERVICE', version: 'v1.0', effectiveAt: '2026-01-01T00:00:00.000Z', _count: { consentRecords: 1420 } },
-        { id: 'doc_2', type: 'PRIVACY_POLICY', version: 'v1.0', effectiveAt: '2026-01-01T00:00:00.000Z', _count: { consentRecords: 1420 } },
-        { id: 'doc_3', type: 'AMBASSADOR_AGREEMENT', version: 'v1.0', effectiveAt: '2026-01-01T00:00:00.000Z', _count: { consentRecords: 185 } },
-      ];
+      console.warn('[API /api/admin/legal GET] DB query failed:', dbErr?.message);
+      legalDocuments = [];
       dataRequests = [];
-      consentStats = [
-        { consentType: 'TERMS_OF_SERVICE', isConsented: true, _count: { _all: 1420 } },
-        { consentType: 'PRIVACY_POLICY', isConsented: true, _count: { _all: 1420 } },
-        { consentType: 'DATA_SHARING', isConsented: true, _count: { _all: 1250 } },
-      ];
+      consentStats = [];
     }
 
     return NextResponse.json({
