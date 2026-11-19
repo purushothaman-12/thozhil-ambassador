@@ -67,9 +67,6 @@ export default function LegalPage() {
       {/* 1. HERO HEADER */}
       <section className="bg-gradient-to-b from-[#E6F4FB]/60 via-white to-white py-14 md:py-20 border-b border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <Badge variant="secondary" size="md" className="mb-4">
-            Governance & Privacy
-          </Badge>
           <RevealText
             text="Legal Agreements & Standards"
             as="h1"

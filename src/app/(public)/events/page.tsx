@@ -96,9 +96,6 @@ export default function EventsPage() {
       {/* 1. HERO HEADER */}
       <section className="bg-gradient-to-b from-[#E6F4FB]/60 via-white to-white py-16 md:py-20 border-b border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <Badge variant="primary" size="md" className="mb-4">
-            Masterclasses & Assemblies
-          </Badge>
           <RevealText
             text="Upcoming Ambassador Events & Workshops"
             as="h1"
@@ -270,7 +267,6 @@ export default function EventsPage() {
       {/* 4. EVENT HOSTING CALLOUT */}
       <section className="py-14 bg-slate-50 border-t border-slate-200">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
-          <Badge variant="secondary" size="md">Host on Your Campus</Badge>
           <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0B3C5D]">
             Want to Host a Thozhil Masterclass at Your College?
           </h2>

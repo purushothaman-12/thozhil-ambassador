@@ -18,7 +18,6 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent } from '@/components/ui/Card';
-import { Badge } from '@/components/ui/Badge';
 import { RevealText } from '@/components/ui/RevealText';
 
 interface FaqItem {
@@ -162,9 +161,6 @@ export default function FaqPage() {
       {/* 1. HERO HEADER */}
       <section className="bg-gradient-to-b from-[#E6F4FB]/60 via-white to-white py-16 md:py-20 border-b border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <Badge variant="primary" size="md" className="mb-4">
-            Knowledge Center
-          </Badge>
           <RevealText
             text="Frequently Asked Questions"
             as="h1"

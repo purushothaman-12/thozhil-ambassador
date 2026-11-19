@@ -163,9 +163,6 @@ export default function ProgramPage() {
       {/* 1. HERO HEADER */}
       <section className="bg-gradient-to-b from-[#E6F4FB]/60 via-white to-white py-16 md:py-24 border-b border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <Badge variant="primary" size="md" className="mb-4">
-            Structured Career Progression
-          </Badge>
           <RevealText
             text="The Thozhil Ambassador Framework"
             as="h1"
@@ -189,7 +186,6 @@ export default function ProgramPage() {
       <section className="py-20 bg-slate-50/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-            <Badge variant="secondary" size="md">Progression Hierarchy</Badge>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#0B3C5D]">
               Three Tiers of Ambassadorship
             </h2>
@@ -296,7 +292,6 @@ export default function ProgramPage() {
       <section className="py-20 bg-white border-t border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-            <Badge variant="primary" size="md">Tangible Dividends</Badge>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#0B3C5D]">
               Rewards Earned Along Your Journey
             </h2>
@@ -326,7 +321,6 @@ export default function ProgramPage() {
       <section className="py-20 bg-slate-50/60 border-y border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-            <Badge variant="secondary" size="md">The Journey</Badge>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#0B3C5D]">
               5 Steps to Ambassador Excellence
             </h2>

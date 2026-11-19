@@ -10,7 +10,6 @@ import {
   Users,
   Briefcase,
   GraduationCap,
-  Sparkles,
   Trophy,
   ChevronRight,
   CheckCircle2,
@@ -21,7 +20,6 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent } from '@/components/ui/Card';
-import { Badge } from '@/components/ui/Badge';
 import { RevealText } from '@/components/ui/RevealText';
 import { ThozhilEmblem3D } from '@/components/3d/ThozhilEmblem3D';
 
@@ -113,16 +111,6 @@ export default function LandingPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             {/* Left Content */}
             <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
-              <motion.div
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
-                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E6F4FB] border border-[#1A9BD7]/30 text-[#0A5C8F] text-xs font-semibold uppercase tracking-wider shadow-sm"
-              >
-                <Sparkles className="w-4 h-4 text-[#F5B700]" />
-                Official Campus Ambassador Program 2026
-              </motion.div>
-
               <div className="space-y-4">
                 <RevealText
                   text="Empowering Next-Gen Leaders Through Real-World Ambassadorship"
@@ -247,7 +235,6 @@ export default function LandingPage() {
       <section className="py-20 bg-slate-50/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-            <Badge variant="primary" size="md">Core Value Pillars</Badge>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#0B3C5D]">
               Everything You Need to Propel Your Career
             </h2>
@@ -399,8 +386,6 @@ export default function LandingPage() {
         <div className="absolute inset-0 bg-[radial-gradient(#1A9BD7_1px,transparent_1px)] [background-size:20px_20px] opacity-10 pointer-events-none" />
 
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-6">
-          <Badge variant="accent" size="md">Join The 2026 Ambassador Network</Badge>
-
           <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight">
             Ready to Lead Your Campus and Launch Your Career?
           </h2>

@@ -18,7 +18,6 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent } from '@/components/ui/Card';
-import { Badge } from '@/components/ui/Badge';
 import { RevealText } from '@/components/ui/RevealText';
 
 interface RankingEntry {
@@ -79,9 +78,6 @@ export default function LeaderboardPage() {
       {/* 1. HERO HEADER */}
       <section className="bg-gradient-to-b from-[#E6F4FB]/60 via-white to-white py-16 md:py-20 border-b border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <Badge variant="accent" size="md" className="mb-4">
-            Official Standings 2026
-          </Badge>
           <RevealText
             text="Ambassador Leadership Leaderboard"
             as="h1"
@@ -281,7 +277,6 @@ export default function LeaderboardPage() {
       {/* 4. EARN POINTS BANNER */}
       <section className="py-14 bg-slate-50 border-t border-slate-200 text-center">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
-          <Badge variant="primary" size="md">Climb the Ladder</Badge>
           <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0B3C5D]">
             Want to See Your Name on the Podium?
           </h2>

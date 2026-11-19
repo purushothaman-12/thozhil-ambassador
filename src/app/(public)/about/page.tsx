@@ -19,7 +19,6 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent } from '@/components/ui/Card';
-import { Badge } from '@/components/ui/Badge';
 import { RevealText } from '@/components/ui/RevealText';
 
 export default function AboutPage() {
@@ -77,9 +76,6 @@ export default function AboutPage() {
       {/* 1. HERO HEADER */}
       <section className="bg-gradient-to-b from-[#E6F4FB]/60 via-white to-white py-16 md:py-24 border-b border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <Badge variant="primary" size="md" className="mb-4">
-            Our Purpose & Heritage
-          </Badge>
           <RevealText
             text="Democratizing Industry Readiness for the Next Generation"
             as="h1"
@@ -107,7 +103,6 @@ export default function AboutPage() {
                 <div className="w-14 h-14 rounded-2xl bg-[#1A9BD7] text-white flex items-center justify-center mb-6 shadow-md shadow-[#1A9BD7]/20">
                   <Target className="w-7 h-7" />
                 </div>
-                <Badge variant="primary" size="sm" className="mb-2">Our Mission</Badge>
                 <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0B3C5D] mb-4">
                   Transforming Potential into Tangible Proof
                 </h2>
@@ -131,7 +126,6 @@ export default function AboutPage() {
                 <div className="w-14 h-14 rounded-2xl bg-[#0B3C5D] text-white flex items-center justify-center mb-6 shadow-md shadow-[#0B3C5D]/20">
                   <Eye className="w-7 h-7" />
                 </div>
-                <Badge variant="accent" size="sm" className="mb-2">Our Vision</Badge>
                 <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0B3C5D] mb-4">
                   The Premier Global Collegiate Talent Network
                 </h2>
@@ -151,7 +145,6 @@ export default function AboutPage() {
       <section className="py-20 bg-slate-50/60 border-y border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-            <Badge variant="secondary" size="md">Guiding Tenets</Badge>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#0B3C5D]">
               Our Operating Values
             </h2>
@@ -198,7 +191,6 @@ export default function AboutPage() {
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-            <Badge variant="primary" size="md">Collegiate Alliances</Badge>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#0B3C5D]">
               Our University Chapter Network
             </h2>
@@ -237,7 +229,6 @@ export default function AboutPage() {
       <section className="py-20 bg-slate-50/60 border-t border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-            <Badge variant="secondary" size="md">Executive Governance</Badge>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#0B3C5D]">
               Leadership & Academic Council
             </h2>

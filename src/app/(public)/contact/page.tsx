@@ -18,7 +18,6 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent } from '@/components/ui/Card';
-import { Badge } from '@/components/ui/Badge';
 import { RevealText } from '@/components/ui/RevealText';
 
 export default function ContactPage() {
@@ -57,9 +56,6 @@ export default function ContactPage() {
       {/* 1. HERO HEADER */}
       <section className="bg-gradient-to-b from-[#E6F4FB]/60 via-white to-white py-16 md:py-20 border-b border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <Badge variant="primary" size="md" className="mb-4">
-            Connect With Us
-          </Badge>
           <RevealText
             text="Campus Coordination & Support Desk"
             as="h1"
@@ -79,7 +75,6 @@ export default function ContactPage() {
             {/* Left Column: Direct Channels & Address */}
             <div className="lg:col-span-5 space-y-8">
               <div className="space-y-3">
-                <Badge variant="secondary" size="sm">Reach Us Directly</Badge>
                 <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0B3C5D]">
                   Campus Support Channels
                 </h2>
