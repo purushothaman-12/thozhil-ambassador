@@ -33,6 +33,8 @@ const NAV_LINKS = [
   { label: 'Contact', href: '/contact', icon: Mail },
 ];
 
+const DESKTOP_NAV_LINKS = NAV_LINKS.filter((item) => item.href !== '/');
+
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
   const [scrolled, setScrolled] = React.useState(false);
@@ -61,16 +63,30 @@ export function Navbar() {
           : 'bg-white/90 backdrop-blur-sm border-slate-200/60'
       )}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-18">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
+        <div className="flex items-center justify-between h-20 lg:h-22">
           {/* Brand Logo */}
           <div className="flex items-center">
             <ThozhilLogo href="/" size="md" />
           </div>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center space-x-0.5 xl:space-x-1.5">
-            {NAV_LINKS.map((item) => {
+          <nav className="hidden lg:flex items-center gap-1.5 xl:gap-2.5">
+            {/* Dedicated Home Button */}
+            <Link
+              href="/"
+              className={cn(
+                'rounded-xl px-3.5 py-1.5 text-sm font-semibold inline-flex items-center gap-2 transition-all border',
+                pathname === '/'
+                  ? 'bg-[#1A9BD7] text-white border-[#1A9BD7] shadow-sm hover:bg-[#0A5C8F]'
+                  : 'border-slate-200 bg-slate-50 text-[#0B3C5D] hover:bg-[#E6F4FB] hover:text-[#0A5C8F] hover:border-[#1A9BD7]/40 shadow-xs'
+              )}
+            >
+              <Home className={cn('h-4 w-4', pathname === '/' ? 'text-white' : 'text-[#1A9BD7]')} />
+              <span>Home</span>
+            </Link>
+
+            {DESKTOP_NAV_LINKS.map((item) => {
               const isActive = pathname === item.href;
               return (
                 <Link
@@ -97,7 +113,7 @@ export function Navbar() {
           </nav>
 
           {/* Right Action CTAs */}
-          <div className="hidden sm:flex items-center space-x-3">
+          <div className="hidden sm:flex items-center space-x-3.5">
             <Link href="/verify/certificate/sample" className="hidden xl:inline-flex">
               <Button
                 variant="ghost"
